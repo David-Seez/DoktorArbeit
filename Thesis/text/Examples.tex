@@ -397,11 +397,11 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
                                                                             & K^0(M) \arrow[lu, "i_{\{F \leq 6-\epsilon\}}^*", bend left] \arrow[ru, "i_{N_5}^*"', bend right] \arrow[u, "i_{M\setminus U}^*"] &         
 \end{tikzcd}
 		 \end{equation}
-	\end{proof}
+	
 	 A diagramm chasing gives us that $\ker(i_{\{F \leq 6-\epsilon\}}^*)\supseteq \ker(i_{M\setminus U}^*)\supseteq \ker(i_{N_5}^*)$ whilst the homeomorphism on the top gives us equality in those inclusions.
 	  Thereby (using the equality, the sequence of the pair $(M,M\setminus U)$ and the equality $K^=(M,M\setminus U)=\rK^0(M/(M\setminus U))$) we conclude
 	 \begin{equation}\label{eq:examplesEMinftyIsFn-1}
-		F^5K^0(M)=\ker(i_{N_5}^*)=\ker(i_{M\setminus U}^*)=\im(c_*:\rK^0(M/(M\setminus U)\to K^0(M))\,.
+		F^5K^0(M)=\ker(i_{N_5}^*)=\ker(i_{M\setminus U}^*)=\im(c^*:\rK^0(M/(M\setminus U)\to K^0(M))\,.
 	 \end{equation}
 	Since $M\setminus (U_2\times U_4)=\Big((\R\PP^2\setminus U_2)\times \R\PP^4 \big)\cup \big(\R\PP^2\times  (\R\PP^4\setminus U_4)\Big)$, we have a continuous bijectiong between compact Hausdorff spaces (and hence a homeomorphism):
 		\begin{align*}
@@ -418,39 +418,18 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 	\end{equation*}
 
 	Now we analyze $c_2^*a$ and $c_4^*b$ on their own: 
-	For this we inspect $EM^2_{\infty}/\R\PP^2=\im(K^0(M,N_1)\to K^0(M))$ and $EM^4_{\infty}/\R\PP^4=\im(K^0(M,N_3)\to K^0(M))$ similar to Equation (\ref{eq:examplesEMinftyIsFn-1}) and again by similar aguments to the once from Diagramm (\ref{eq:ExamplesThreeKernalsAgree}) we conclude that $c_2^*(a)\in EM^2_{\infty}(\R\PP^2)$ and $c_4^*b\in EM^4_{\infty}(\R\PP^4)$. As the later pages of the spectral sequence are subquotients from earlyer ones, we know that $EM^2_{\infty}(\R\PP^2)$ is a subquoptient of $H^2(\R\PP^2)\cong\Z_2$ and $ EM^4_{\infty}(\R\PP^4)$ is a subquotient of $H^4(\R\PP^2)\cong \Z_2$. So $ 2\cdot c_2^*(a)=0$ and $2\cdot c_4b^*=0$. On the other hand, $c_4b^*\in \rK^0(\R\PP^4)\cong \Z_4$. Hence, to live in there and be of order two, we need to be a multiple of two $c_4b^*=2w$ for some $w\in \rK^0(\R\PP^4)$. This results in the calculation
+	For this we inspect $EM^2_{\infty}(\R\PP^2)=\im(K^0(M,N_1)\to K^0(M))$ and $EM^4_{\infty}(\R\PP^4)=\im(K^0(M,N_3)\to K^0(M))$ similar to Equation (\ref{eq:examplesEMinftyIsFn-1}) and again by similar aguments to the once from Diagramm (\ref{eq:ExamplesThreeKernalsAgree}) we conclude that $EM^2_{\infty}(\R\PP^2)=\im(c_2^*)$ and $EM^4_{\infty}(\R\PP^4)=\im(c_4^*)\subseteq K^0(\R\PP^4)\cong \Z_4$. Hence,
+	
+	$c_2^*(a)\in EM^2_{\infty}(\R\PP^2)$ and $c_4^*b\in EM^4_{\infty}(\R\PP^4)$.
+
+	 As the later pages of the spectral sequence are subquotients from earlyer ones, we know that $EM^2_{\infty}(\R\PP^2)$ is a subquoptient of $H^2(\R\PP^2)\cong\Z_2$ and $ EM^4_{\infty}(\R\PP^4)$ is a subquotient of $H^4(\R\PP^2)\cong \Z_2$. 
+
+	 So $ 2\cdot c_2^*(a)=0$ and $2\cdot c_4^*(b)=0$. On the other hand, $c_4b^*\in \rK^0(\R\PP^4)\cong \Z_4$. Hence, to live in there and be of order two, we need to be a multiple of two $c_4^*(b)=2w$ for some $w\in \rK^0(\R\PP^4)$.
+	  This results in the calculation
 	\begin{equation*}
 		c^*\circ h^*(a\boxtimes b)=pr_2^*(c_2^*a)\cdot pr_4^*(2w)=pr_2^*(2c_2^*a)\cdot pr_4^*(w)=0\,.
-	\end{equation*} For any $r$, a differential with target $EM^6_r$ starts in $E^{6-r}_r$ (with $r$ odd). For $r=3$ 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	For this we need the Künneth Formular for complex K Theory: 
-	\begin{theorem}[Künneth Formular for complex K-Theory]
-    Let $X;Y$ be finite CW-complexes, then we have a natural exact sequence
-    \begin{center}
-        \begin{tikzcd}
-            0\arrow[r]&K^*(X)\otimes K^*(Y)\arrow[r,"\alpha"]& K^*(X\times Y)\arrow[r,"\beta"]&\Tor(K^*(X),K^*(Y))\to 0\,.
-        \end{tikzcd}
-    \end{center}
-    Here $\otimes$ and $\Tor$ are applied to abelian groups, and $\alpha$ is the natural map inducved by the product in $K^*$. Morover, the sequence is $\Z_2$ graded with $\deg(\alpha)=0$, $\deg(\beta)=1$,ehere $K^p\otimes K^q$ and $\Tor(K^p,K^q)$ are given degree $p+q$ ($p,q\in \Z_2$). 
-\end{theorem}
-	\begin{example}
-		Make a produkt morse funktion on $\R\PP^2\times \R\PP^4$!. 
-		For this we assume that $\tilde{\Lambda}_2$ is a Morse function on $\R\PP^2$ and defined as above and similary $\tilde{\Lambda}_4$ is one for $\R\PP^4$.
-		From the established Künneth formular we know that the Morse cohomology of $\R\PP^2 \times \R\PP^4$ is as follows: 
+	\end{equation*}And thereby $EM^6_{\infty}=0$. 
+	Now the second page oif our Spectral sequence can be calculated via the Morse Theoretic Künneth formular for cohomology as follows: 
 		\begin{equation*}
 			H^n(\R\PP^2\times \R\PP^4,\tilde{\Lambda_2}+\tilde{\Lambda}_4)\cong \bigoplus_i\left(
 			H^i(\R\PP^2,\tilde{\Lambda}_2)\otimes H^{n-i} (\R\PP^4,\tilde{\Lambda}_4)
@@ -485,27 +464,18 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 	 	0& \text{ if }i>6\,.
  	\end{cases}
  \end{equation*}
- Hence the $E_3$ page looks with the only possible nontrivial differentials looks like
- \begin{center}
+ Hence the $EM_3$ page looks with the only possible nontrivial differentials looks like
+ \begin{center}\begin{adjustbox}{max width=\textwidth}
  	\begin{tikzcd}
  		0&\Z &0&\Z_2\oplus \Z_2 \arrow[rrr,bend left,"d_3^2"]& \Z_2\arrow[rrr,bend left,"d_3^3"]&\Z_2\oplus \Z_2 &\Z_2&\Z_2&0
- 	\end{tikzcd}
+ 	\end{tikzcd}\end{adjustbox}
  \end{center}
-	Now the K theory of the product space $\R\PP^2\times \R\PP^4$ is known and can be calculated for the $K$ groups of the factors via the Künneth formular for K-theory that gives us two short exact sequence
+	Hence, the page $EM_4=EM_5$ looks like 
 	\begin{center}
-	\begin{tikzcd}
-		0 \arrow[r]&K^0(X)\otimes K^0(Y) \arrow[r]&K^0(X\times Y)\arrow[r]&\Tor(K^1(X),K^1(Y))\arrow[r]&0\\
-			0 \arrow[r]&K^1(X)\otimes K^1(Y) \arrow[r]&K^1(X\times Y)\arrow[r]&\Tor(K^0(X),K^0(Y))\arrow[r]&0
-	\end{tikzcd}
-	\end{center}In our case the two sequences lool like\begin{center}
+		\begin{adjustbox}{max width=\textwidth}
+ 	\begin{tikzcd}
+ 		0&\Z &0&\ker(d_3^2)& \ker(d_3^3)&\Z_2\oplus \Z_2 &\Z_2/\im(d_3^2)&\Z_2/\im(d_3^3)&0
+ 	\end{tikzcd}\end{adjustbox}
+ \end{center} with all differentials beeing trivial, which tells us that this is also $EM_{\infty}$ and by the considerations above we conclude that $0=EM^6_\infty=EM^6_4=\Z_2/\im(d_3^3)$. Thereby, $d_3$ is not trivial!
 	
-		\begin{tikzcd}
-		0 \arrow[r]&¸(\Z\oplus \Z_2)\otimes (\Z\oplus \Z_4) \arrow[r]&K^0(\R\PP^2\times \R\PP^4)\arrow[r]&\Tor(0,0)\arrow[r]&0\\
-		0 \arrow[r]&0\arrow[r]&K^1(\R\PP^2\times \R\PP^4)\arrow[r]&\Tor(\Z_2,\Z_4)\arrow[r]&0
-	\end{tikzcd}
-	\end{center}
-	And thereby \begin{equation*}
-		K^0(\R\PP^2\times \R\PP^4)\cong \Z\oplus \Z_2\oplus \Z_2\oplus \Z_4\text{ and }	K^1(\R\PP^2\times \R\PP^4)\cong \Z_2
-	\end{equation*} Now the oreder of $\PP^4)\cong \Z\oplus \Z_2\oplus \Z_2\oplus \Z_4\text{ and }	K^1(\R\PP^2\times \R\PP^4)$ is two. Hence assuming all higher differentials beeing $0$ and thereby having the $E_3$ page as the last page this results in a contradiction since the sum over all odd entries of $EM_3$ gives a group of order four and the order stays invariant under group extensions. 	 
-	\end{example}
-	
+\end{proof}  
