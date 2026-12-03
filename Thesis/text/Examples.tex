@@ -61,7 +61,15 @@ We start with an easy example, but go through a lot of details, to get used to t
 
 
 
-
+\begin{figure}
+	\begin{center}
+		\includegraphics[width=0.6\textwidth]{text/images/morseSmaleFunktionOnRealProjectiveSpace.png}
+		\caption{The level-sets of the function $\Lambda$ restricted to the three sphere 
+		(or lift of $\tilde{\Lambda}$) with $\lambda_i=i$. 
+		The scale points to the level sets of corresponding $\lambda$-value.}
+		\label{fig:examples-morseSmaleFunktionOnRealProjectiveSpace}
+	\end{center}
+\end{figure}
    		\begin{example}[The Real Projective Space]
 		Here, we define $\R\PP^n$ to be $\R^{n+1}\setminus 0$ modulo scalar multiples. Hence it is the space of lines in $\R^{n+1}$. Alternatively we can view it as the $n$-sphere where the operation from $\{\id,-\id\}$ is quotient out. From this description we get a metric, since $S^n\supseteq \R^{n+1}$ inherits the subspacae metric in which the operations $\{\id,-\id\}$ are isometries. Hence, this metric projects down to $\R\PP^n$. Now let
 		\begin{equation*}
@@ -69,7 +77,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 		\end{equation*}be a symmetric matrix with real $\lambda_i\in \R$. Then we define the map
 		\begin{equation*}
 			\Lambda:\R^{n+1}\setminus\{0\}\to \R; \Lambda(x)\coloneq \frac{\langle x,Ax\rangle}{\norm{x}^2}\,.
-		\end{equation*}Notice that this function descends to a well defined function $\tilde{\Lambda}:\R\PP^n\to \R$. On the whole $\R^{n+1}$ we can define the function
+		\end{equation*}Notice that this function descends to a well defined function $\tilde{\Lambda}:\R\PP^n\to \R$. This function is depicted in Figure \ref{fig:examples-morseSmaleFunktionOnRealProjectiveSpace}. On the whole $\R^{n+1}$ we can define the function
 		\begin{equation*}
 			f:\R^{n+1}\to \R;~f(x)\coloneq \frac{1}{2}\langle x,Ax\rangle=\frac{1}{2}\sum_{i=0}^n\lambda_i x_i^2\,.
 		\end{equation*} Now assume that $\phi_t(x)$ is the flow associated to $- \grad(f)$, meaning
@@ -94,7 +102,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 		\begin{equation*}
 			-\grad(f)(x)=\underbrace{-\Lambda(x)x}_{\text{parallel to } x}~+~\underbrace{-Ax+\Lambda(x)x}_{\text{orthogonal to }x}\,.
 		\end{equation*} The claim of orthogonality is just a calculation of the inner product $\langle -Ax+\Lambda(x)x,x\rangle=0$
-		\end{proof} Now we radially project this onto the sphere via 
+		 Now we radially project this onto the sphere via 
 		\begin{equation*}
 			\pi_r:\R^{n+1}\setminus\{0\}\to S^n; x\mapsto \frac{x}{\norm{x}}
 		\end{equation*} the differential of this projection kills the parallel part and hence reads:
@@ -113,8 +121,8 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\frac{\diff \phi_t(x)}{\diff t}=-\grad_{\phi_t(x)}(f)=-Ax\,.
 		\end{equation*} This concludes the proof.
 		Hence critical points in $\R\PP^n$ are eigenvalues of $A$. Hence, for the function to be Morse, we need the critical points to be isolated, meaning that all eigenspaces have dimension one. So we assume that the diagonal entries in $A$ are all different. For simplicity we assume that $\lambda_0<\lambda_1\cdots <\lambda_n$. Since $A$ is diagonal we know that $[e_i]$ are the critical points. 
-		\begin{lemma}\label{lem: unstable manifolds of real projective space}
-			Each critical point $[e_i]$ is non degenerate, of index $i$ and its unstable manifold is
+		\end{proof}
+		\begin{lemma}\label{lem: unstable manifolds of real projective space} Let $M=\R\PP^n$ equipped with $\frac{1}{2}\tilde{\Lambda}$. Then each critical point $[e_i]$ is non degenerate, of index $i$ and its unstable manifold is
 			\begin{equation*}
 				W([e_i]\to)\eqcolon U_i=\{[x_0:x_1,\dots x_i,0,\dots,0]\in \R\PP^n| x_i\neq 0\}\,,
 			\end{equation*} whilst the stable manifold is
@@ -135,14 +143,14 @@ We start with an easy example, but go through a lot of details, to get used to t
 				&= \sum_{j=1}^iy_i^2(\lambda_{j-1}-\lambda_i)+\lambda_i+\sum_{j=i+1}^n y_j^2(\lambda_j-\lambda_i)
 			\end{align*} With this local description we can calculate the hession in $[e_i]=\phi_i(0)$:
 			\begin{equation*}
-				\restr{\frac{\partial ^2\tilde{\Lambda}\circ \phi_i}{\partial y_k \, \partial y_l}}{0}=
+				\restr{\frac{\partial ^2 \frac{1}{2} \tilde{\Lambda}\circ \phi_i}{\partial y_k \, \partial y_l}}{0}=
 				\begin{cases}
 				0								&\text{ if }k\neq l \\
-				2(\lambda_{k-1}-\lambda_i)<0	&\text{ if }k=l\leq i \\
-				2(\lambda_k-\lambda_i)>0		&\text{ if } k=l > i\\
+				(\lambda_{k-1}-\lambda_i)<0	&\text{ if }k=l\leq i \\
+				(\lambda_k-\lambda_i)>0		&\text{ if } k=l > i\\
 				\end{cases}
 			\end{equation*} 
-	 Hence, $[e_j]$ is a non degenerate critical point of index $i$. Now concerning the unstable manifolds, we pick a point $x=x_ke_k+\cdots x_le_l\in\R^{n+1}$ with $x_k$ and $x_l$ not equal to zero. This points trajectory in $\R^{n+1}$ under $-\grad (f)$ is
+	 Hence, $[e_j]$ is a non degenerate critical point of index $i$ with respect to the flow generated by the negative gradient of $\frac{1}{2}\tilde{\Lambda}$. Now concerning the unstable manifolds, we pick a point $x=x_ke_k+\cdots x_le_l\in\R^{n+1}$ with $x_k$ and $x_l$ not equal to zero. This points trajectory in $\R^{n+1}$ under $-\grad (f)$ is
 		\begin{equation*}
 			\phi_t(x)=x_k\euler^{-\lambda_kt}e_k+\cdots x_l\euler^{-\lambda_l t}e_l\,.
 		\end{equation*} Hence for $t$ approaching negative infinity, the term $x_l\euler^{-\lambda_l t}e_l$ is leading, whilst for $t$ approaching infinity, the summand $x_k\euler^{-\lambda_kt}e_k$ is leading. Since projectively we don't care about absolute values but rater relations having a leading coordinate meaning that relatively all other coordinates approach zero. Hence:
@@ -151,7 +159,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 		\end{equation*} 
 			\end{proof}
 \begin{corollary}
-	If we define $\lambda_i\coloneq 2i$ we have, that the function $\frac{1}{2}\tilde{\Lambda}$ is not just a Morse Smale function, but its own adapted lyapunov function. Alternatively, we can assume $\lambda_i=i$ to have an adapted lyapunov function $\tilde{\Lambda}$ to the Morse Smale function $\tilde{\Lambda}$, as the $\sfrac{1}{2}$ is only there to simplify the calculations.
+	If we define $\lambda_i\coloneq 2i$ we have, that the function $\frac{1}{2}\tilde{\Lambda}$ is not just a Morse Smale function, but its own adapted lyapunov function.
 \end{corollary}
 
 		
@@ -185,12 +193,13 @@ We start with an easy example, but go through a lot of details, to get used to t
 				\end{center}
 			\end{definition}
 			Now we know how the groups in the Morse chain complex are looking. The next step is the boundary operator:
-			\begin{lemma}
+			\begin{lemma}\label{lem:examples-coboundaryMorseProjective}
 				The differential in $C^*(\R\PP^n,\Lambda^*)$ with the right orientations act as
 						\begin{equation*}
 					\partial_i([e_i])=n([e_{i-1}],e_i) [e_{i+1}]= ({(-1)}^i-1)[e_{i+1}]
 				\end{equation*}	
 			\end{lemma}
+			\todo{Hier durchgehen und schauen, ob $f$ die richtige bezeichnung ist!.}
 		\begin{proof}
 			First we notice that $W([e_i]\to [e_{i-1}])$ is a one dimensional projective space with two points missing. If we would look at the Morse homology with coeficients in $\Z_2$ we would be done here, since $\R\PP^1\setminus \{p,q\}$ consists of two lines. Hence, over $\Z_2$ the boundary operator is trivial. However we want to use the orientations from above.
 			Now let 
@@ -206,7 +215,12 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\begin{equation*}
 				(-1)^{i-1}\cdot [v]\wedge [e_0] \wedge \cdots \wedge [e_{i-2}] \text{, if $x_{i-1}>0$}\,,\quad (-1)^{i}\cdot [-v]\wedge [e_0] \wedge \cdots \wedge [e_{i-2}] \text{, if $x_{i-1}<0$.}
 			\end{equation*}
-
+				\begin{figure}
+					\begin{center}
+						\includegraphics[width=0.8\textwidth]{text/images/signAssignementFlowOnRealProjectiveSpace.png}
+						\caption{The case destinction of The proof of Lemma \ref{lem:examples-coboundaryMorseProjective}. On the left we have case two, where $x_i>0$ but $x_{i+1}<0$, and on the right hand side case one, where $x_i>0$ and $x_{i+1}>0$.}
+					\end{center}
+				\end{figure}
 			\textit{ Case 1: $x_{i+1}>0$ and thereby $v=-\grad_x(f)$}
 
 			We need to check if the the orientation $(-1)^i\cdot [v]\wedge [e_0] \wedge \cdots \wedge [e_{i-2}] $ of $-\grad_x(f)\oplus Q_x^{[e_{i-1}]}$ is compatible with the one, that is induced by $T_{[e_{i-1}]}U_i=Q^{[e_{i-1}]}_{[e_{i-1}]}$. For this we lift everything into the $S^n$ by assuming that $x_i$ and $x_{i-1}>0$. In this lift, the normal bundle $Q^{[e_{i-1}]}$ is oriented by the section $x\mapsto  e_0\wedge \cdots \wedge e_{i-1}$ and thereby we need to compare the orientations: 
@@ -375,7 +389,7 @@ Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,\lambda_i]$.
 		Let $M=\R\PP^2\times \R\PP^4$, and $F=\tilde{\Lambda}_2+\tilde{\Lambda}_4$ be the mose smale function that is the product function from the Morse Smale functions $\tilde{\Lambda}_i:\R\PP^i\to \R$ from before. (We assume that $\lambda_i=i$ and $M$ inherits the product metric.
 		Then 
 		\begin{equation*}
-			d^3_3:EM^3_3\cong \Z_2\to EM^6_4\Z_2
+			d^3_3:EM^3_3\cong \Z_2\to EM^6_4 \cong \Z_2
 		\end{equation*} is an isomorphism
 	\end{proposition}
 	\begin{proof}
@@ -418,13 +432,13 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 	\end{equation*}
 
 	Now we analyze $c_2^*a$ and $c_4^*b$ on their own: 
-	For this we inspect $EM^2_{\infty}(\R\PP^2)=\im(K^0(M,N_1)\to K^0(M))$ and $EM^4_{\infty}(\R\PP^4)=\im(K^0(M,N_3)\to K^0(M))$ similar to Equation (\ref{eq:examplesEMinftyIsFn-1}) and again by similar aguments to the once from Diagramm (\ref{eq:ExamplesThreeKernalsAgree}) we conclude that $EM^2_{\infty}(\R\PP^2)=\im(c_2^*)$ and $EM^4_{\infty}(\R\PP^4)=\im(c_4^*)\subseteq K^0(\R\PP^4)\cong \Z_4$. Hence,
+	For this we inspect $EM^2_{\infty}(\R\PP^2)=\im(K^0(M,N_1)\to K^0(M))$ and $EM^4_{\infty}(\R\PP^4)=\im(K^0(M,N_3)\to K^0(M))$ similar to Equation (\ref{eq:examplesEMinftyIsFn-1}) and again by similar aguments to the once from Diagramm (\ref{eq:ExamplesThreeKernalsAgree}) we conclude that $EM^2_{\infty}(\R\PP^2)=\im(c_2^*)$ and $EM^4_{\infty}(\R\PP^4)=\im(c_4^*)\subseteq K^0(\R\PP^4)\cong \Z \oplus \Z_4$. Hence,
 	
 	$c_2^*(a)\in EM^2_{\infty}(\R\PP^2)$ and $c_4^*b\in EM^4_{\infty}(\R\PP^4)$.
 
 	 As the later pages of the spectral sequence are subquotients from earlyer ones, we know that $EM^2_{\infty}(\R\PP^2)$ is a subquoptient of $H^2(\R\PP^2)\cong\Z_2$ and $ EM^4_{\infty}(\R\PP^4)$ is a subquotient of $H^4(\R\PP^2)\cong \Z_2$. 
 
-	 So $ 2\cdot c_2^*(a)=0$ and $2\cdot c_4^*(b)=0$. On the other hand, $c_4b^*\in \rK^0(\R\PP^4)\cong \Z_4$. Hence, to live in there and be of order two, we need to be a multiple of two $c_4^*(b)=2w$ for some $w\in \rK^0(\R\PP^4)$.
+	 So $ 2\cdot c_2^*(a)=0$ and $2\cdot c_4^*(b)=0$. On the other hand, $c_4b^*\in \rK^0(\R\PP^4)\cong \Z \oplus \Z_4$. Hence, to live in there and be of order two, we need to be a multiple of two $c_4^*(b)=2w$ for some $w\in \rK^0(\R\PP^4)$.
 	  This results in the calculation
 	\begin{equation*}
 		c^*\circ h^*(a\boxtimes b)=pr_2^*(c_2^*a)\cdot pr_4^*(2w)=pr_2^*(2c_2^*a)\cdot pr_4^*(w)=0\,.
