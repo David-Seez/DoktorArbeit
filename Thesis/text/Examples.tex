@@ -135,15 +135,15 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\begin{align*}
 				\phi_i:B^n &\to V_i\\
 				(y_1,\dots y_n)&\mapsto [y_1,\dots,y_i,\sqrt{1-\norm{y}_2^2},y_{i+1},\dots,y_n]\,.
-			\end{align*} Now the image gives representatives of norm one and hence in this chart we calculate:
+			\end{align*} Now the image gives representatives of euclidean norm one and hence in this chart we calculate:
 			\begin{align*}
 				\tilde{\Lambda}\circ \phi_i(y_1,\dots,y_n)
 				&= \sum_{j=1}^iy_i^2\lambda_{j-1}+\lambda_i({1-\norm{y}_2^2})+\sum_{j=i+1}^n y_j^2\lambda_j\\
 				&= \sum_{j=1}^iy_i^2\lambda_{j-1}+\lambda_i(1-\sum_{j=1}^n y_j^2 )+\sum_{j=i+1}^n y_j^2\lambda_j \\
 				&= \sum_{j=1}^iy_i^2(\lambda_{j-1}-\lambda_i)+\lambda_i+\sum_{j=i+1}^n y_j^2(\lambda_j-\lambda_i)
-			\end{align*} With this local description we can calculate the hession in $[e_i]=\phi_i(0)$:
+			\end{align*} With this local description we can calculate the hession of $\frac{1}{2}\tilde{\Lambda}$ in $[e_i]=\phi_i(0)$:
 			\begin{equation*}
-				\restr{\frac{\partial ^2 \frac{1}{2} \tilde{\Lambda}\circ \phi_i}{\partial y_k \, \partial y_l}}{0}=
+				\restr{\frac{\partial ^2 \;\frac{1}{2} \tilde{\Lambda}\circ \phi_i}{\partial y_k \, \partial y_l}}{0}=
 				\begin{cases}
 				0								&\text{ if }k\neq l \\
 				(\lambda_{k-1}-\lambda_i)<0	&\text{ if }k=l\leq i \\
@@ -164,7 +164,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 
 		
 
-			\begin{definition}[Orientations]
+			\begin{definition}[Orientations]\label{def:example-OrientationRealProjectiveSpace}
 				For orienting the unstable manifolds we make use of the projection $\R^{n+1}\supseteq S^n\to \R\PP^n$. Hence, we can lift $T_{[e_i]}\R\PP^n $ to $T_{\pm e_i}S^n$ and include that into $T_{\pm e_i}\R^{n+1}$, where we have the maps $Q_{\pm e_i}:\R^{n+1}\to T_{\pm e_i}\R^{n+1}$. In this way we get two canonical lifts of the tangent space:
 				\begin{center}
 					\begin{tikzcd}
@@ -193,8 +193,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 				\end{center}
 			\end{definition}
 			Now we know how the groups in the Morse chain complex are looking. The next step is the boundary operator:
-			\begin{lemma}\label{lem:examples-coboundaryMorseProjective}
-				The differential in $C^*(\R\PP^n,\Lambda^*)$ with the right orientations act as
+			\begin{lemma}\label{lem:examples-coboundaryMorseProjective} Given the Riemannian manifold $\R\PP^n$ with the Morse Smale function $f\coloneq \frac{1}{2}\tilde{\Lambda}$ and oriented unstable manifolds as in Definition \ref{def:example-OrientationRealProjectiveSpace}. The Morse coboundary map in $C^*(\R\PP^n,\Lambda^*)$ acts as
 						\begin{equation*}
 					\partial_i([e_i])=n([e_{i-1}],e_i) [e_{i+1}]= ({(-1)}^i-1)[e_{i+1}]
 				\end{equation*}	
@@ -300,14 +299,14 @@ We start with an easy example, but go through a lot of details, to get used to t
 		N_{n+1}\simeq N_m\cup_\phi D^n
 	\end{equation*} Now we need to analyce the attaching map $\phi$:
 \end{comment} 
-Notice how for all $i$ the sublevelset $\tilde{\Lambda}^{-1}(-\infty,\lambda_i]$ is an embedded projective space $\R\PP^i$.To show that $N_i$ is homotopically equivalent we start by noticing that $N_i\simeq \tilde{\Lambda}^{-1}(-\infty,\lambda_{i-1}+\epsilon)$ for all $\epsilon>0$ small enough. Now the next step is to get rid of epsilon. Let $L_\epsilon$ denote $\tilde{\Lambda}^{-1}(-\infty,\lambda_{i-1}+\epsilon)$ and hence we want to show that $L{\epsilon}\simeq L_0$. For this we define 
+Notice how for all $i$ the sublevelset $\tilde{\Lambda}^{-1}(-\infty,i]$ is an embedded projective space $\R\PP^i$. To show that $N_i$ is homotopically equivalent we start by noticing that $N_i\simeq \tilde{\Lambda}^{-1}(-\infty,{i-1}+\epsilon)$ for all $\epsilon>0$ small enough. Now the next step is to get rid of epsilon. Let $L_\epsilon$ denote $\tilde{\Lambda}^{-1}(-\infty,{i-1}+\epsilon)$ and hence we want to show that $L{\epsilon}\simeq L_0$. For this we define 
 \begin{equation*}
 	H:L_\epsilon \times [0,1] \to L_\epsilon\,\quad ([x],t) \text{ with }\norm{x}=1 \mapsto \left[\sum_{j=1}^i x_je_j +(1-t)\sum_{j>i}x_je_j \right] 
 \end{equation*} 
 First we need to check if this map is well defined in two senses. Is the definition invariant under the chosen representative and do we map into $L_\epsilon$. 
-For the independence of the chosen representative we notice that the image of $x$ and $-x$ differ by sign and hence define the same equivalence class. Also applying $\tilde{\Lambda}$ to the image we notice that the image is less then $\lambda_{i}+\epsilon$. this is true, since $\tilde{\Lambda}$ is a weighted sum of the eigenvalues and the addition of $(1-t)$ decreases the weights on the bigger eigenvalues reducing the overall weighted sum. \todo{in formeln nachrechnen}
+For the independence of the chosen representative we notice that the image of $x$ and $-x$ differ by sign and hence define the same equivalence class. Also applying $\tilde{\Lambda}$ to the image we notice that the image is less then ${i}+\epsilon$. this is true, since $\tilde{\Lambda}$ is a weighted sum of the eigenvalues and the addition of $(1-t)$ decreases the weights on the bigger eigenvalues reducing the overall weighted sum. \todo{in formeln nachrechnen}
 
-Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,\lambda_i]$. 
+Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$. 
 	\end{proof}
 	
 	

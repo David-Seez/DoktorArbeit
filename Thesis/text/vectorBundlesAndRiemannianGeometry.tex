@@ -1,12 +1,12 @@
 	\section{Vector Bundles and Riemannian Geometry}
 \label{sec:background-geometry}
-Due to differential geometry and the theory of vector bundles being areas of mathematics used by mathematicians interested in analytical aspects like curvature, by topologists interested in invariants like Euler characteristics, physicists using the spaces as playgrounds for general relativity theories, and many others, there are numerous competing notational conventions. This thesis lies at the tripoint of differential geometry, dynamical systems, and algebraic topology. Hence, there is no a priori preferred notational convention.
-In this chapter, we establish the necessary background in the theory of vector bundles and Riemannian manifolds whilst not proving all the basics, we establish the notation used throughout this thesis. We establish manifolds and vector bundles in parallel, as they are interdependent on one another.
+Since differential geometry and the theory of vector bundles are used by mathematicians interested in analytical aspects like curvature, by topologists interested in invariants like Euler characteristics, phyphysicists who use them as the setting for general relativity, and many others, there are numerous competing notational conventions. This thesis lies at the tripoint of differential geometry, dynamical systems, and algebraic topology. Hence, there is no a priori preferred notational convention.
+In this section, we establish the necessary background in the theory of vector bundles and Riemannian manifolds whilst not proving all the basics, we establish the notation used throughout this thesis. We establish manifolds and vector bundles in parallel, as they are interdependent.
 %\subsection{Differentiable Structures on Topological Manifolds}
-We begin by defining a topological manifold. Afterwards, we equip that space with increasingly more structure and hence reduce the generality until we arrive at the playground of the thesis: 
+We begin by defining a topological manifold. Afterwards, we equip this space with increasingly more structure and hence reduce the generality until we arrive at the playground of the thesis: 
 
 \begin{definition}[Topological Manifold] \label{def:vb-topologicalManifold}
-	A second countable Hausdorff space $M$ is called a \textbf{topological manifold} of dimension $m\in \N$, if it is locally homeomorphic to $\R^m$. To be precise, for all $p\in M$ there exists an open neighbourhood $U\subseteq M$ of $p$, an open set $V\subseteq \R^m$  and a map $\phi:U\to V$ that is a homeomorphism. We call the map $\phi:U\to V$ a \textbf{chart around $p$ on $M$}, and $\phi^{-1}$ a \textbf{local coordinate system around $p$ on $M$}.
+	A second countable Hausdorff space $M$ is called a \textbf{topological manifold} of dimension $m\in \N$ if it is locally homeomorphic to $\R^m$. To be precise, for all $p\in M$ there exists an open neighbourhood $U\subseteq M$ of $p$, an open set $V\subseteq \R^m$  and a map $\phi:U\to V$ that is a homeomorphism. We call the map $\phi:U\to V$ a \textbf{chart around $p$ on $M$}, and $\phi^{-1}$ a \textbf{local coordinate system around $p$ on $M$}.
 \end{definition}
 
 \begin{definition}[Differentiable Manifold] \label{def:vb-differentiableManifold}
@@ -23,33 +23,36 @@ We begin by defining a topological manifold. Afterwards, we equip that space wit
 			is differentiable of class $r$.
 		\end{enumerate}
 		We call such an atlas a $C^r$-atlas.
-		\item Two $C^r$-atlases $\mathfrak{A}$ and $\mathfrak{B}$ are called \textbf{equivalent} if the family $\mathfrak{A}+\mathfrak{B}=\left(\phi_i,\phi_j\right)_{ij}$ is a $C^r$-atlas.
+		\item Two $C^r$-atlases $\mathfrak{A}=(\phi_i)_{i\in I}$ and $\mathfrak{B}=(\psi_j)_{j\in J}$ are called \textbf{equivalent} if the family $\mathfrak{A} \sqcup \mathfrak{B}=\left(\phi_i,\phi_j\right)_{ij}$ indexed by $I\sqcup J$ is a $C^r$-atlas. It is easy to see, that this yealds an equivalence relation.
 	\end{enumerate}
 	A \textbf{differentiable structure of class $r$} on $M$ is an equivalence class $c$ of $C^r$-atlases. 
-	For $r=\infty$, we call the pair $(M,c)$ a smooth manifold.
+	For $r=\infty$, we call the pair $(M,c)$ a \textbf{smooth manifold}.
 \end{definition}
 \begin{remark}
-	The requirement of second countabilitys together with Hausdorff ensures that we have partitions of unitiy suborinate to an open cover of the manifolds. In the smooth case we can assume the continuous maps of the partition to be smooth. 
+	The requirement of second countability together with the Hausdorff property ensures that we have partitions of unity subordinate to an open cover of the manifold. Here, the partition of unity is in general only locally finite, i.e. every point has a neighbourhood that meets only finitely many of the supports $\supp(f_i)$. In particular, the sum $\sum_i f_i$ is locally a finite sum. In the smooth case, we can assume the functions of the partition to be smooth. 
 \end{remark}
 
+
+
+
 \begin{corollary}
-	Every transition function $\phi_{ij}$, $i,j\in I^2$ of a differentiable atlas $\mathfrak{A}=(\phi_i)_{i\in I}$ is not merely a homeomorphism but also a diffeomorphism. This follows from the fact that $\phi_{ij}^{-1}=\phi_{ji}$ which provides smooth inverses.
+	Every transition function $\phi_{ij}$, $i,j\in I^2$ of a differentiable atlas $\mathfrak{A}=(\phi_i)_{i\in I}$ of class $r$ is not merely a homeomorphism but also a $C^r$-diffeomorphism. This follows from the fact that $\phi_{ij}^{-1}=\phi_{ji}$ which provides $C^r$-inverses.
 \end{corollary}
 
 \begin{definition}[Smooth Functions] \label{def:vb-smoothFunctions}
 	Let $(M,c)$ be a differentiable manifold of class $r$ and $U\subseteq M$ open. We call a continuous function 
 	\begin{align*}
 		f:U \to \R
-	\end{align*} \textbf{differentiable of class $r$}, if for any chart (and hence for all) $(\phi_i)_{i\in I}=\mathfrak{A}\in c$ the compositions $f\circ \phi_i^{-1}$ are differentiable of class $r$. For $r=\infty$ we define:
+	\end{align*} \textbf{differentiable of class $r$} if for any atlass (and hence for all) $(\phi_i)_{i\in I}=\mathfrak{A}\in c$ the compositions $f\circ \phi_i^{-1}$ (on the common domain) are differentiable of class $r$. For $r=\infty$ we define:
 	\begin{align*}
 		\mathcal{E}(U)=\{f :  U \to \R \text{ continuous}~|~ f \text{ is differentiable of class }\infty \} .
 	\end{align*}
 \end{definition} 
 
 
-\begin{corollary}
-	Let $(M,c)$ be a smooth manifold of dimension $m$ and $U\subseteq M$ be an open subset. With pointwise defined operations, the set $(\mathcal{E}(U),+,\cdot,\circ)$ becomes an $\R-$algebra. Furthermore, $\mathcal{E}$ becomes a sheaf of $\R$-algebras.
-\end{corollary}
+\begin{proposition}
+	Let $(M,c)$ be a smooth manifold and $U\subseteq M$ be an open subset. With pointwise defined operations, the set $(\mathcal{E}(U),+,\cdot)$ together with scalar multiplication becomes an $\R$-algebra. Furthermore, $\mathcal{E}$ becomes a sheaf of $\R$-algebras.
+\end{proposition}
 \begin{proof}
 	There is not really a need for a proof. However, it might help to work through the definition of a sheaf. First, $\mathcal{E}$ is a presheaf, where the restriction in the domain of a function gives the needed restriction homomorphism:
 	\begin{align*}
@@ -58,20 +61,20 @@ We begin by defining a topological manifold. Afterwards, we equip that space wit
 	\end{align*} The required properties of a presheaf are trivial. Furthermore, this gives a sheaf as the requirement of locality is trivial for functions and the property of gluing is also trivial for functions, since differentiability is a local property.
 \end{proof}
 \begin{definition}
-	If $p\in M$ is fix, $f\in \mathcal{E}(U)$ and $g\in \mathcal{E}(U')$ such that $p\in U\cap U'$ we say that $f$ and $g$ have the same \textbf{germ in $p$}, if there is another open neighbourhood $W\subseteq U\cap U'$ of $p$ such that $\restr{f}{W}=\restr{g}{W}$. This defines an equivalence relation $\sim_p$. An equivalence class $s$ of local functions around $p$ is called a \textbf{germ in $p$}. We write $s=f_p$, if $s=[f]$ with $f\in \mathcal{E}(U)$. 
+	If $p\in M$ is fixed, $f\in \mathcal{E}(U)$ and $g\in \mathcal{E}(U')$ such that $p\in U\cap U'$ we say that $f$ and $g$ have the same \textbf{germ in $p$}, if there is another open neighbourhood $W\subseteq U\cap U'$ of $p$ such that $\restr{f}{W}=\restr{g}{W}$. This defines an equivalence relation $\sim_p$. An equivalence class $s$ of local functions around $p$ is called a \textbf{germ at $p$}. We write $s=f_p$, if $s=[f]$ with $f\in \mathcal{E}(U)$. 
 	We write 
 	\begin{align*}
-		\mathcal{E}_p(M)=\left. \left( \sum_{U \text{open},p\in U }\mathcal{E}(U)\right)\middle/ \sim_p \right. \, 
-	\end{align*} for the set of germs, and call it the \textbf{stalk in $p$}. Where $\sum$ denotes the co-product (disjoint union) in $\Top$.
+		\mathcal{E}_p(M)=\left. \left( \bigsqcup_{U \text{open},p\in U }\mathcal{E}(U)\right)\middle/ \sim_p \right. \, 
+	\end{align*} for the set of germs and call it the \textbf{stalk at $p$}. 
 \end{definition}
-\begin{corollary}
-	For a smooth manifold $(M,c)$ the set $\mathcal{E}_p(M)$ inherits an $\R-$algebra structure from the $\mathcal{E}(U)$. Furthermore, it carries a natural (evaluation-)homomorphism:
+\begin{proposition}
+	For a smooth manifold $(M,c)$ the set $\mathcal{E}_p(M)$ inherits an $\R$-algebra structure from the $\mathcal{E}(U)$. Furthermore, it carries a natural evaluation homomorphism:
 	\begin{align*}
 		\mathrm{eval}_p: \mathcal{E}_p(M) & \to \R \\
 		f_p  & \mapsto f(p)\eqcolon f_p(p)
 	\end{align*}
 	The stalks are also local rings with maximal ideal $\mathfrak{m}_p=\ker(\mathrm{eval}_p)$. Hence, the pair $(M,\mathcal{E})$ gives us a locally ringed space.
-\end{corollary}
+\end{proposition}
 \begin{proof}
 	We only need to verify the local ring structure of the stalks. An element $f_p\in \mathcal{E}_p(M)$ is invertible if and only if $f(p)\neq 0$, equivalently if $f_p\notin \ker(\mathrm{eval}_p)$. Thus $\mathcal{E}_p(M) \big/ \ker(\mathrm{eval}_p)$ is a field, which proves that $\ker(\mathrm{eval}_p)$ is maximal.
 \end{proof}
@@ -79,46 +82,44 @@ We begin by defining a topological manifold. Afterwards, we equip that space wit
 
 
 \begin{definition}
-	Let $(M,c)$ be a smooth manifold of dimension $m$ and $p\in M$. We call an $\R$-linear map $\delta:\mathcal{E}_p(M)\to \R$ a \textbf{derivation}, if it satisfies the Leibniz rule:
+	Let $(M,c)$ be a smooth manifold of dimension $m$ and $p\in M$. We call an $\R$-linear map $\delta:\mathcal{E}_p(M)\to \R$ a \textbf{derivation} if it satisfies the Leibniz rule:
 	\begin{align*}
 		\delta(f_p\cdot g_p)=\delta(f_p)g_p(p)+f_p(p)\delta(g_p) \quad \text{for all }f_p,g_p\in \mathcal{E}_p(M) \, .
 	\end{align*}
-	We call $\mathrm{Der}_{\R}(\mathcal{E}_p(M),\R)$ the set of derivations and give it an $\R$-vector space structure by pointwise operations. We define the \textbf{tangent space of $M$ at $p$} to be the vector space
+	We call $\mathrm{Der}_{\R}(\mathcal{E}_p(M),\R)$ the set of derivations and give it an $\R$-vector-space structure by pointwise operations. We define the \textbf{tangent space of $M$ at $p$} to be the vector space
 	\begin{align*}
 		T_pM \coloneq \mathrm{Der}_{\R}(\mathcal{E}_p(M),\R) \, .
 	\end{align*}
 \end{definition}
-\begin{corollary}
-	Let $(M,c)$ be a smooth manifold of dimension $m$ and $\phi:U\to V$ be a chart around $p$ with $x_0=\phi(p)$ (where $\phi \in \mathfrak{A}\in c$). Then we define the derivation
+\begin{definition}
+	Let $(M,c)$ be a smooth manifold of dimension $m$ and $\phi:U\to V$ be a chart around $p$ with $x_0=\phi(p)$ (where $\phi \in \mathfrak{A}\in c$). We define the derivation
 	\begin{align*}
 		\partial_i(p) : \mathcal{E}_p(M) &\to \R \\
 		f_p & \mapsto \partial_i(p)(f_p)\coloneq \frac{\partial(f\circ \phi^{-1})}{\partial x_i}\big|_{x_0}\,.
-	\end{align*}This is well-defined and hence gives a tangent vector. Moreover, the family
+	\end{align*}This is well-defined and hence gives a tangent vector. 
+\end{definition}
+\begin{proposition}
+	The family
 	\begin{align*}
 		\left(\partial_1(p),\dots,\partial_m(p)\right)
-	\end{align*} defines a basis of $T_pM$. Hence, the dimension of $T_pM$ is $m$.
-\end{corollary}
+	\end{align*} is a basis of $T_pM$ (Compare Example 3.15 \cite{Lee2013}). Hence, the dimension of $T_pM$ is $m$. Note, that $\partial_i$ always depend on the choosen chart. 
+\end{proposition}
 
 This is a good point to take a break from smooth manifolds and introduce the structure of vector bundles. 
 
 
 
 
-
-
 %----------Vector bundles-------------------
 
-Analogously to the definition of a smooth manifold, we start by defining families of vector spaces and equip them with increasingly more structure:
-
-
-\begin{definition}[Vector Bundles]\label{def:vb-vectorBundles} Let $\mathbb{K}$ be a field.
-	A \textbf{$\mathbb{K}$ vector bundle} of rank $m$ is a surjection 
+\begin{definition}[Vector Bundles]\label{def:vb-vectorBundles} Let $\mathbb{K}\in \{\R,\C\}$.
+	A \textbf{$\mathbb{K}$-vector bundle} is a surjection 
 	\begin{equation*}
 		\pi: E\to X
 	\end{equation*}such that $E$ and $X$ are topological spaces and $\pi$ is continuous. Furthermore $\pi$ satisfies:
 	 \begin{enumerate}
-	 	\item For all $x\in X$, $\pi^{-1}(x)$ carries the structure of an $m$-dimensional $\mathbb{K}$-vector space.
-	 	\item For all $x\in X$, there exist a neighbourhood $U\subseteq X$ and a homeomorphism 
+	 	\item For all $x\in X$, $\pi^{-1}(x)$ carries the structure of an finite-dimensional $\mathbb{K}$-vector space.
+	 	\item For all $x\in X$, there exist an open neighbourhood $U\subseteq X$ and a homeomorphism 
 		 	\begin{equation*}
 		 		\psi: \restr{E}{U}\coloneq \pi^{-1}(U) \to U\times \mathbb{K}^m \,,
 		 	\end{equation*}
@@ -130,14 +131,31 @@ Analogously to the definition of a smooth manifold, we start by defining familie
 		 		\psi_x: E_x\coloneq \pi^{-1}(x)\to \{x\}\times \mathbb{K}^m 
 		 	\end{equation*} is a vector space isomorphism. 
 	 \end{enumerate}
-	 We call $E$ the \textbf{total space}, $X$ the \textbf{base space}, $E_x$ the \textbf{fibre over $x$} and $\psi$ a \textbf{local trivialisation}.
+	 We call $E$ the \textbf{total space}, $X$ the \textbf{base space}, $E_x$ the \textbf{fibre over $x$} and $\psi$ a \textbf{local trivialisation}. If $\dim E_x=m$ for all $x\in M$ we say $E$ is a rank $m$ vector bundle.
 \end{definition}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.6\textwidth]{example-image}
+  \caption{Platzhalter}
+  \label{fig:platzhalter}
+\end{figure}
+
 \begin{remark}
 	In the context of differential geometry we will mostly consider $\R$ vector bundles. However, the K-theory that we will develop will depend on $\C$ vector bundles.
 \end{remark}
 \begin{definition}
-	Let $\pi: E \to X$ be a vector bundle. A continuous function $s: X\to E$ such that $\pi\circ s=\id_X$ is called a (global) \textbf{section} (if $s:U\subseteq X \to E$ we call it a local section). We denote the space of global sections by $\Gamma(E)$ and by $\Gamma(U)$ the space of local sections over an open subset $U\subseteq X$. 
+	Let $\pi: E \to X$ be a vector bundle. A continuous function $s: X\to E$ such that $\pi\circ s=\id_X$ is called a (global) \textbf{section} (if $s:U\subseteq X \to E$ such that $\pi\circ s=\id_U$ we call it a local section). We denote the space of global sections by $\Gamma(E)$ and by $\Gamma(U)$ the space of local sections over an open subset $U\subseteq X$. 
 \end{definition}
+
+
+
+
+
+
+
+
+
 
 \begin{definition}[Homomorphism of Vector Bundles]\label{def:vb-homomorphismOfVectorBundles}
 	A \textbf{homomorphism between two vector bundles} $\pi: E\to X$ and $\tilde{\pi}: F\to X$ over the same base space is a continuous function $\phi: E \to F$ such that: 
@@ -152,7 +170,7 @@ Analogously to the definition of a smooth manifold, we start by defining familie
 
 \begin{definition}[Pullback of Vector Bundles] \label{def:vb-pullbackOfVerctorBundles}
 	Let $\pi: E\to Y$ be a vector bundle, $X$ be a topological space and $f: X\to Y$ be continuous. Then we define the \textbf{pullback} $f^*{\pi}:f^*(E) \to X$ as follows: 
-	The total space $f^*(E)$ is defined as the subspace of $(x,e)\in X\times E$ such that $f(x)=\pi(e)$, and the map $f^*{\pi}$ is the projection to the second factor restricted to said subspace.
+	The total space $f^*(E)$ is defined as the subspace of $(x,e)\in X\times E$ such that $f(x)=\pi(e)$, and the map $f^*{\pi}$ is the projection to the first factor restricted to said subspace.
 \end{definition}
 \begin{example}
 	Let $\pi:E\to X$ be a vector bundle. For any $Y\subseteq X$ we have the vector bundle 
@@ -160,6 +178,9 @@ Analogously to the definition of a smooth manifold, we start by defining familie
 		\restr{\pi}{Y}:\pi^{-1}(Y)\to Y\,,
 	\end{equation*} which is defined as the pullback along the inclusion of $Y$ into $X$. 
 \end{example}
+\begin{proposition}
+	The pullback of a vector bundle is again a vector bundle.
+\end{proposition}
 \begin{remark}\label{rem:vb-restrictionOfBundles}
 	We will often omit the notation of the projection and denote a vector bundle by its total space. The restriction $	\restr{\pi}{Y}:\pi^{-1}(Y)\to Y$ is often denoted by $\restr{E}{Y}$. The restriction may equivalently be defined by restricting the domain and codomain of the projection. 
 \end{remark}
@@ -217,7 +238,7 @@ Analogously to the definition of a smooth manifold, we start by defining familie
 		f^*(E) \arrow[r,"\pi_2"] \arrow[d,"f^*\pi"]& E \arrow[d,"\pi"]\\
 		X \arrow[r,"f"] &Y
 	\end{tikzcd}
-\end{center} The notion of simplicity is captured by the universal property, that for any other vector bundle $\tilde{\pi}:\tilde{E}\to X$ and function $\tilde{f}:\tilde{E}\to E$ there exists a unique $h:\tilde{E}\to f^*(E)$ (which is given by $h(y)\coloneq (\tilde{\pi}(y),\tilde{f}(y))$ such that the following diagram commutes:
+\end{center} The notion of simplicity is captured by the universal property, that for any other space $\tilde{E}$ with continuous functions $\tilde{\pi}:\tilde{E}\to X$ and $\tilde{f}:\tilde{E}\to E$ there exists a unique $h:\tilde{E}\to f^*(E)$ (which is given by $h(y)\coloneq (\tilde{\pi}(y),\tilde{f}(y))$\,)such that the following diagram commutes:
 
 \begin{center}
 	\begin{tikzcd}
@@ -229,27 +250,27 @@ Analogously to the definition of a smooth manifold, we start by defining familie
 \end{remark}
 
 \begin{definition}[Morphism of Vector Bundles over Different Base Spaces]
-Let $\pi:E\to X$ and $\pi':E'\to X'$ be two vector bundles and $f:X\to Y$ continuous. A \textbf{bundle morphism over $f$} is a map continouos map $\Phi:E\to E'$ such that 
+Let $\pi:E\to X$ and $\pi':E'\to X'$ be two vector bundles and $f:X\to X'$ continuous. A \textbf{bundle morphism over $f$} is a continouos map $\Phi:E\to E'$ such that 
 \begin{equation*}
 	f\circ \pi=\pi'\circ \Phi
 \end{equation*} and for all $x$, the restriction $\phi_x:E_x\to E'_{f(x)}$ is a linear map. 
 \end{definition}
 \begin{remark}
-	Notice how a bundle morphism $\phi$ always factors over the pullback $f^*(E')$. Furthermore, if $\phi_x$ is an isomorphism for all $x$, then $E\cong f^*(E')$.
+	Notice how a bundle morphism $\Phi$ over $f$ always factors through the pullback $f^*(E')$. Furthermore, if $\phi_x$ is an isomorphism for all $x$, then $E\cong f^*(E')$.
 \end{remark}
 \begin{remark}
-	In the context of K-Thery, bundle maps will always be homomorphisms between two vector bundles over the same base space. Hence, we omitt the \textit{over the same base space}. If a bundle map appears that is not over the same base space, we will note that explicitly.
+	In the context of K-thery, bundle maps will always be homomorphisms between two vector bundles over the same base space. In the whole thesis, unless stated otherwise, bundle morphisms are homomorphisms over the same base space.
 \end{remark}
 
 \begin{remark}
-	Let $\pi:E\to X$ be a vector bundle. Then the space of sections $\Gamma(E)$ is a (in general, infinite-dimensional) $\R$-vector space. Furthermore, and more relevant to the purposes of this thesis, we view $\Gamma(E)$ (and $\Gamma(U)$ for open subsets) as a $C(X)$ (or $C(U)$) module.  The latter denotes the ring of continuous functions from $E$ (or $U$) to $\R$. 
+	Let $\pi:E\to X$ be a $\K$-vector bundle. Then the space of sections $\Gamma(E)$ is a (in general, infinite-dimensional) $\K$-vector space. Furthermore, and more relevant to the purposes of this thesis, we view $\Gamma(E)$ (and $\Gamma(U)$ for open subsets) as a $C(X)$-module (or $C(U)$-module).  The latter denotes the ring of continuous functions from $X$ (or $U$) to $\K$. 
 \end{remark}
 
 \begin{example}
-	For any smooth manifold $M$ of dimension $m$ , we can equip the union 
+	For any smooth manifold $M$ of dimension $m$, we can equip the union 
 	\begin{equation*}
 		TM\coloneq \bigsqcup_{p\in M} T_pM
-	\end{equation*} with a topology, such that $\pi: TM\to M$ defines a vector bundle which we call \textbf{tangent bundle}. For this we first define the trivialisations and then equip $TM$ with a topology to make them homeomorphisms: Let $\phi:U\to V$ be a chart on $M$. If we denote the $i$-th coordinate function of $\phi$ by $\phi_i$ we can define the bijection \begin{equation*}
+	\end{equation*} with a topology, such that $\pi: TM\to M$ defines a vector bundle which we call the \textbf{tangent bundle}. For this we first define the trivialisations and then equip $TM$ with a topology to make them homeomorphisms: Let $\phi:U\to V$ be a chart on $M$. If we denote the $i$-th coordinate function of $\phi$ by $\phi_i$ we can define the bijection \begin{equation*}
 	\tilde{\phi}:\pi^{-1}(U)\to V\times \R^m,\quad \xi_p\mapsto \left(\phi(p),{\footnotesize
 	\begin{pmatrix}
 		\xi_p(\phi_1)\\
@@ -264,35 +285,36 @@ Let $\pi:E\to X$ and $\pi':E'\to X'$ be two vector bundles and $f:X\to Y$ contin
 	\end{equation*}
 	Furthermore, $TM$ is a $2m$-dimensional manifold. Using a smooth atlas on $M$ yields a smooth atlas on $TM$ making it a smooth manifold.
 	Notice that the family $\left(\partial_i\right)_i$ is a basis of the $C(U)$-module $\Gamma(U)$. This follows by expressing any section in local coordinates via $\tilde{\phi}$.
-\end{example}
-Notice that $TM$ as a bundle satisfies more than just the bundle definition: Taking two different charts induces two different local trivialisations. Transitioning between them is not just fibrewise linear, but also smooth. This is captured in the definition:
+\end{example} Henceforth we suppress the differentiable structure from the notation.
+Notice that $TM$ as a bundle satisfies more than just the bundle definition: Taking two different charts induces two different local trivialisations. Transitioning between them is not just fibrewise linear, but also smooth. This is captured in the definition of smooth vector bundles:
 
-Henceforth we suppress the differentiable structure from the notation.
+
 
 
 
 \begin{definition}[The Derivative]
-	Let $M$ and $M'$ be smooth manifolds. We call a continuous function $f:M \to M'$ \textbf{smooth}, if for all $\phi\in \mathfrak{A}\in c$ and $\phi'\in \mathfrak{A}'\in c'$ the maps
+	Let $M$ and $M'$ be smooth manifolds. We call a continuous function $f:M \to M'$ \textbf{smooth}, if for all $\phi\in \mathfrak{A}\in c:U\to V$ and $\phi'\in \mathfrak{A}'\in c':U'\to V'$ the maps
 	\begin{align*}
-		\phi'\circ f\circ  \phi^{-1}:V\to V'
-	\end{align*} are smooth. A given smooth function induces a smooth map between the tangent bundles as manifolds as follows:
+		\phi'\circ f\circ  \phi^{-1}:U\cap f^{-1}(U')\to U'
+	\end{align*} are smooth. 
+	A given smooth function induces a smooth map between the tangent bundles as manifolds as follows:
 	\begin{align*}
-		\diff f: TM &\to TM' ~,\diff f_p(\xi_p)(g_p)=\xi((g\circ f)_p)
-	\end{align*}Here, $\xi_p\in T_pM$, $g_p\in \mathcal{E}_p(M')$. The function $\diff f$ is called the \textbf{derivative} or \textbf{pushforward} of $f$.
+		\diff f: TM &\to TM' ~,\diff f(\xi_p)(g_{f(p)})=\xi((g\circ f)_p)
+	\end{align*}Here, $\xi_p\in T_pM$, $g_{f(p)}\in \mathcal{E}_{f(p)}(M')$. The function $\diff f$ is called the \textbf{derivative} (or \textbf{pushforward} )of $f$.
 \end{definition}
 \begin{remark}
-	Notice how the pushforeward $\diff f$ is a bundle morphism over $f$ with the base spaces being $M$ and $M'$. 
+	Notice how the derivative $\diff f$ is a bundle morphism over $f$ with the base spaces being $M$ and $M'$. 
 \end{remark}
 \begin{definition}[Smooth Vector Bundles]
-	A \textbf{smooth vector bundle of rank $r$ } is a surjection $\pi: E \to M$ where the codomain (or base space) is a smooth manifold together with a family of continuous functions (or local trivialisations )
+	A \textbf{smooth vector bundle of rank $n$ } is a surjection $\pi: E \to M$ where $E$ is a topological space, the codomain (or base space) is a smooth manifold together with a family of continuous functions (or local trivialisations )
 \begin{equation*}
 	\Phi_i: \pi^{-1}(U_i)\to U_i\times \R^r
-\end{equation*} such that  $\bigcup_i U_i=M$ and for all overlapping $U_i\cap U_j\neq \emptyset$, the transition functions
+\end{equation*} such that the $U_i$ are open, $\bigcup_i U_i=M$ and for all overlapping  $U_i\cap U_j\neq \emptyset$, the transition functions
 \begin{equation*}
-	\Phi_j\circ \Phi_i^{-1}: \pi^{-1}(U_i\cap U_j) \to (U_i\cap U_j)\times \R^r
+	\Phi_j\circ \Phi_i^{-1}: (U_i\cap U_j)\times \R^r \to (U_i\cap U_j)\times \R^r
 \end{equation*} are of the form 
 \begin{equation*}
-	\Phi_j\circ \Phi_i^{-1}(p,v)=(p,g_{i,j}(v)),\quad \text{ where }\quad g_{i,j}: (U_i\cap U_j) \to \GL(r,\R)
+	\Phi_j\circ \Phi_i^{-1}(p,v)=(p,g_{i,j}(p)(v)),\quad \text{ where }\quad g_{i,j}: (U_i\cap U_j) \to \GL_n(\R)
 \end{equation*} is smooth.
 \end{definition}
 
@@ -302,7 +324,7 @@ Henceforth we suppress the differentiable structure from the notation.
 
 	\caption{A smooth vector bundle (If we ignore the face and feet and assume the hedghogs spines to be infinitly tight and long)}
 \end{figure}
-
+\todo{ Montag 7.12 Kam ich bis hier!}
 \begin{corollary}
 A smooth vector bundle is a smooth manifold and also a vector bundle. The latter is ensured by the codomain of $g_{i,j}$ which is also called the \textbf{structure group}. We can enforce structure on the bundle by reducing the structure group. As a preview: reducing it to $\GL^+(k,\R)$ the linear maps with positive determinant means that we can induce the concept of orientations. Reducing it to $\O(k)$ lets us equip it with a Riemannian metric. 
 \end{corollary}
@@ -324,9 +346,9 @@ The local trivialisations $\partial_i$ of the tangent bundle of a smooth manifol
 
 
 
-\begin{definition}[Homomorphism Bundle]\label{def:vb-homomorphismBundle}
-	Let $W,V$ be vector spaces and $E=V\times X$, $F=W\times X$ the product bundles over $X$. Now any bundle homomorphism $\phi:E\to F$ determines a map $\Phi:X\to \hom(V, W)$ by sending $x\mapsto \phi_x$. With respect to the compact-open topology, this $\Phi$ is continuous. Furthermore, a continuous map $\Phi:X \to \hom(V,W)$ determines a bundle homomorphism $\phi:E\to F$.
-\end{definition}
+\begin{lemma}
+	Let $W,V$ be vector spaces and $E=X\times V$, $F=X\times W$ the product bundles over $X$. Now any bundle homomorphism $\phi:E\to F$ determines a map $\Phi:X\to \hom(V, W)$ by sending $x\mapsto \phi_x$. With respect to the compact-open topology, this $\Phi$ is continuous. Furthermore, a continuous map $\Phi:X \to \hom(V,W)$ determines a bundle homomorphism $\phi:E\to F$.
+\end{lemma}
 
 \begin{proof}
 	Let $\{e_i\}$ and $\{f_i\}$ be bases of $V$ and $W$. Then each $\Phi(x)$ is a matrix $\Phi_{i,j}(x)$, such that:
@@ -334,6 +356,11 @@ The local trivialisations $\partial_i$ of the tangent bundle of a smooth manifol
 		\Phi(x)e_i=\sum_j\Phi(x)_{i,j}f_j\,.
 	\end{equation*} Now $\Phi$ is continuous if and only if $\Phi_{i,j}$ is continuous. Since $\phi(x,v)=(x,\Phi(x)v)$ this is equivalent to $\phi$ being continuous. 
 \end{proof}
+
+\todo{def. Homomorphismusbündel!}
+
+
+
 \begin{lemma}[Isomorphic Vector Bundles]\label{thm:vb-isomorphicVectorBundles}
 	Let $E$ and $F$ be vector bundles and $\phi:E\to F$ be a homomorphism. Then $\phi$ is an isomorphism if and only if all $\phi_x$ are isomorphisms. 
 \end{lemma}

@@ -1,10 +1,10 @@
 \section{Topological Preliminaries}
-This section aims to set the playing ground of the thesis. Since Morse theory needs the topological spaces to be rather restricted and the goal is to relate Morse Homology to topological K-Theory, there is an urge to just not worry about topological nuances. However, for proving things we still need the vocabulary of topological notions. This chapter serves to provide the notions and theorems with references whilst omitting the technical proofs. Steenrod himself writes in his article "A convenient category of topological spaces" \cite{Steenrod1967}:
+This section aims to set the stage of the thesis. Since Morse theory needs the topological spaces to be rather restricted and the goal is to relate Morse homology to topological K-theory, there is an urge to just not worry about topological nuances. However, for proving things we still need the vocabulary of topological notions. This section serves to provide the notions and theorems with references whilst omitting the technical proofs. Steenrod himself writes in his article "A convenient category of topological spaces" \cite{Steenrod1967}:
 
 \begin{quote}
 "Our need is to be able to make a variety of constructions and to know that the results have good properties without the tedious spelling out at each step of lengthy hypotheses such as countably paracompact normal, completely regular, first axiom of countability, metrizable, and so forth. It may be good research technique and an enjoyable exercise to analyse the precise circumstances for which an argument works; but if a developing theory is to be handy for research workers and attractive to students, then simplicity of the fundamentals must be the goal."
 \end{quote}
-Whilst Steenrod argues for the category of \textit{compactly generated Hausdorff spaces} the standard nowadays is the category of \textit{compactly generated weak Hausdorff spaces}. The latter has direct limits, whilst Steenrod's doesn't. One might wonder why we don't just use the category of CW-complexes, like Hatcher does. There are two reasons for this. The main goal is a Morse theoretic Spectral sequence, which relies on a Morse theoretic filtration. It would be a theoretical drawback to assume that all spaces already omit a CW filtration, as such a filtration naturally already leads to a Atiyah Hirzebruch Spectralsequence. The second reason is, that whilst a lot of pointset topological technicalities can be omitted using CW-complexes, not all of them vanish. This results in the necessity of a discussion of those technicalities, or ignoring the details. Hence we stay away from CW complexes. Let us start constructing this convenient category. All topological constructions that are taught in the compulsory section of a university are assumed to be known. Most proves are omitted but can be found in \cite{strickland_cgwh}.
+Whilst Steenrod argues for the category of \textit{compactly generated Hausdorff spaces}, the standard nowadays is the category of \textit{compactly generated weak Hausdorff spaces}.  One might wonder why we don't just use the category of CW complexes, like Hatcher does. There are two reasons for this. The main goal is a Morse-theoretic spectral sequence, which relies on a Morse-theoretic filtration. It would be a theoretical drawback to assume that all spaces already admit a CW filtration, as such a filtration naturally already leads to a Atiyah-Hirzebruch spectral sequence. The second reason is that, whilst a lot of point-set-topological technicalities can be omitted using CW complexes, not all of them vanish. This makes it necessary either to discuss these technicalities or to ignore them. Hence, we stay away from CW complexes. Let us start constructing this convenient category. All topological constructions that are taught in the compulsory section of a university are assumed to be known. Proofs are omitted but can be found in \cite{strickland_cgwh}.
 \subsection{Compactly Generated Weak Hausdorff Spaces}
 \begin{figure}
     \centering
@@ -16,14 +16,14 @@ Whilst Steenrod argues for the category of \textit{compactly generated Hausdorff
 \end{remark}
 
 \begin{definition}[Compactly Generated]\label{def:topPre-compactlyGenerated}
-    A topological space $X$ is \textbf{compactly generated}, if a subset $A\subseteq X$ is closed, if and only if for all compact $K$ and continuous $f:K\to X$ $f^{-1}(A)$ is closed. 
+    A topological space $X$ is \textbf{compactly generated} if a subset $A\subseteq X$ is closed, if and only if for all compact $K$ and continuous $f:K\to X$ the preimage $f^{-1}(A)$ is closed. 
 \end{definition}
 \begin{definition}[Weak Hausdorff]\label{def:topPre-weakHausdorff}
-    A topological space $X$ is called \text{weak Hausdorff}, if for all compact spaces $K$ and continuous map $f:K\to X$ the image $f(K)$ is closed in $X$. 
+    A topological space $X$ is called \textbf{weak Hausdorff}, if for every compact space $K$ and every continuous map $f:K\to X$ the image $f(K)$ is closed in $X$. 
 \end{definition}
 
 \begin{definition}
-    We call the category of compactly generated weak Hausdorff spaces together with continuous functions as morphisms $\CGWH$. 
+    We denote by $\CGWH$ the category of compactly generated weak Hausdorff spaces together with continuous functions as morphisms. 
 \end{definition}
 
 \begin{proposition}\label{prop:topPre-spacesThatAreCGWH}
@@ -34,17 +34,17 @@ Whilst Steenrod argues for the category of \textit{compactly generated Hausdorff
 	\item Every metric space is compactly generated weak Hausdorff.
     \item Every disjoint union of compactly generated weak Hausdorff spaces is compactly generated weak Hausdorff.
     \item If $X$ is compactly generated weak Hausdorff and $Y$ locally compact Hausdorff, then $X\times Y$ is compactly generated weak Hausdorff in the product topology.
-    \item If $X$ is compactly generated weak Hausdorff and $Y\subseteq X$ a closed subset of $X$. Then the quotient topology on $X\big/ Y$ is compactly generated and weak Hausdorff.
+    \item If $X$ is compactly generated weak Hausdorff and $Y\subseteq X$ a closed subset of $X$, then the quotient topology on $X\big/ Y$ is compactly generated and weak Hausdorff.
 \end{enumerate}
 
 \end{proposition}
-There is another caveat and reason for the usage of $\CGWH$. If we view two CW-complexes as topological spaces, their product might not be a CW-complex. However as objects in $\CGWH$ their product is a CW-complex. The reason behind this is that the general product doesn't produce the final topology; when it fails to be compactly generated it is strictly coarser than the CW-topology. Passing to the product in $\CGWH$ (hence making the topologgy finer to become compactly generated) repairs this, and the product of CW-complexes is again a CW-complex.
+There is another caveat and reason for the usage of $\CGWH$. If we view two CW-complexes as topological spaces, their product might not be a CW-complex. However, as objects in $\CGWH$ their product is a CW-complex. The reason behind this is that the general product doesn't produce the final topology. When it fails to be compactly generated it is strictly coarser than the CW-topology. Passing to the product in $\CGWH$ (hence making the topology finer to become compactly generated) repairs this, and the product of CW complexes is again a CW complex.
 \begin{remark}
-    From now on all topological spaces will be compactly generated weak Hausdorff. For such spaces the product $X\times Y$ always means the product in $\CGWH$.Proposition \ref{prop:topPre-spacesThatAreCGWH} (6) tells us: If one of the factors is also locally compact Hausdorff, the product in $\CGWH$ agrees with the classsical product.
+    From now on all topological spaces will be compactly generated weak Hausdorff. For such spaces the product $X\times Y$ always means the product in $\CGWH$. Proposition \ref{prop:topPre-spacesThatAreCGWH} (6) tells us: If one of the factors is also locally compact Hausdorff, the product in $\CGWH$ agrees with the classical product.
 \end{remark}
 
-For the construction of topological K-Theory we will heavily rely on the two theorems from pointset topology:
-\begin{theorem}[Tietze Extension Theorem] Let $X$ be a normal space (and hence the theorem is true in $\CGWH$), $Y\subseteq X$ a closed subspace, $V$ a finite dimensional real vector space, and $f:Y\to V$ a continuous map. Then there exists a continuous map $g:X\to V$ such that $\restr{g}{Y}=f$.
+For the construction of topological K-theory we will heavily rely on the following two theorems from point-set topology:
+\begin{theorem}[Tietze Extension Theorem] Let $X$ be a normal space (for instance a compact space), $Y\subseteq X$ a closed subspace, $V$ a finite-dimensional real vector space, and $f:Y\to V$ a continuous map. Then there exists a continuous map $g:X\to V$ such that $\restr{g}{Y}=f$.
 \end{theorem}
 \begin{theorem}[Existence of Partitions of Unity] Let $X$ be a compact space, $\{U_i\}$ a finite open covering. Then there exist continuous maps $f_i:X\to \R$ such that:
     \begin{enumerate}
@@ -55,6 +55,8 @@ For the construction of topological K-Theory we will heavily rely on the two the
 Such a collection $\{f_i\}$ is called a \textbf{partition of unity}.
 \end{theorem}
 \subsection{Topological Pairs}
+
+Many cohomology theorys have relative versions that work over pairs such that the smaller space has some wiggle room in the larger one. This is the homotopy extension Property:
 \begin{figure}
 	\centering
 	\includegraphics[width=0.7\textwidth]{text/images/homotopyExternsionProperty.pdf}
@@ -63,7 +65,25 @@ Such a collection $\{f_i\}$ is called a \textbf{partition of unity}.
 \begin{definition}[Homotopy Extension Property]
 	Let $(X,A)$ be a topological pair, i.e. $A\subseteq X$. The pair satisfies the homotopy extension property if for any map $f:X\to Y$ and any homotopy $f_t:A\to Y$ with $f_0=\restr{f}{A}$ there exists an extension $\tilde{f}_t:X\to Y$ with $ \restr{\tilde{f}_t}{A}=f_t$ and $\tilde{f}_0=f$. The inclusion $i:A\to X$ of such a pair is called a \textbf{cofibration}.
 	We denote the category of pairs of compactly generated weak Hausdorff spaces where the inclusion is a cofibration by $\mathbf{CGWH}^2_{\mathbf{cof}}$.
-\end{definition} A more intuitive but (for $A$ closed in $X$) equivalent definition is:
+\end{definition} 
+This homotopy extension Property results in the statement 
+\begin{lemma}
+	If the pair $(X,A)$ satisfies the homotopy extension property and $A$ is contractible, then the quotient map 
+	\begin{equation*}
+		q: X\to X\big/ A
+	\end{equation*} is a homotopy equivalence.
+\end{lemma}
+We will not relie on said property for our pairs but rather restrict ourself to compact pairs:
+
+\begin{definition}\label{def:topPrel-compactPair}
+	Let $X$ be a compact space and $A\subseteq X$ be closed in $X$. Then, we call the pair $(X,A)$ a \textit{compact pair}.
+\end{definition}
+\begin{corollary}
+	Notice that for a compact pair $(X,A)$ it holds that $X/A$ is still compact. 
+\end{corollary}
+The reason why we are able to loose up the requirements of the inclusion $A\to X$ as long as $X$ is compacts is due to Lemma \ref{lem:kTheo-collapsingOfContractibleSubspace}, which states that topologically $ X\to X\big/ A$ might not be an equivalence, but through the lense of the $K$ functor, it is an equivalence. 
+\begin{comment}
+A more intuitive but (for $A$ closed in $X$) equivalent definition is:
 \begin{definition} \todo{Falsche Definition !!}
 	 If $(X,A)$ is a topological pair, $A$ is closed in $X$  and there is a continuous function $u:X\to I$ and a Homotopy $H:X\times I\to X$ such that 
 	 \begin{enumerate}
@@ -105,6 +125,7 @@ If we encounter an NDR pair in this thesis that lives in a manifold, we will oft
     We call a pointed topological space $(X,x_0)$ well pointed, if the inclusion $x_0\to X$ is a cofibration. We denote the category of well pointed compactly generated weak Hausdorff spaces by 
 	$\mathbf{CGWH}^*_{\mathbf{cof}}$ .
 \end{definition}
+
 \subsection{Mapping Spaces}
 
 \begin{definition}[Compact-open topology]
@@ -122,3 +143,5 @@ If we encounter an NDR pair in this thesis that lives in a manifold, we will oft
 		C(X,C(Y,Z))\to C(X\times Y,Z)
 	\end{equation*} is a homeomorphism.
 \end{proposition}
+
+\end{comment}ä
