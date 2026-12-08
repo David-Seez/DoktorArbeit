@@ -1,5 +1,6 @@
 \section{Complex K-Theory}
 \subsection{Mathematical Goals}
+
 \subsection{Classification of Vector Bundles}
 The first goal is to classify all vector bundles over sufficiently nice spaces. The latter refers to spaces admitting partitions of unity for which Tietze's extension theorem holds. For simplicity we just consider compact spaces. Along the way we will discover that the set of isomorphism classes of vector bundles is a homotopy invariant.
 
@@ -547,17 +548,16 @@ If we build the direct limit of sets and all the maps of the direct system are i
 	We need the following categories of topological spaces:
 	\begin{itemize}
 		\item $\TopC$ is the category of compact spaces.
-		\item $\TopCPoint$ is the category of pointed compact spaces.
-		\item $\TopCPair$ is the category of compact pairs meaning that the smaller space is closed in the compact bigger space.
+		\item $\TopCPoint$ is the category of well-pointed compact spaces.
+		\item $\TopCPair$ is the category of pairs of compact spaces, where the inclusions are cofibrations.
 	\end{itemize}
 	Here, we have the natural functors:
 	\begin{itemize}
 		\item $\TopCPair \to \TopCPoint$ by sending a pair $(X,Y)\mapsto (X/Y,[Y])$ with obvious morphisms. If $Y=\emptyset$ this is the disjoint union of $X$ with a point.
-		\item $\TopC \to \TopCPair$ by sending $X\mapsto (X,\emptyset)$ again with obvious morphisms. The inclusion of $\emptyset$ into $X$ is a cofibration, as the empty set itself is an open neighbourhood and hence the pair is a NDR pair.
-		\item $\TopC \to \TopCPoint$ as the composition. 
+		\item $\TopC \to \TopCPair$ by sending $X\mapsto (X,\emptyset)$ again with obvious morphisms.
+		\item $\TopC \to \TopCPoint$ as the composition. Again, the inclusion of $[\emptyset]$ into the disjoint union $X \sqcup [\emptyset]$ is a cofibration, as $\{[\emptyset]\}$ is an open neighbourhood of itself.
 	\end{itemize}
-	If we descend to the category where the morphisms are homotopy classes of maps, we get the categories $\hTopC$, $\hTopCPoint$ and $\hTopCPair$. 
-	%Furthermore, the construction gives a functor from the category of abelian semigroups to the category of abelian groups. 
+	If we descend to the category where the morphisms are homotopy classes of maps, we get the categories $\hTopC$, $\hTopCPoint$ and $\hTopCPair$. Furthermore, the construction gives a functor from the category of abelian semigroups to the category of abelian groups. 
 \end{definition}
 
   \begin{definition}[Grothendieck Group and Ring]\label{def:kTheo-grothendiekGroupAndRing}
@@ -708,9 +708,6 @@ the sections $c_X^*, c_Y^*$) controls the $K(x_0)$-summand.
 \begin{proof}
 	The proof follows immediately from the naturality of the splitting in Corollary \ref{cor:kTheo-splittingReducedGroupNatural}.
 \end{proof}
-\begin{corollary} \label{cor:kTheo-collapsContractibleSpacePointedKiso}
-	Let $(X,A)$ be a compact pair and $X$ pointed with the basepoint $x_0$ beeing contained in $A$. Lemma \ref{lem:kTheo-collapsingOfContractibleSubspace} tells us that $K(X)\cong K(X/A)$ and the isomorphism is topologically induced by the collaps with the inverse being the trivialization which is not topologically induced. This statement decends to $\rK(X)\cong \rK(X/A)$ where the latter is pointed by $[x_0]=[A]$.
-\end{corollary}
 \begin{corollary}\label{cor:kTheo-unpointedReducedIsNonReduced}
 	Let $X$ be a compact Hausdorff space, and let 
 	\begin{equation*}
@@ -870,6 +867,9 @@ This concludes the calculation of $\pi_S^{-1}\circ \pi_s=\id$ and $\pi_s\circ\pi
 		A\wedge B \cong \overline{(A\wedge B)^{\circ}}\cong \overline{(B\wedge A)^{\circ}}\cong B \wedge A
 	\end{align}
 \end{proof}
+\begin{remark}
+	The statement about associativity can be extended to the category of $\mathbf{CGWH}^*_{\mathbf{cof}}$, but not all pointed topological spaces. \todo{ref einfügen}
+\end{remark}
 
 \begin{definition} [Convention]\label{def:ktheo-wedgeOfShoperesIsSphere}
 	Let $\pi_s^n$ denote the compactified stereographical projection $\overline{S^n}\to \overline{\R^n}$ 
@@ -910,15 +910,7 @@ This concludes the calculation of $\pi_S^{-1}\circ \pi_s=\id$ and $\pi_s\circ\pi
 		S(X)\coloneq X\times I \big/ \sim
 	\end{eqnarray} where $(x,t)\sim(x',t')$ if $t=1$ or $t=0$. Here we identify the top to a point and the bottom to a different point. ($(x,1)\nsim (0,0)$). We view $(S(X),[(x,1)])$ as a pointed space.
 \end{definition}
-In general the reduced and unreduced suspension differ. However, from the K-theoretic viewpoint there is a natural isomorphism: 
-
-\begin{proposition}\label{prop:kTheo-reducedAndUnreducedSuspensionIsoK}
-	For any pointed compact space $(X)$ with basepoint $x_0$ the quotient map $S(X)\to S(X) / ({x_0} \times I)\cong \Sigma(X)$ induces an isomorphism in the reduced K-groups.
-\end{proposition}
-\begin{proof}
-	We apply Corollary \ref{cor:kTheo-collapsContractibleSpacePointedKiso} to the pair $(S(X),\{x_0\}\times I)$.
-\end{proof}
-\begin{comment}
+In general the reduced and unreduced suspension differ. However, under the following condition there will be a natural homotopy equivalence:
 \begin{lemma}\label{lem:kTheo-wellpointedImpliesCylinderCofibration}
 If $(X,x_0)$ is well-pointed, then the inclusion 
 $\{x_0\}\times I \hookrightarrow S(X)$ is a cofibration.
@@ -936,13 +928,8 @@ This proof is omitted but is Proposition 5.1.16 in \cite{tomdieck2008algebraic}.
 		S(X)\big/{x_0}\cong (I/\partial I)\times X \big/ (I/\partial I) \vee X = \underbrace{(I/\partial I)}_{\cong S^1}\wedge X \cong \Sigma(X)
 	\end{equation*} concludes the proof.
 \end{proof}
-
-
-\end{comment}
-
-
 \begin{definition}[Convention]
-	To make the Isomorphism of Proposition \ref{prop:kTheo-reducedAndUnreducedSuspensionIsoK} canonical, we need to fixate all appearing isomorphisms. Whilst the quotient map is already canonical (and thereby its induced isomoorphism),we only need to fix the identification$(I/\partial I)\cong S^1$. Let $\pi_S:S^1\to \R$ be the stereographic projection from Definition \ref{def:orient-fromRelaSpaceToTheSphere}, and define
+	To make the Corollary \ref{cor:kTheo-reducedSuspensionIsSuspension} canonical, we need to fix all congruences (at least up to homotopy). In the proof of said corollary, we see, that there is only one non canonical homeomorphism, which is the one $(I/\partial I)\cong S^1$. Let $\pi_S:S^1\to \R$ be the stereographic projection from Definition \ref{def:orient-fromRelaSpaceToTheSphere}, and define
 	\begin{equation*}
 		g: I \to \R\,,\qquad t\mapsto \tan(t(t-\sfrac{1}{2}))\,.
 	\end{equation*}
@@ -1211,18 +1198,17 @@ Where $i$ is the inclusion $\{p\}\to X$ and $c_p$ is the collapse $X\to \{p\}$. 
 	\end{equation*} Notice again, that for $\tilde{A}=A\oplus \Idm_1\in GL_{n+1}(\C)$, we have $U_{\tilde{A}}=U_A\oplus \Idm_1\in U(n+1)$. Now the space of positive-definite Hermitian matrices is convex. This is just a calculation of all the axioms for the matrices on the connecting line of two positive-definite Hermitian matrices. But as a convex space, it is contractible.
 \end{proof}
 \begin{lemma}\label{lem:kTheo-reducedSuspendedKGroupHomotopically}
-	For a connected compact pointed space $X$, we have a natural homomorphism
+	For a connected pointed space $X$ with well sitting basepoint, we have a natural homomorphism
 	\begin{equation*}
 		\tilde{K}(\Sigma X)\cong [X,U]
 	\end{equation*} The group structure in $[X,U]$ comes from viewing $[X,U]$ as the direct limit of abelian groups $\colim[X,\GL_n(\C)]$, where the group structure is derived from the one in $\GL_n(\C)$.
 \end{lemma}
 
 \begin{proof}
-	If the base point is well sitting, we can apply Proposition \ref{prop:kTheo-reducedAndUnreducedSuspensionIsoK}, which gives us the natural isomorphism
-	\begin{eqnarray*}
-		\rK(\Sigma X)\cong \rK(S(X))
-	\end{eqnarray*}
-	Now $S(X)$ itself can be cut into two contractible cones 
+	If the base point is well sitting, we can apply Corollary \ref{cor:kTheo-reducedSuspensionIsSuspension}, which gives us the homotopy equivalence
+	\begin{equation*}
+		\Sigma X \simeq S(X)\,.
+	\end{equation*} Now $S(X)$ itself can be cut into two contractible cones 
 	\begin{equation*}
 		\begin{array}{ll}
 			C_+(X) \coloneq & \{(x,t)\in S(X) \,|\, t\geq \frac{1}{2} \}\\
@@ -1282,7 +1268,7 @@ Where $i$ is the inclusion $\{p\}\to X$ and $c_p$ is the collapse $X\to \{p\}$. 
 \end{proof}
 \begin{remark}
 	The proof of Lemma \ref{lem:kTheo-reducedSuspendedKGroupHomotopically} gives a slightly more general statement:
-	For a connected pointed compact space $(X,x_0)$ with a splitting into two contractible parts $X^+$ and $X^-$ with $x_0\in A\coloneq X^+\cap X^-$ and $X^+\cup X^-=X$ and the inclusion of $A$ into the two contractible parts are cofibrations, there is a natural group isomorphism
+	For a connected well pointed topological space $(X,x_0)$ with a splitting into two contractible parts $X^+$ and $X^-$ with $x_0\in A\coloneq X^+\cap X^-$ and $X^+\cup X^-=X$ and the inclusion of $A$ into the two contractible parts are cofibrations, there is a natural group isomorphism
 	\begin{equation*}
 		[A,U]\cong \tilde{K}(X)
 	\end{equation*} 
@@ -1321,7 +1307,6 @@ Where $i$ is the inclusion $\{p\}\to X$ and $c_p$ is the collapse $X\to \{p\}$. 
 $f\cdot f'\oplus \id_1\simeq f \oplus f'$ and hence $l\otimes l'\oplus \underline{1}\cong l\oplus l'$.
 \end{example}
 
-\begin{comment}
 \begin{proposition}
 	For compactly generated pointed Hausdorff spaces $(X,x_0),(Y,y_0)$ there is a natural bijection
 	\begin{equation*}
@@ -1350,10 +1335,9 @@ $f\cdot f'\oplus \id_1\simeq f \oplus f'$ and hence $l\otimes l'\oplus \underlin
 	\begin{equation*}
 		\tilde{K}(SX) \cong [X,U]\,.
 	\end{equation*}This hints at a connection that states that 
-$\Omega B U$ is homotopically equivalent to $ U$. However, such a connecting needs a well developed homotopy theory and only works for pointed spaces where the basepoint inclusion is a cofibration.
+$\Omega B U$ is homotopically equivalent to $ U$:
 \end{remark}
  
-\end{comment}
 
 \subsection{K-Theory as a Cohomology Theory}
 This chapter aims to give the definitions and theorems that make K theory an axiomatic cohomology theory as defined by Eilenberg and Steenrod.
@@ -1466,11 +1450,11 @@ For this we start trying to find a long exact sequence and on the way we will pr
 	\begin{equation*}
 		Cf:CX\to CY\,\quad \overline{(x,t)}\mapsto \overline{(f(x),t)},
 	\end{equation*}the cone defines a functor $\Top\to \TopP$. 
-	The cone over $Y\subseteq X$ defines in similar fashion a functor from topological pairs to pointed topological Pairs, where the basepoint is in the smaller subspace.
+	The cone over $Y\subseteq X$ defines in similar fashion a functor from $\mathbf{CGWH}^2_{\mathbf{cof}}$ to $\TopP$.
 	There is a natural isomorphism:
 	\begin{equation*}
 		T:(X\cup CY)\big/ X \to CY\big/Y
-	\end{equation*} Here, the left and right hand side both define functors from $TopPair$ to $\TopP$ with the obvious morphisms. Furthermore, we have that the $CY\big/Y$ is homeomorphic to $S(Y)$ which in turn has a naturally isomorphic K-theory as $\Sigma Y$ where the isomorphism is induced by the collaps.
+	\end{equation*} Here, the left and right hand side both define functors from $\mathbf{CGWH}^2_{\mathbf{cof}}$ to $\TopP$ with the obvious morphisms. Furthermore, we have that $CY\big/Y$ is homotopically equivalent to $\Sigma Y$ (via the map induced from $\overline{(x,t)}\mapsto \overline{(t,x)}$ ) which is homotopically equivalent to $SY$ as long as $(Y,y_0)$ is well pointed. All the equivalences are natural up to homotopy.  
 \end{proposition}
 \begin{corollary}
 	From the considerations above we get a natural isomorphism 
@@ -1480,7 +1464,7 @@ For this we start trying to find a long exact sequence and on the way we will pr
 \end{corollary}
 
 \begin{definition}[Connecting Homomorphism]\label{def:kTheo-connectingHomomorphism}
-Let $(X,Y)$ be a topological pair of compact spaces, $Y$ be pointed and closed in $X$. Define the two maps
+Let $(X,Y)$ be a topological pair of compact spaces and $Y$ be pointed. Define the two maps
 \begin{align}
 	m: (X \cup CY,\emptyset)&\to (X\cup CY,X)\\
 	\pi: (X\cup CY,\emptyset)& \to X\big/Y
@@ -1571,7 +1555,7 @@ Let $(X,Y)$ be a topological pair of compact spaces, $Y$ be pointed and closed i
 			K^{-1}(Y) \arrow[r, "\delta"]                                             & {K(X,Y)}                                     
 		\end{tikzcd}
 	\end{center}
-	The bottom square commutes by definition. In the top square, the map $\tilde{\pi}$ denotes the collapsing map $X\cup C_1Y\cup C_2X\to (X\cup C_1Y)\big/X$ which induces an isomorphism, as the quotiented out space $C_2X$ is contractible. To see the commutativity in the top square notice how $\tilde{\pi}^*\circ s^*=(s\circ \tilde{\pi})^*$ and the maps $m$ and $s\circ \tilde{\pi}$ coincide and hence the top square commutes. With ${\psi}_2\coloneq \theta \circ (\tilde{\pi}^*)^{-1}$ and ${\psi}_3\coloneq (\pi^*)^{-1}\circ \id$.
+	The bottom square commutes by definition. In the top square, the map $\tilde{\pi}$ denotes the collapsing map $X\cup C_1Y\cup C_2X\to (X\cup C_1Y)\big/X$ which is invertible, as the quotiented out space $C_2X$ is contractible. To see the commutativity in the top square notice how $\tilde{\pi}^*\circ s^*=(s\circ \tilde{\pi})^*$ and the maps $m$ and $s\circ \tilde{\pi}$ coincide and hence the top square commutes. With ${\psi}_2\coloneq \theta \circ (\tilde{\pi}^*)^{-1}$ and ${\psi}_3\coloneq (\pi^*)^{-1}\circ \id$.
 	For the left square, a natural choice is the homotopical equivalence given by quotienting the second space of the pair $\big((X\cup C_1Y)\cup C_2X,X\cup C_1Y\big)$ to get:
 	\begin{equation*}
 		\Big((X\cup C_1Y)\cup C_2X\Big/X\cup C_1Y\Big)\cong (C_2X\big/X)\simeq S(X)\,.
@@ -1595,7 +1579,7 @@ Let $(X,Y)$ be a topological pair of compact spaces, $Y$ be pointed and closed i
 		\end{tikzcd}
 	\end{center} The inclusion induced map $i$ is the one, that induces the bottom left map in Diagram \ref{diag:kTheo-proofConnectingHomo}. The double arrows always induce isomorphisms in the $K$-rings. To see that all those maps induce isomorphism we note that we always, with one exception, collapse something contractible. The exception is the map $C_1Y\cup C_2Y \to X \cup C_1Y \cup C_2X$. Here, we get that the induced map is invertible, by noticing the commutative triangle on the top, where two maps induce isomorphisms and thereby also the third. The map $\Sigma T$ is one we want to construct below.  For said construction we formulate the following Lemma: 
 	\begin{lemma}\label{lem:kTheo-doubleConeFlip}
-		Let $Y$ be a pointed space and denote the points of $CY$ and $\Sigma Y$ by $(x,t)$ such that $CY$ has the apex $[\{0\}\times Y]$ and base $\{1\}\times Y\cong Y$. Let 
+		Let $Y$ be a well-pointed space and denote the points of $CY$ and $\Sigma Y$ by $(x,t)$ such that $CY$ has the apex $[\{0\}\times Y]$ and base $\{1\}\times Y\cong Y$. Let 
 		\begin{equation*}
 			D\coloneq C_1Y \cup C_2Y = \big(C_1Y \sqcup C_2 Y\big) \Big/ \big((x,1)_1\sim (x,1)_2\big)
 		\end{equation*} denote the double cone glued along a common base. Now define the maps
@@ -1656,7 +1640,7 @@ By the lemma above, we know that $\Sigma T$ makes the diagram commute and by Lem
 \definecolor{cYZ}{RGB}{200,20,90}   % Paar (Y,Z)
 \definecolor{cT}{RGB}{245,140,0}    % Triple-Sequenz
 
-	Let $(X,Y,Z)$ be a compact topological triple, meaning that $X$ is compact and $Z$ is closed in $Y$ which is closed in $X$. Then we can inspect the three long exact sequences from the pairs $\textcolor{cXY}{(X,Y)}$, $\textcolor{cYZ}{(Y,Z)}$ and $\textcolor{cXZ}{(X,Z)}$ that are in the diagram below. The map $\delta_{triple}$ is defined to be the composition $\textcolor{cXY}{\delta}\circ \textcolor{cYZ}{j^*}$, $q*$ is defined to be induced by the inclusion $(X,Z)\to (X,Y)$ and $s^*$ is also given by the inclusion $(Y,Z)\to (X,Z)$. Then, the whole diagram becomes commutative by the naturality of the maps appearing in the long exact sequences. 
+	Let $(X,Y,Z)$ be a topological triple, meaning that all inclusions are cofibrations. Then we can inspect the three long exact sequences from the pairs $\textcolor{cXY}{(X,Y)}$, $\textcolor{cYZ}{(Y,Z)}$ and $\textcolor{cXZ}{(X,Z)}$ that are in the diagram below. The map $\delta_{triple}$ is defined to be the composition $\textcolor{cXY}{\delta}\circ \textcolor{cYZ}{j^*}$, $q*$ is defined to be induced by the inclusion $(X,Z)\to (X,Y)$ and $s^*$ is also given by the inclusion $(Y,Z)\to (X,Z)$. Then, the whole diagram becomes commutative by the naturality of the maps appearing in the long exact sequences. 
 
 \begin{center}
 
@@ -1696,8 +1680,6 @@ Furthermore, the yellow sequence is a chain complex which we need to verify at t
 		K^{-n}(X)\cong K^{-n}(X,Y)\oplus K^{-n}(Y)\,.
 	\end{equation*} This splitting is naturally dependent on the retraction map. 
 \end{corollary}
-
-\begin{comment}
 \subsection{New Perspective on the K-Connecting Homomorphism}
 \begin{definition}[Homotopy Cofiber]
 	For a based map $f:X\to Y$ beween two based spaces $(X,x_0)$ and $(Y,y_0)$ we define the \textbf{homotopy cofiber} $Cf$ to be 
@@ -1730,7 +1712,6 @@ Out notation of $(X\cup CY)$ for a pair $(X,Y)$ is the same as the homotopy cofi
 \end{definition}
 
 Hier hätte ich gerne die Puppe Sequence, und i.A. puppe seuqence + halb exacter Functor der über hTop factorisiert -> long exact sequence 
-\end{comment}
 \subsection{Product Structures}
 \begin{corollary}
 	Let $X,Y$ be objects in $\TopCPoint$. Then we have the projection maps 
@@ -1807,7 +1788,7 @@ Before we start constructing a cohomology theory, we extend the K groups to be d
 	\end{align*}
 \end{definition}
 \begin{proposition}\label{prop:kTheo-reducedExternalProduct} 
-Let $(X,x_0)$ and $(Y,y_0)$ be pointed compact spaces and let
+Let $(X,x_0)$ and $(Y,y_0)$ be well-pointed compact spaces and let
 $q\colon X\times Y\to X\wedge Y$ denote the quotient map that appears in the exact sequence of Corollary \ref{cor:kTheo-splittingAndConnectionWedgeAndProduct}. Then:
 \begin{enumerate}
 \item For $a\in\tilde K(X)$ and $b\in\tilde K(Y)$ we have
@@ -2064,7 +2045,7 @@ Finally, the naturality is shorter and follows from the naturality of $\boxtimes
 \end{definition}
 
 \begin{theorem}[Bott Periodicity] \label{thm:Ktheo-BottPeriodicity}
-	Let $X$ be a pointed compact space.
+	Let $X$ be a well-pointed compact space.
 	The isomorphism from the fundamental product theorem applied in its reduced form gives a natural isomorphism:
 	\begin{equation*}
 		\bottmap: {K}^{-n}(X)\to {K}^{-n}(S^2\wedge X)\cong {K}^{-n-2}( X)
