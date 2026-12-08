@@ -23,10 +23,11 @@
 	This is Theorem 4.3 in \cite{Salamon1985}.
 \end{proof}
 
-
+\begin{comment}
 \begin{definition}[Regular Index Pairs]\label{def:morseFiltr-regularIndexPairs} \todo{ needed?}
 	We call an index pair $(N,L)$ \textbf{regular} if and only if the inclusion $i: L \hookrightarrow N$ is a cofibration.
 \end{definition}
+\end{comment}
 \begin{theorem}[Homotopy Equivalence of Index Pairs]\label{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}
 	If $S$ is an isolated compact invariant subset and $(N,L)$ and $(\tilde{N},\tilde{L})$ are two index pairs of $S$, then $N/L$ and $\tilde{N}/\tilde{L}$ are homotopy equivalent as pointed spaces. This homotopy equivalence is canonical, and transitive up to homotopy. 
 \end{theorem}
@@ -226,7 +227,7 @@ This obviously becomes a new functor, where the tagging removed uniqueness probl
 	\end{align*}
 For epsilon small enough, they give rise to the index pair $N_q\coloneq\phi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon)$ and $L_q\coloneq\phi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon)$. To see this, notice that in such a refined Morse chart $\phi$, the differential of the flow in the critical point splits the tangent space into $T^u_qM\times T^s_qM$. Finally, since the property of $\diff \phi_x$ being a contraction on $T^s_qM$ is an open condition and thereby there is an $\epsilon>0$ such that $\diff \phi_x$ is a contraction on $T^s_qM$ for all $x$ with $\norm{\phi^{-1}(x)}<\epsilon$. Thereby, the norm of $\phi_t(x)$ projected to $T^s_qM$ is strictly decreasing in $t$. This proves that $L_q$ is an exit set of $N_q$. Similarly, one sees that $L_q$ is positively invariant in $N_q$. 
 
-This index pair is in fact regular, since $(N_q,L_q)\simeq  (D^{ s}_\epsilon\times  D^{u }_\epsilon, D^{s}_\epsilon\times \partial D^{u}_\epsilon) \simeq (D^{u}_{\epsilon},\partial D^{u}_{\epsilon} )$ and the latters regularity is easy to see by showing that it is an NDR pair. We will cal such an index pair a \textbf{standart index pair of $q$}.
+This index pair is in fact a compact pair, since $(N_q,L_q)\cong  (D^{ s}_\epsilon\times  D^{u }_\epsilon, D^{s}_\epsilon\times \partial D^{u}_\epsilon) \simeq (D^{u}_{\epsilon},\partial D^{u}_{\epsilon} )$. We will cal such an index pair a \textbf{standart index pair of $q$}.
 
 Furthermore, the index pair $(N_q,L_q)$ is homotopically equivalent to $\overline{T^u_qM}$, which is clear, as $(D^{u}_{\epsilon},\partial D^{u}_{\epsilon} ) \simeq \overline{T^u_qM}$ by mapping $\R^{\lambda_q}\to T^u_qM$ via $\restr{\diff \phi^{-1}}{0}\circ R_0$, where $R_0:\R^m\to T_0\R^m$ is the linear identification from Derfinition \ref{def:vb-linearIdentification}. Finally, we just need to strech the ball to infinity. 
 
@@ -247,10 +248,11 @@ We know the K-group of such a pair for any $l\in \N$ to be:
 	\end{equation}where the isomorphism can be read as an isomorphism of canonical isomorphism classes with the left-hand side viewed as an object of $\CIAB$ consists of only one group. 
 \end{remark}
 \begin{remark}\label{rem:morseFiltr-indexPairForDifferentChart}
-	For any chart $\chi$ that is centered at a critical point $q$ and $\epsilon>0$ we define the topological pair 
+	For any chart $\chi$ that is centered at a critical point $q$ and $\epsilon>0$ we define the compact topological pair 
 	\begin{equation*}
 		(N_\chi,L_\chi)\coloneq (\chi^{-1}(D^s_{\epsilon}\times D^u_{\epsilon}), \chi^{-1}(D^s_{\epsilon}\times \partial D^u_{\epsilon}))\,.
-	\end{equation*}The argument that shows that $(N_\psi,L_\psi)$ is a reglar index pair of $q$ only needed that $\restr{\diff \psi}{q}$ splitts. Hence if $\restr{\diff \chi}{q}=\restr{\diff \psi}{q}$, we can conclude, that there is an $\epsilon>0$ such that $(N_\chi,L_\chi)$ is also a regular index pair.
+	\end{equation*}
+	The argument that shows that $(N_\psi,L_\psi)$ is a index pair of $q$ only needed that $\restr{\diff \psi}{q}$ splitts. Hence if $\restr{\diff \chi}{q}=\restr{\diff \psi}{q}$, we can conclude, that there is an $\epsilon>0$ such that $(N_\chi,L_\chi)$ is also an index pair.
 \end{remark}
 
 \begin{definition}

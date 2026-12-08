@@ -130,9 +130,10 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 \begin{corollary}
 	The pair $(C^{qp},B^{qp})$ is an index pair of $\{q\}$ and $(B^{qp},A^{qp})$ is an index pair of $\{p\}$. 
 \end{corollary}
-\begin{proof}
+\begin{proof}\todo{ zeigen, dass es ein compaktes paar ist}
 	The three needed properties are easy the check. The first stating that $\{q\}$ respectively $\{p\}$ is the only contained invarient subspace in the closer, follows from the smallnes of $U_q$ respectifely $U_p$. The second and third property can be deduced from the fact that our pairs are connected subspaces (that are closed and open) of index pairs. 
 \end{proof}
+\todo{ist im folgenden alles immer in der kategorpie KOMPAKTER paare?}
 \begin{lemma}[Restricting to Summands]\label{lem:morseFiltr-restrictingToSummand}
 	Let $i_q:N_q/L_q \to \bigvee_{q'\in \Crit_k}N_{q'}/L_{q'}$ be the inclusion of a summand and $c_p:\bigvee_{p'\in \Crit_{k-1}}N_{p'}/L_{p'}\to N_p/L_p$ the collaps of everything but one summand. Under the identifications of Lemma \ref{lem:morseFilt-globalTriple}(iii) and $C^{qp}/B^{qp}=N_q/L_q$, $B^{qp}/A^{qp}=N_p/L_p$,
 	\begin{equation*}
@@ -509,7 +510,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 	\begin{align*}
 		(N_q,L_q)&=(\psi^{-1}(D^s_\epsilon \times D^u_\epsilon)\,,\, \psi^{-1}(D^s_\epsilon \times \partial D^u_\epsilon))\quad \text{and}\\
 		(\tilde{N_q},\tilde{L_q})&=(\tilde{\psi^{-1}}(D^s_{\tilde{\epsilon}} \times D^u_{\tilde{\epsilon}})\,,\, \tilde{\psi}^{-1}(D^s_{\tilde{\epsilon}} \times \partial D^u_{\tilde{\epsilon}}))\\
-	\end{align*} are regular index pairs. Let furthermore 
+	\end{align*} are index pairs. Let furthermore 
 	\begin{align*}
 		\kappa_q\coloneq&  \restr{\diff \psi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u \circ \psi	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\quad \text{and}\\
 		\tilde{\kappa}_q\coloneq & \restr{\diff \tilde{\psi}^{-1}}{0}\circ R_0\circ \tilde{s}\circ \mathrm{pr}_u \circ \tilde{\psi}	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\,,
@@ -637,7 +638,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 		\item the box $(N_\chi,L_\chi)$ defined as 
 	\begin{equation*}
 		(\chi^{-1}(D^s_{\epsilon}\times D^u_{\epsilon}), \chi^{-1}(D^s_{\epsilon}\times \partial D^u_{\epsilon}))
-	\end{equation*} is a regular index pair of $\{q\}$.
+	\end{equation*} is a index pair of $\{q\}$.
 		\item $\epsilon$ is small enough such that $W(q\to)\cap N_\chi$ is the graph of the function from above.
 		\item $\diff \chi_q=\diff \psi_q$ where $\psi$ is a refined Morse chart.
 	\end{enumerate}
