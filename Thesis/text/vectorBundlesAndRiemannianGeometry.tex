@@ -136,9 +136,9 @@ This is a good point to take a break from smooth manifolds and introduce the str
 
 \begin{figure}
   \centering
-  \includegraphics[width=0.6\textwidth]{example-image}
-  \caption{Platzhalter}
-  \label{fig:platzhalter}
+  \includegraphics[width=0.6\textwidth]{text/images/aVectorBundle.png}
+  \caption{A vector Bundle}
+  \label{fig:aVectorBundle}
 \end{figure}
 
 \begin{remark}
@@ -255,6 +255,9 @@ Let $\pi:E\to X$ and $\pi':E'\to X'$ be two vector bundles and $f:X\to X'$ conti
 	f\circ \pi=\pi'\circ \Phi
 \end{equation*} and for all $x$, the restriction $\phi_x:E_x\to E'_{f(x)}$ is a linear map. 
 \end{definition}
+\begin{definition}[Bundle Isomorphism]
+	A bundle morphism is a \textbf{bundle isomorphism} if it has an invewrse that is again a bundle morphism.
+\end{definition}
 \begin{remark}
 	Notice how a bundle morphism $\Phi$ over $f$ always factors through the pullback $f^*(E')$. Furthermore, if $\phi_x$ is an isomorphism for all $x$, then $E\cong f^*(E')$.
 \end{remark}
@@ -322,7 +325,7 @@ Notice that $TM$ as a bundle satisfies more than just the bundle definition: Tak
 	\centering
 	\includegraphics[width=0.6\textwidth]{text/images/smoothVectorBundles.jpg}
 
-	\caption{A smooth vector bundle (If we ignore the face and feet and assume the hedghogs spines to be infinitly tight and long)}
+	\caption{A smooth vector bundle (If we ignore the face and feet and assume the hedghogs spines to be infinitly tight and long).}
 \end{figure}
 \todo{ Montag 7.12 Kam ich bis hier!}
 \begin{corollary}
@@ -346,70 +349,82 @@ The local trivialisations $\partial_i$ of the tangent bundle of a smooth manifol
 
 
 
-\begin{lemma}
-	Let $W,V$ be vector spaces and $E=X\times V$, $F=X\times W$ the product bundles over $X$. Now any bundle homomorphism $\phi:E\to F$ determines a map $\Phi:X\to \hom(V, W)$ by sending $x\mapsto \phi_x$. With respect to the compact-open topology, this $\Phi$ is continuous. Furthermore, a continuous map $\Phi:X \to \hom(V,W)$ determines a bundle homomorphism $\phi:E\to F$.
+\begin{lemma}\label{lem:vb-homomorphismBundle}
+	Let $W,V$ be vector spaces and $E=X\times V$, $F=Y\times W$ the product bundles over $X$ and $Y$. Now any bundle morphism $\phi:E\to F$ over $f:X\to Y$ determines a map $\Phi:X\to \Hom(V, W)$ by sending $x\mapsto \phi_x$. With respect to the compact-open topology, this $\Phi$ is continuous. Furthermore, given a continuous map $f:X\to Y$, every continuous map $\Phi:X \to \Hom(V,W)$ determines a bundle morphism $\phi:E\to F$.
 \end{lemma}
 
 \begin{proof}
-	Let $\{e_i\}$ and $\{f_i\}$ be bases of $V$ and $W$. Then each $\Phi(x)$ is a matrix $\Phi_{i,j}(x)$, such that:
+	Let $\{e_i\}$ and $\{w_i\}$ be bases of $V$ and $W$. Then each $\Phi(x)$ is a matrix $\Phi_{i,j}(x)$, such that:
 	\begin{equation*}
-		\Phi(x)e_i=\sum_j\Phi(x)_{i,j}f_j\,.
-	\end{equation*} Now $\Phi$ is continuous if and only if $\Phi_{i,j}$ is continuous. Since $\phi(x,v)=(x,\Phi(x)v)$ this is equivalent to $\phi$ being continuous. 
+		\Phi(x)e_i=\sum_j\Phi(x)_{i,j}w_j\,.
+	\end{equation*} Now $\Phi$ is continuous if and only if $\Phi_{i,j}$ is continuous. Since $\phi(x,v)=(f(x),\Phi(x)v)$ this is equivalent to $\phi$ being continuous. 
 \end{proof}
 
-\todo{def. Homomorphismusbündel!}
+
 
 
 
 \begin{lemma}[Isomorphic Vector Bundles]\label{thm:vb-isomorphicVectorBundles}
-	Let $E$ and $F$ be vector bundles and $\phi:E\to F$ be a homomorphism. Then $\phi$ is an isomorphism if and only if all $\phi_x$ are isomorphisms. 
+	Let $E$ and $F$ be vector bundles and $\phi:E\to F$ be a bundle morphism over the same base space. Then $\phi$ is an isomorphism if and only if all $\phi_x$ are isomorphisms. 
 \end{lemma}
 \begin{proof}
 	To show that it is an isomorphism we need a continuous inverse, equivalently, we need to show that $\phi$ is a homeomorphism. First of all we can deduce, that $\phi$ is bijective:
-	Assume it wasn't injective, then there would be a fibre in which $\phi_x$ is not injective. Assume that it wasn't surjective. Then there would be a $w\in F$ that has no preimage which means that in the fibre containing $w$ there is no isomorphism. Thus, there is a unique inverse and it remains to verify that it is continuous, which is a local condition. Therefore we can assume that $E$ and $F$ are product bundles. Then we have a continuous map $\Phi:X\to \Hom(V,W)$. Furthermore, since all $\phi_x$ are isomorphisms, we can restrict the image to $\Iso(V,W)$ which is an open subset of $\Hom(V,W)$. Now we can define the map $x\mapsto \Phi(x)^{-1}$ which is continuous since taking inverses is continuous. By the corollary above, we obtain a continuous map $\psi:F\to E$ by sending $(x,w)\mapsto (x,\Phi(x)^{-1}(w))$, which is the inverse. 
+	If it were not injectivew, there would be a fibre in which $\phi_x$ is not injective. Assume that it wasn't surjective. Then there would be a $w\in F$ that has no preimage which means that in the fibre containing $w$ there is no isomorphism. Thus, there is a unique inverse and it remains to verify that it is continuous, which is a local condition. Therefore we can assume that $E$ and $F$ are product bundles. Then by Lemma \ref{lem:vb-homomorphismBundle} we have a continuous map $\Phi:X\to \Hom(V,W)$. Furthermore, since all $\phi_x$ are isomorphisms, we can restrict the image to $\Iso(V,W)$ which is an open subset of $\Hom(V,W)$. Now we can define the map $x\mapsto \Phi(x)^{-1}$ which is continuous since taking inverses is continuous. Again by Lemma \ref{lem:vb-homomorphismBundle}, we obtain a continuous map $\psi:F\to E$ by sending $(x,w)\mapsto (x,\Phi(x)^{-1}(w))$, which is the inverse. 
 \end{proof}
-\begin{example}
-	Let $M$ be a smooth manifold of dimension $m$, $\phi:U\to V$ a chart and $\tilde{\phi}:TU\to V\times \R^m$ be the corresponding bundle chart. Then it follows from the lemma, that $TU$ is isomorphic to $V\times \R^m$. This is verified by observing that $\partial_i(p)$ is a basis of $T_pU$ for all $p\in U$. In this case $\tilde{\phi}\left(\partial_i\right)=e_i$ giving us isomorphisms in each fibre.
-\end{example}
+
 \begin{definition}[Sub-bundles]\label{def:vb-subBundles}
-	Let $\pi:E\to X$ be a vector bundle. A \textbf{sub-bundle} is a subset of $E$ which is a vector bundle in the induced topology and fibrewise vector space structure.
+	Let $\pi:E\to X$ be a vector bundle. A \textbf{subbundle} is a subset of $E$ which is a vector bundle in the induced topology and fibrewise vector space structure.
 \end{definition}
 \begin{definition}[Mono- and Epimorphisms]\label{def:vb-monoAndEpimorphisms}
-	A homomorphism $\phi: E\to F$ is a \textbf{monomorphism} if all $\phi_x$ are monomorphisms (i.e. injective). Respectively, it is called an \textbf{epimorphism} if all $\phi_x$ are epimorphisms (i.e. surjective).
+	A bundle morphism $\phi: E\to F$ is a \textbf{monomorphism} if all $\phi_x$ are monomorphisms (i.e. injective). Similarly, it is called an \textbf{epimorphism} if all $\phi_x$ are epimorphisms (i.e. surjective).
 \end{definition}
 \begin{corollary}
-	If $F$ is a sub-bundle of $E$, then the inclusion $\phi:F\to E$ is a monomorphism.
+	If $F$ is a subbundle of $E$, then the inclusion $\phi:F\to E$ is a monomorphism.
 \end{corollary}
 \begin{lemma} \label{lem:vb-monosInduceSubBundles}
-	If $\phi:E \to F$ is a monomorphism, then $\phi(E)$ is a sub-bundle and $\phi:E\to \phi(E)$ is an isomorphism.
+	If $\phi:E \to F$ is a monomorphism, then $\phi(E)$ is a subbundle and $\phi:E\to \phi(E)$ is an isomorphism.
 \end{lemma}
 \begin{proof}
-	Once we know that $\phi(E)$ is a sub-bundle, the map $\phi:E\to \phi(E)$ is a bijective homomorphism and fibrewise an isomorphism, hence an isomorphism by Lemma \ref{thm:vb-isomorphicVectorBundles}. So we need to check that $\phi(E)$ is a sub-bundle, which is a local property. Thereby we can assume that $E$ and $F$ are product bundles $E=X\times V$ and $F=X\times W$. Let $x\in X$ and let $W_x\subseteq W$ be a subspace complementary to $\phi_x(V)$. Then $G\coloneq X\times W_x\subseteq F$ and we define
+	Once we know that $\phi(E)$ is a subbundle, the map $\phi:E\to \phi(E)$ is a bijective bundle morphism and fibrewise an isomorphism, hence an isomorphism by Lemma \ref{thm:vb-isomorphicVectorBundles}. So we need to check that $\phi(E)$ is a subbundle, which is a local property. Therefore, we can assume that $E$ and $F$ are product bundles $E=X\times V$ and $F=X\times W$. Let $x\in X$ and let $W_x\subseteq W$ be a subspace complementary to $\phi_x(V)$. Then $G\coloneq X\times W_x\subseteq F$ and we define the direct sum bundle $E\oplus G$ to be $X\times (V\oplus W)$ and the mapping
 	\begin{align*}
 		\theta:E\oplus G &\to F\\
 		(a,b)&\mapsto \phi(a)+i(b)\quad \text{ where $i$ denotes the inclusion }G\hookrightarrow F \, .
-	\end{align*} In the fibre over $x$, the map $\theta_x$ is an isomorphism and thereby there exists an open neighbourhood $U$ of $x$ such that $\restr{\theta}{U}$ is an isomorphism. That is because $\Iso(V\oplus W_x,W)$ is open in $\Hom(V\oplus W_x,W)$. Since $E$ is a sub-bundle of $E\oplus G$ we have that $\restr{\theta(E)}{U}=\restr{\phi(E)}{U}$ is a sub-bundle of $\restr{F}{U}$.
+	\end{align*} In the fibre over $x$, the map $\theta_x$ is an isomorphism and thereby there exists an open neighbourhood $U$ of $x$ such that $\restr{\theta}{U}$ is an isomorphism. That is because $\Iso(V\oplus W_x,W)$ is open in $\Hom(V\oplus W_x,W)$. Since $E$ is a subbundle of $E\oplus G$ we have that $\restr{\theta(E)}{U}=\restr{\phi(E)}{U}$ is a subbundle of $\restr{F}{U}$.
 \end{proof}
 \begin{corollary}\label{cor:vb-subBundlesAreLocalSummands}
-	In the proof, we have shown more: locally a sub-bundle is a direct summand. Furthermore, we have shown that the set of points $x$ where $\phi_x$ is a monomorphism, is open.
+	In the proof, we have shown more: locally a subbundle is a direct summand. Furthermore, we have shown that the set of points $x$ where $\phi_x$ is a monomorphism, is open.
 \end{corollary}
 \begin{definition}[Quotient Bundle]\label{def:vb-quotientBundle}
-	If $F$ is a sub-bundle of $E$ we define the \textbf{quotient bundle} $E\slash F$ as the union of the spaces $E_x\slash F_x$ equipped with the quotient topology.
+	If $F$ is a subbundle of $E$ we define the \textbf{quotient bundle} $E\slash F$ as the union of the spaces $E_x\slash F_x$ equipped with the quotient topology.
 \end{definition}
+
+
+
+
+
+
+
+
+
+
+
 
 \begin{corollary}
 	The quotient bundle is a vector bundle, because locally $F$ is a direct summand and thereby $E\slash F$ is locally trivial.
 \end{corollary}
+\begin{definition}
+	A subbundle $F\subseteq E$ of a smooth vector bundle is called \textbf{smooth subbundle} if every point has a neighbourhood over which $F$ admits a local frame consisting of smooth sections of $E$ (equivalently, $F$ is an embedded submanifold of $E$).
+\end{definition}
 \begin{lemma}\label{lem:vb-quotiendBundlesOfSmoothSubbundlesAreSmooth}
-	Quotiend bundles of smooth subbundles are smooth.
+	Quotient bundles of smooth subbundles are smooth.
 \end{lemma}
 \begin{proof}
-Let $F \subseteq E$ be a smooth subbundle of rank $k$, where $E$ has rank $n$ and $M$ is the base manifold. We need to check that the transition functions consist of smooth maps into the structure group. First, we will show that there are smooth local frames of $E$ that restricts to a smooth local frame of $F$:
+Let $F \subseteq E$ be a smooth subbundle of rank $k$, where $E$ has rank $n$ and $M$ is the base manifold. We need to check that the transition functions consist of smooth maps into the structure group. First, we will show that there are smooth local frames of $E$ that restrict to a smooth local frame of $F$:
 
-Let $p\in M$. Since $F$ is smooth there exists a local frame $(s_1,\dots ,s_k)$ of $F$ arround $p$. In particular, the $s_i$ are smooth local sections into $E$ arround $p$. Let $(t_1,\dots, t_k)$ be a smooth local frame of $F$ near $p$. (without restrictions over the same domain as the sections $s_i$) Now we make use of steinitz exchange lemma to choos $n-k$ many $t_i$ (Without restrictions $t_{k+1},\dots,t_n$) such that 
+Let $p\in M$. Since $F$ is smooth there exists a local frame $(s_1,\dots ,s_k)$ of $F$ around $p$. In particular, the $s_i$ are smooth local sections into $E$ around $p$. Let $(t_1,\dots, t_n)$ be a smooth local frame of $E$ near $p$. (Without loss of generality over the same domain as the sections $s_i$). Now we make use of Steinitz exchange lemma to choose $n-k$ many $t_i$ (Without loss of generality $t_{k+1},\dots,t_n$) such that 
 \begin{equation*}
-	\big(s_1(p),\dots s_k(p),t_{k+1}(x),\dots,t_n(p))
-\end{equation*} is a basis of $E_p$. Being a basis over a point $q\in M$ near $p$ is equivalent to the invertability of the matrix where the columns are the sections at $q$, and since invertability (or rather nonzero determinant) is an open condition, there exists a neighbourhood, such that the family 
+	\big(s_1(p),\dots s_k(p),t_{k+1}(p),\dots,t_n(p))
+\end{equation*} is a basis of $E_p$. Being a basis over a point $q\in M$ near $p$ is equivalent to the invertibility of the matrix where the columns are the sections at $q$, and since invertibility (or rather nonzero determinant) is an open condition, there exists a neighbourhood, such that the family 
 \begin{equation*}
 	\big(s_1,\dots s_k,t_{k+1},\dots,t_n)
 \end{equation*} is a local frame, whose first $k$ sections span $F$.  By Definition
@@ -420,29 +435,33 @@ Let $p\in M$. Since $F$ is smooth there exists a local frame $(s_1,\dots ,s_k)$ 
     $\R^n/(\R^k\times\{0\})\cong\R^{n-k}$ yields a trivialisation
     $\bar\Phi_U$ of $\restr{(E/F)}{U}$.
 
-	Now we can cover $M$ by such adapted trivializations. Their transition functions  $g_{i,j}:U_i\cap U_j\to\GL(n,\R)$ are smooth and pointwise preserve $\R^k\times\{0\}$: for $v\in\R^k\times\{0\}$ we have
+	Now we can cover $M$ by such adapted trivialisations. Their transition functions  $g_{i,j}:U_i\cap U_j\to\GL_r(\R)$ are smooth and pointwise preserve $\R^k\times\{0\}$: for $v\in\R^k\times\{0\}$ we have
 $\Phi_i^{-1}(p,v)\in F_p$ since $\Phi_i$ is adapted, and hence
 $\Phi_j(\Phi_i^{-1}(p,v))\in\{p\}\times\R^k\times\{0\}$ since $\Phi_j$
 is adapted. Hence they have block form
 \begin{equation*}
 	g_{i,j}=\begin{pmatrix} A_{i,j} & B_{i,j}\\ 0 & C_{i,j}\end{pmatrix}\,,
-\end{equation*}where all coordniate entries and hence all blocks smoothly depend on the basepoint. Finally, the transition functions of the quotient with respect to the trivialization $\bar\Phi_U$ of $\restr{(E/F)}{U}$ consist of the smooth maps $p\mapsto C(p)=(C_{i,j})_{i,j}(p)$ into the structure group $\GL(n-k,\R)$.
+\end{equation*}where all coordniate entries and hence all blocks smoothly depend on the basepoint. Finally, the transition functions of the quotient with respect to the trivialisation $\bar\Phi_U$ of $\restr{(E/F)}{U}$ consist of the smooth maps $p\mapsto C(p)=(C_{i,j})_{i,j}(p)$ into the structure group $\GL_{n-k}(\R)$.
 \end{proof}
 
-Now we want to construct new bundles from old ones. There are many operations to construct new vector spaces such as the tensor product, direct sum, $\Hom$-Spaces and many more. Instead of individually proving that those operations applied fibrewise yield new bundles, we subsume these operations within the following definition: 
+Now we want to construct new bundles from old ones. There are many operations to construct new vector spaces such as the tensor product, direct sum, $\Hom$-spaces and many more. Instead of individually proving that those operations applied fibrewise yield new bundles, we subsume these operations within the following definition: 
+
+
+
+
 
 \begin{definition}[Continuous Functor]
-	Let $T$ be a covariant endofunctor in the category of finite-dimensional vector spaces. We call $T$ a \textbf{continuous functor}, if for all $V,W$ the map $T:\hom(V,W)\to \hom(T(V),T(W))$ is continuous. All vector spaces are given the topology induced by their isomorphism to real Euclidean space. If $E$  is a vector bundle we define the set:
+	Let $T$ be a covariant endofunctor in the category of finite-dimensional vector spaces. We call $T$ a \textbf{continuous functor}, if for all $V,W$ the map $T:\Hom(V,W)\to \Hom(T(V),T(W))$ is continuous. All vector spaces are given the topology induced by their isomorphism to real Euclidean space. More generally, we call a functor $T$ of several variables, covariant in some and contravariant in others, continuous if the induced map $\prod_i\Hom(V_i,W_i)\to\Hom\big(T(\dots),T(\dots)\big)$ is continuous(with the arguments of the contravariant variables reversed). If $E$  is a vector bundle we define the set:
 	\begin{equation*}
 		T(E):=\bigcup_{x\in X}T(E_x)\,.
 	\end{equation*} 
 \end{definition}
 Now we want to equip this with a topology such that $T(E)$ is a bundle over the same base space as $E$.
 \begin{definition}[Constructing new bundles]\label{def:vb-constructingNewBundles}
-	We start by assuming that $E = X\times V$. In that case we define the topology on $T(E)$ as the product topology $X\times T(V)$. Now suppose that $F = X \times W$ is another product bundle and $f:E\to F$ is a homomorphism. Let $\Phi: X \to \hom(V,W)$ be the corresponding map. Then $T\Phi: X\to \hom(T(V),T(W))$ is continuous by assumption. Thereby, $T(\phi):X\times T(V)\to X\times T(W)$ is continuous. If $\phi$ is an isomorphism, then $T(\phi)$ is also an isomorphism. That follows because it is continuous and an isomorphism fibrewise.
+	We start by assuming that $E = X\times V$. In that case we define the topology on $T(E)$ as the product topology $X\times T(V)$. Now suppose that $F = X \times W$ is another product bundle and $\phi:E\to F$ is a bundle morphism. Let $\Phi: X \to \Hom(V,W)$ be the corresponding map. Then $T\Phi: X\to \Hom(T(V),T(W))$ is continuous by assumption. Thereby, $T(\phi):X\times T(V)\to X\times T(W)$ is continuous. If $\phi$ is an isomorphism, then $T(\phi)$ is also an isomorphism. That follows because it is continuous and an isomorphism fibrewise.
 	
 	Now assume that $E$ is trivial. Then we can choose an isomorphism $\alpha: E\to X\times V$ and induce a topology on $T(E)$ by pulling it back via $T(\alpha) : T(E) \to X\times T(V)$. This topology does not depend on $\alpha$ by the above. 
-	For general vector bundles we do this construction locally. 
+	For general vector bundles we do this construction locally. And for functors $T$ with several variables covariant in some and contravariant in others, this construction works verbatim.
 	
 	If $f:X\to Y$ is continuous, there is a natural isomorphism
 	\begin{equation*}
@@ -468,13 +487,16 @@ Now we want to equip this with a topology such that $T(E)$ is a bundle over the 
 	
 	\begin{corollary}\label{cor:vb-sectionsIntoHom}
 		Let $\pi_E:E\to X$ and $\pi_F:F\to X$ be two vector bundles over $X$.
-		 Then, the space $\Gamma \left(\Hom(E,F)\right)$ can be identified with the space of bundle morphisms $\hom(E,F)$ since for any section $s:X\to \Hom(E,F)$ we can define the bundle homomorphism $\tilde{s}:E\to F$ by sending $v\mapsto s_{\pi_E(v)}(v)$. 
+		 Then, the space $\Gamma \left(\Hom(E,F)\right)$ can be identified with the space of bundle morphisms $\hom(E,F)$ since for any section $s:X\to \Hom(E,F)$ we can define the bundle morphism $\tilde{s}:E\to F$ by sending $v\mapsto s_{\pi_E(v)}(v)$. 
 		 This is a homomorphism since $\pi_F\left( \tilde{s}(v)\right)=\pi_E(v)$\,. 
 	\end{corollary}
 	\begin{example}[Cotangent bundle]
 		Let $M$ be a smooth manifold of dimension $m$. Then we can define the \textbf{cotangent bundle} $T^*M$ to be the dual of the tangent bundle. A local frame of said bundle is given by the fibrewise dual of the frame $(\partial_i) $. Sections into the tangent bundle are called \textbf{vector fields} and sections into the cotangent bundle are called \textbf{one-forms}.  
 	\end{example} 
 	
+
+
+
 	
 	\begin{definition}\label{def:vb-linearIdentification}
 	Let $V$ be a linear manifold (i.e. a finite-dimensional vector space). Then for any $v\in V$ we have the canonical maps
