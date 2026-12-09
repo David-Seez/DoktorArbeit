@@ -4,7 +4,7 @@ For everything concerning Morse theory our main reference will be the wonderful 
 In Morse theory, we will always deal with a smooth function $f:M\to \R$ from a smooth Riemannian manifold $(M,g)$ that is also compact. We will denote its dimension by $m=\dim (M)$.
 \begin{definition}[Critical Points]
 	A point $p\in M$ at which the smooth map  
-$\diff f _p=0$  is called \textbf{critical}. Equivalently, a point is critical, if it is a critical point of the vectorfied $\grad(f)$. By $\Crit (f)$ we denote the \textbf{set of critical points}.
+$\diff f _p=0$  is called \textbf{critical}. Equivalently, a point is critical, if it is a critical point of the vector field $\grad(f)$. By $\Crit (f)$ we denote the \textbf{set of critical points}.
 \end{definition}
 
 \begin{definition}[The Hessian]\label{def:morse-theHessian}
@@ -14,14 +14,14 @@ $\diff f _p=0$  is called \textbf{critical}. Equivalently, a point is critical, 
 	\end{equation*}  that is defined as follows. Let $\xi_p, \zeta_p\in T_pM$ be two tangent vectors. Now choose two vector fields $\Xi$ and $Z$ in a neighbourhood of $p$ such that $\Xi(p)=\xi_p$ and $Z(p)=\zeta_p$. We then define the Hessian to be: 
 	\begin{equation*}
 		\Hess_p(f)(\xi_p,\zeta_p)=\Xi \left(Z (f)\right)(p)
-	\end{equation*} See \ref{cor:vb-vectorFieldsTakeFunctions} for the notation of applying a function to a vector field. In corollary \ref{cor:morse-localHessian} we will give a local description telling us that this definition is well defined, meaning independent of the extensions $\Xi$ and $Z$.  
+	\end{equation*} See \ref{cor:vb-vectorFieldsTakeFunctions} for the notation of applying a vector field to a function. In Corollary \ref{cor:morse-localHessian} we will give a local description telling us that this definition is well defined, meaning independent of the extensions $\Xi$ and $Z$.  
 \end{definition}
 \begin{definition}
 	A smooth function $f: M\to \R$ is called \textbf{Morse}, if for any critical point, the Hessian is a symmetric bilinear and non-degenerate form.
 \end{definition}
  For such a form there exists the following theorem: 
  \begin{theorem}[Sylvester's Law of Inertia]\label{thm:morse-sylvestersLawOfInertia}
- 	Let $A\in \Mat(n,\R)$ be symmetric and let $T,T'\in \GL(n,\R)$ and $k,k',l,l'\in \N$ such that:
+ 	Let $A\in \Mat(n,\R)$ be symmetric and let $T,T'\in \GL_n(\R)$ and $k,k',l,l'\in \N$ such that:
  	\begin{align*}
  		T^\top \circ A\circ T=	\begin{pmatrix}
  			\Idm_k& 0 &0\\
@@ -42,20 +42,20 @@ $\diff f _p=0$  is called \textbf{critical}. Equivalently, a point is critical, 
  	Since $T,T'$ are invertible we have that
  	\begin{align}
  		k+l=\rank(T^\top \circ A\circ T)=\rank(A)=\rank(T'^\top \circ A\circ T')=k'+l' \, .
- 	\end{align} Hence it suffices to show that $k=k'$. Which we will do by proving the claim:
+ 	\end{align} Hence it suffices to show that $k=k'$, which we will do by proving the claim:
  	\begin{equation*}
  		k=\max \left\{ \dim(U)|U\subseteq \R^n \text{subspace such that } x^\top Ax>0 ~\forall x\in U\setminus \{0\}  \right\}
  	\end{equation*}
  	So we start by showing \enquote{$\leq$}:
- 	Denote the first $k$ columns of $T$ with $x_1,...,x_k$. They form a basis of the subspace $\R^k\subseteq \R^n$ and with $ 0 \neq x=\sum_{i=1}^k\lambda_i x_i$ we have that by bilinearity
- 	\begin{equation}
- 		x^\top Ax=\sum_{i=1}^{k}\lambda_i x_i^\top A x=\sum_{i,j=1}^{k}\lambda_i \lambda_j x_i^\top A x_j=\sum_{i=1}^{k}(\lambda_i)^2\geq 0 \,. 
- 	\end{equation} This concludes the first inequality. 
+ 	Denote the first $k$ columns of $T$ by $x_1,...,x_k$. They form a basis of the subspace $\R^k\times \{0\}\subseteq \R^n$ and with $ 0 \neq x=\sum_{i=1}^k\lambda_i x_i$ we have that by bilinearity
+ 	\begin{equation*}
+ 		x^\top Ax=\sum_{i=1}^{k}\lambda_i x_i^\top A x=\sum_{i,j=1}^{k}\lambda_i \lambda_j x_i^\top A x_j=\sum_{i=1}^{k}(\lambda_i)^2> 0 \,. 
+ 	\end{equation*} This concludes the first inequality. 
  	
- 	Now let $U$ be any $k$-dimensional subspace such that for all non zero $x\in U$, $x^\top Ax>0$. By a calculation analogous to the one above we have that for any $x\in W:= \gen (x_{k+1},\dots, x_n)$ the number $x^\top Ax$ is less than or equal to zero. Hence, $W\cap U= \{0\}$ and with this we conclude:
- 	\begin{equation}
- 		\dim(U)=\dim(U+W)-\dim(W)+\dim(U\cap W)\leq (k+(n-k))-(n-k)+0=k\, .
- 	\end{equation} This completes the proof.
+ 	Now let $U$ be any subspace such that for all non-zero $x\in U$, $x^\top Ax>0$. By a calculation analogous to the one above we have that for any $x\in W:= \gen (x_{k+1},\dots, x_n)$ the number $x^\top Ax$ is less than or equal to zero. Hence, $W\cap U= \{0\}$ and with this we conclude:
+ 	\begin{equation*}
+ 		\dim(U)=\dim(U+W)-\dim(W)+\dim(U\cap W)\leq (n)-(n-k)+0=k\, .
+ 	\end{equation*} This completes the proof.
  \end{proof}
  
  \begin{corollary}\label{cor:morse-localHessian}
@@ -82,14 +82,14 @@ $\diff f _p=0$  is called \textbf{critical}. Equivalently, a point is critical, 
  	\end{align*}
  \end{proof}
 \begin{remark}
-	 If we have two different charts, then the matrix $M_p(f)$ of the Hessian transforms from one basis to the other via conjugation of the differential of the transition function $\phi_{12}\coloneq \phi_1 \circ \phi_2^{-1}$:
+	 If we have two different charts, then the matrix $M_p(f)$ of the Hessian transforms from one basis to the other via congruence of the differential of the transition function $\phi_{12}\coloneq \phi_1 \circ \phi_2^{-1}$:
 	\begin{equation*}
-		M_p^1(f)=(\diff \phi_{12})^\top  \cdot   M_p^2(f)   \cdot   \diff \phi_{12}
+		M_p^2(f)=(\diff \phi_{12})^\top  \cdot   M_p^1(f)   \cdot   \diff \phi_{12}
 	\end{equation*} Hence we can define the following:
 \end{remark}
 
 \begin{definition}\label{def:morse-morseIndex}
-	By Sylvester's Law of inertia, the number $l$ that denotes the dimension of the maximal subspace on which a matrix is negative definite, is an invariant under conjugation. We call that number the index of said matrix. Now in the setting of Morse theory we assign to each critical point $p$ the index of $M_p(f)$ and call that the \textbf{(Morse-)index} of $p$, denoted by $\lambda_p$. If omitting the function would cause ambiguity, we write $\lambda^f_p$. We denote the set of all critical points of index $k$ by $\Crit_k(f)$.
+	By Sylvester's Law of Inertia, the number $l$ that denotes the dimension of the maximal subspace on which a matrix is negative definite is an invariant under congruence. We call that number the index of said matrix. Now in the setting of Morse theory we assign to each critical point $p$ the index of $M_p(f)$ and call that the \textbf{(Morse-)index} of $p$, denoted by $\lambda_p$. If omitting the function would cause ambiguity, we write $\lambda^f_p$. We denote the set of all critical points of index $k$ by $\Crit_k(f)$.
 \end{definition}
 
 \begin{theorem}[Morse Lemma]\label{thm:morse-morseLemma}
@@ -104,12 +104,12 @@ $\diff f _p=0$  is called \textbf{critical}. Equivalently, a point is critical, 
 
 
 \begin{definition}\label{def:morse-gradienFlowFlowLine}
-Let $\phi_t:M\to M$ be the one-parameter group of diffeomorphisms generated by $-\grad(f)$, i.e. if $R_t(1):\R\to T\R$ denotes the canonical unit vector field that comes from the identity as the global chart on $\R$ (compare definition \ref{def:vb-linearIdentification}), we have that 
+Let $\phi_t:M\to M$ be the one-parameter group of diffeomorphisms generated by $-\grad(f)$, i.e. if $R_t(1):\R\to T\R$ denotes the canonical unit vector field that comes from the identity as the global chart on $\R$ (compare Definition \ref{def:vb-linearIdentification}), we have that 
 \begin{align*}
 \frac{\diff}{\diff t} \phi_t(x)\big(R_t(1))
 	&= -\grad(f)_{(\phi_t(x))}\, , \quad \text{and}\\
 	\phi_0(x)&=x\, .
-\end{align*} We call that group the \textbf{negative gradient flow} of $f$ with respect to the metric $g$. For compact $M$ we get that the flow $\phi_t$ is global. (elso we would hit the boundary (of which there is non), or leave every compact set, which is impossible).
+\end{align*} We call that group the \textbf{negative gradient flow} of $f$ with respect to the metric $g$. For compact $M$ we get that the flow $\phi_t$ is global. (otherwise we would hit the boundary (of which there is non), or leave every compact set, which is impossible).
 The integral curve $\gamma_x:(a,b)\to M$ given by
 \begin{equation*}
 	\gamma_x(t)=\phi_t(x)
@@ -144,7 +144,7 @@ Now continuity of $G$ in $(0,y)$ gives us a $\delta>0$ and a neighbourhood $W\su
 	=\int_{0}^{\delta}\psi(t_n+\tau)\diff \tau
 	=\int_{0}^{\delta}G\underbrace{(\tau,\gamma_x(t_n))}_{\in[0,\delta]\times W}\diff \tau \geq \delta \frac{\epsilon}{2}
 \end{equation*}
-This contradicts the convergence of $h$, if we apply the limit $n\to \infty$ to the calculation. By this argument we see, that any accumulation point of $(\gamma_x(t_n))$ is critical. 
+This contradicts the convergence of $h$, if we apply the limit $n\to \infty$ to the calculation. By this argument we see that any accumulation point of $(\gamma_x(t_n))$ is critical. 
 
 
 We now want to show that the limit $\lim_{t\to \infty}\gamma_x(t)$ exists, meaning that all sequences approach the same critical point. 
@@ -152,19 +152,24 @@ We now want to show that the limit $\lim_{t\to \infty}\gamma_x(t)$ exists, meani
 	However, by the compactness of $M$ we can assume that there is a sequence $t_n\to \infty$ such that $\gamma_x(t_n)\to q$ and by the argument above, $q$ has to be critical. 
 	The Morse lemma gives us a chart (and hence a neighbourhood $U$) around $q$, where $q$ is the only critical point.
 	 
-	Since $\gamma_x(t)$ does not converge to $q$ for $t\to  \infty$ we may assume that there exists an open neighbourhood $V$ around $q$ with $\overline{V}\subseteq U$  and another sequence $t'_n\to \infty$  such that $\gamma_x({t'_{n}})\notin V$. Assume on the other hand, that $\gamma_x(t_n)\in V$ for all $n$ (again, pass to a subsequence, if this is only possible for large $n$). 
+	Since $\gamma_x(t)$ does not converge to $q$ for $t\to  \infty$ we may assume that there exists an open neighbourhood $V$ around $q$ with $\overline{V}\subseteq U$  and another sequence $t'_n\to \infty$  such that $\gamma_x({t'_{n}})\notin V$. Assume on the other hand that $\gamma_x(t_n)\in V$ for all $n$ (again, pass to a subsequence, if this is only possible for large $n$). 
 	Now passing to subsequences we may assume that $t_n<t'_n$ for all $n$. Then, we define $\tau_n\coloneq \inf\{t\geq t_n \mid \gamma_x(t)\notin V\}\leq t'_n$. By continuity of $\gamma_x(t)$ in $t$ we know that $\tau_n>t_n$. This tells us two things: Firstly, $\tau_n\to \infty$ and secondly since $\gamma_x(t)\in V$ for $t\in [t_n,\tau_n)$ and $\gamma_x(\tau_n)\notin V$ we know that $\gamma_x(\tau_n)\in \partial V$. 
 	Since $\partial V$ is compact, $\gamma_x(\tau_n)$ has an accumulation point which again is a critical point in $U\setminus V$ (by the same argument as above) giving us a contradiction, as $q$ was the only critical point in $U$.
-	Thereby, $\gamma_x(t)\to q$ as $t\to \infty$ where $q$ is a critical point.
+	Hence, $\gamma_x(t)\to q$ as $t\to \infty$ where $q$ is a critical point.
 
 \end{proof}
+
+
+
+
+
 
 
 
 Next we will deepen our \textbf{local} understanding of the negative gradient. Notice how the Morse lemma is a statement about smooth manifolds, no metric needed nor mentioned. In fact there are many Morse charts and we can find one where the Riemannian metric in $p$ is diagonal with non-zero entries. To prove such a statement we first need a somewhat obvious lemma:
 
 \begin{lemma} \label{lem:morse-linearChartChangeAndTangendBasisChange}
-Assume that $\psi:U\to V$ is a chart and $L:R^m\to R^m$ a linear function. Denote the local coordinate maps of the tangent bundle in a point $p$ that come from a basis in said point induced from a chart $\chi$ by $q_{\chi}$.
+Assume that $\psi:U\to V$ is a chart and $L:\R^m\to \R^m$ a linear isomorphism. Denote the local coordinate maps of the tangent bundle at a point $p$ that come from a basis in said point induced from a chart $\chi$ by $q_{\chi}$.
 Then the diagram \begin{center}
 	\begin{tikzcd}
 		T_pM \arrow[r, "q_{\psi}|_p"] \arrow[rd, "q_{L\circ \psi}|_p"'] & \R^m \arrow[d, "L"] \\
@@ -174,15 +179,15 @@ Then the diagram \begin{center}
 commutes for all $p\in U$.
 \end{lemma}
 \begin{proof}
-We show this by showing the inverse: For any $v\in \R^m$ we have the two $(q_{\psi} \big|_p)^{-1} \circ  L^{-1}(v)$ and $(q_{\psi \circ L}\big|p)^{-1}$ and claim that they are the same. Assume that $L^{-1}=(\lambda_{ij})_{ij}$, $\psi(p)=x_0$, $L(x_0)=\tilde{x_0}$, $(v_1,\dots v_m)=v\in \R^m$ and denote the basis of $T_pM$ coming from the chart $\psi$ by $\left(\frac{\partial}{\partial x_i}\big|_p \right)_i$ and the one coming from $L^{-1}\circ \psi$ by $\left(\frac{\partial}{\partial \tilde{x}_i}\big|_p \right)_i$. We now calculate for $f_p\in \mathcal{E}_pM$:
+We show this by showing the inverse: For any $v\in \R^m$ we have the two vectors $(q_{\psi} \big|_p)^{-1} \circ  L^{-1}(v)$ and $(q_{L\circ \psi }\big|p)^{-1}$ and claim that they are the same. Assume that $L^{-1}=(\lambda_{ij})_{ij}$, $\psi(p)=x_0$, $L(x_0)=\tilde{x_0}$, $(v_1,\dots v_m)=v\in \R^m$ and denote the basis of $T_pM$ coming from the chart $\psi$ by $\left(\frac{\partial}{\partial x_i}\big|_p \right)_i$ and the one coming from $L\circ \psi$ by $\left(\frac{\partial}{\partial \tilde{x}_i}\big|_p \right)_i$. We now calculate for $f_p\in \mathcal{E}_p(M)$:
 \begin{align*}
-	\left[(q_{\psi \circ L}\big|_p)^{-1}(v)\right](f_p)
+	\left[(q_{L\circ \psi}\big|_p)^{-1}(v)\right](f_p)
 	&= \sum_i v_i \frac{\partial}{\partial \tilde{x}_i}\big|_p (f_p)  \\
 	&=\sum_i v_i \frac{\partial}{\partial x_i}\big|_{\tilde{x}_0} (f\circ \psi^{-1}\circ L^{-1}) \\
 	&=\sum_{i}v_i \sum_{j} \frac{\partial f\circ \psi^{-1}	}{\partial x_j}\big|_{x_0} \cdot \frac{\partial L^{-1}_j}{\partial x_i}\big|_{\tilde{x_0}}\\
 	&= \sum_{i,j}v_i \frac{\partial }{\partial x_j}\big|_{p}(f_p) \cdot \lambda_{ji}\\
 	&= \sum_{i,j}v_i q_{\psi}\big|_p^{-1}(e_j)(f_p) \cdot \lambda_{ji}\\
-	&= \left[q_{\psi}\big|_p^{-1}(\sum_{i,j} v_i \lambda_{ji} e^j)\right](f_p)\\
+	&= \left[q_{\psi}\big|_p^{-1}(\sum_{i,j} v_i \lambda_{ji} e_j)\right](f_p)\\
 	&= \left[q_{\psi}\big|_p^{-1}(L^{-1}(v))\right](f_p)
 \end{align*}
 This concludes the proof.
@@ -191,46 +196,57 @@ This concludes the proof.
 Now we can prove that a Morse chart exists where the gradient is of a particularly easy form:
 
 
+
+
+
+
+
 \begin{theorem}[Simultaneous Diagonalisation of Quadratic Forms]\label{thm:morse-simultaneousDiagonalisationOfQuadraticForms}
-	Let $p$ be a critical point of a Morse function $f$ on a manifold $M$ and let $g(p)$ be the Riemannian metric on $T_pM$. Then there exists a Morse chart $\psi$ around $p$ such that the representation of $g(p)$ in the basis induced by the Morse chart is given by a diagonal matrix $\diag(\mu_1,\dots \mu_m)$ with $\mu_i>0$ for all $i$.
+	Let $p$ be a critical point of a Morse function $f$ on a manifold $M$ and let $g(p)$ be the Riemannianian metric on $T_pM$. Then there exists a Morse chart $\psi$ around $p$ such that the representation of $g(p)$ in the basis induced by the Morse chart is given by a diagonal matrix $\diag(\mu_1,\dots \mu_m)$ with $\mu_i>0$ for all $i$.
 \end{theorem}
 \begin{proof}
-	The quadratic form of $f \circ \psi^{-1} - f(p)$ in the coordinates of any Morse chart $\psi$ is $q_H(v) = v^T H v$. The quadratic form induced by the Riemannian metric $g(p)$ is $q_G(v) = v^T G v$, where $v \in \mathbb{R}^m$ are the coordinate vectors with respect to the Morse chart. 
+	The quadratic form of $f \circ \psi^{-1} - f(p)$ in the coordinates of any Morse chart $\psi$ is $q_H(v) = v^{\top} H v$. The quadratic form induced by the Riemannianian metric $g(p)$ is $q_G(v) = v^{\top} G v$, where $v \in \mathbb{R}^m$ are the coordinate vectors with respect to the Morse chart. 
 	To be precise this means for $v,w\in \R^m$:
 	\begin{align*}
-		g\circ ( q_{\psi}\big|_p\oplus q_{\psi}\big|_p ) (v,w)=v^TG w \text{ and } f\circ \psi^{-1} (v)=f(p)+v^T H v \, .
+		g\circ ( q_{\psi}\big|_p\oplus q_{\psi}\big|_p ) (v,w)=v^{\top}G w \text{ and } f\circ \psi^{-1} (v)=f(p)+v^{\top} H v \, .
 	\end{align*} We now aim to manipulate $\psi$ such that $G$ becomes diagonal:
 	Since $g(p)$ is positive definite, $G$ is also positive definite, and $H$ is symmetric.
 	
-	Consider the generalised eigenvalue problem $Hv = \lambda G v$. Since $H$ and $G$ are real symmetric matrices and $G$ is positive definite, this problem has $m$ real eigenvalues $\lambda_1, \dots, \lambda_m$ and corresponding eigenvectors $v_1, \dots, v_m$, which can be chosen to be orthogonal with respect to the bilinear form defined by $G$, such that $v_i^T G v_j = \delta_{ij}$, since if $v_i$ and $v_j$ are different eigenvectors with respect to different eigenvalues, we can calculate:
+	Consider the generalised eigenvalue problem $Hv = \lambda G v$. Since $H$ and $G$ are real symmetric matrices and $G$ is positive definite, this problem has $m$ real eigenvalues $\lambda_1, \dots, \lambda_m$ (which stem from solving the eigenvalue problem $G^{-1}Hv=\lambda v$) and corresponding eigenvectors $v_1, \dots, v_m$, which can be chosen to be orthogonal with respect to the bilinear form defined by $G$, such that $v_i^{\top} G v_j = \delta_{ij}$: Since if $v_i$ and $v_j$ are different eigenvectors with respect to different eigenvalues, we can calculate:
 	\begin{align*}
-		v_j^THv_i=(Hv_j)^Tv_i=\lambda _j(Gv_j)^Tv_i=\lambda _j v_j^T G(v_i)  \quad \text{and}\quad 	v_j^THv_i= v_j^T \lambda_i G(v_i)=\lambda_i v_j^TG(v_i) \, .
+		v_j^{\top}Hv_i=(Hv_j)^{\top}v_i=\lambda _j(Gv_j)^{\top}v_i=\lambda _j v_j^{\top} G(v_i)  \quad \text{and}\quad 	v_j^{\top}Hv_i= v_j^{\top} \lambda_i G(v_i)=\lambda_i v_j^{\top}G(v_i) \, .
 	\end{align*} Hence we have the equality
 	\begin{align*}
-		\lambda _j(Gv_j)^Tv_i=\lambda_i v_j^TG(v_i) \Leftrightarrow \underbrace{(\lambda_j-\lambda_i)}_{\neq 0}v_j^T G(v_i)=0
+		\lambda _j v_j^{\top} G(v_i)=\lambda_i v_j^{\top}G(v_i) \Leftrightarrow \underbrace{(\lambda_j-\lambda_i)}_{\neq 0}v_j^{\top} G(v_i)=0
 	\end{align*} Hence all eigenspaces are orthogonal and we can use Gram--Schmidt to make the bases of the eigenspaces orthogonal and, by rescaling, orthonormal.
 	
 	Let $L = [v_1 | \dots | v_m]$ be the matrix whose columns are these $G$-orthonormal eigenvectors. The linear change of coordinates 
 	$y = Lz$ leads to new coordinates $z$. In these new coordinates, the quadratic forms transform as follows:
 	\begin{align*}
-		q_G(y) &= y^T G y = (Lz)^T G (Lz) = z^T L^T G L z = z^T I z = \sum_{i=1}^m z_i^2 \\
-		q_H(y) &= y^T H y = (Lz)^T H (Lz) = z^T L^T H L z
+		q_G(y) &= y^{\top} G y = (Lz)^{\top} G (Lz) = z^{\top} L^{\top} G L z = z^{\top} I z = \sum_{i=1}^m z_i^2 \\
+		q_H(y) &= y^{\top} H y = (Lz)^{\top} H (Lz) = z^{\top} L^{\top} H L z
 	\end{align*}
-	Since $H v_i = \lambda_i G v_i$, we have $L^T H L = \text{diag}(\lambda_1, \dots, \lambda_m)$. The eigenvalues $\lambda_i$ are real and have the same signature as the eigenvalues of $H$ ($l$ negative, $m-l$ positive). This is true by Sylvester's law of inertia. By a further scaling of the $v_i$ and a reordering the matrix $L^T H L$ can be brought into the form $\text{diag}(-1, \dots, -1, 1, \dots, 1)$. (by doing this however, the matrix $L^TGL$ becomes $L^TGL=\diag(\mu_1,\dots \mu_m)$ with $\mu_j>0~\forall j$). If $\psi$ is the Morse chart we started with, then $L^{-1} \circ \psi$ is the new Morse chart: 
+	Since $H v_i = \lambda_i G v_i$, we have $L^{\top} H L = \diag(\lambda_1, \dots, \lambda_m)$. The eigenvalues $\lambda_i$ are real and have the same signature as the eigenvalues of $H$ ($l$ negative, $m-l$ positive). This is true by Sylvester's law of Inertia. By a further scaling of the $v_i$ and a reordering, the matrix $L^{\top} H L$ can be brought into the form $\diag(-1, \dots, -1, 1, \dots, 1)$. (by doing this however, the matrix $L^{\top}GL$ becomes $L^{\top}GL=\diag(\mu_1,\dots \mu_m)$ with $\mu_j>0~\forall j$). If $\psi$ is the Morse chart we started with, then $L^{-1} \circ \psi$ is the new Morse chart: 
 	\begin{equation*}
-		f\circ (\psi^{-1}\circ L)(y)=f\circ \psi^{-1}(L(y))=q_H(L(y)=\sum_{i=1}^l-y_i^2+\sum_{i=l+1}^my_i^1
+		f\circ (\psi^{-1}\circ L)(y)=f\circ \psi^{-1}(L(y))=q_H(L(y))=\sum_{i=1}^l-y_i^2+\sum_{i=l+1}^my_i^2
 	\end{equation*}
-	Furthermore, we want to inspect the metric $g\big|_p:T_pM^2\to \R$ with respect to the chart $ L^{-1}\circ \psi $-induced basis $\left( \frac{\partial}{\partial x_1}\big|_p,\dots ,\frac{\partial}{\partial x_m}\big|_p\right)$. By the lemma \ref{lem:morse-linearChartChangeAndTangendBasisChange}
+	Furthermore, we want to inspect the metric $g\big|_p:T_pM^2\to \R$ with respect to the chart $ L^{-1}\circ \psi $-induced basis $\left( \frac{\partial}{\partial x_1}\big|_p,\dots ,\frac{\partial}{\partial x_m}\big|_p\right)$. By Lemma \ref{lem:morse-linearChartChangeAndTangendBasisChange}
 	\begin{align*}
-		g(q_{L^{-1}\circ \psi}\big|_p^{-1},q_{L^{-1}\circ \psi}\big|_p^{-1})(v,w)=	g(q_{\psi}\big|_p^{-1},q_{\psi }\big|_p^{-1})(Lv,Lw)=(Lv)^T G LW=v^T L^TGLw	
+		g(q_{L^{-1}\circ \psi}\big|_p^{-1},q_{L^{-1}\circ \psi}\big|_p^{-1})(v,w)=	g(q_{\psi}\big|_p^{-1},q_{\psi }\big|_p^{-1})(Lv,Lw)=(Lv)^{\top} G Lw=v^{\top} L^{\top}GLw	
 	\end{align*}
 \end{proof}
 
 \begin{definition}
-	We call a Morse chart where the matrix corresponding to the gradient in the critical point is of diagonal form a \textbf{refined Morse chart}.
+	We call a Morse chart where the matrix corresponding to the Riemanian metric at the critical point is of diagonal form a \textbf{refined Morse chart}.
 \end{definition} 
 
-Using such a chart, we can start looking at the flow itself and try to find easy local formulas around critical points. For this we start by looking at the Jacobian of the gradient in a critical point: 
+
+
+
+
+
+
+Using such a chart, we can start looking at the flow itself and try to find easy local formulas around critical points. For this we start by looking at the Jacobian of the gradient at a critical point: 
 \begin{definition}[Jacobian of the Gradient]\label{def:morse-jacobeanOfTheGradient}
 	The gradient is a section into the tangent bundle, $\grad(f):M\to TM$.
 	Let $\psi: M\supseteq U\to V \subseteq \mathbb{R}^m$ be a chart. The coordinate map $q_{\psi}$ on $TU$ assigns to a vector $v \in T_pM$ (where $p \in U$ with $\psi(p) = x$) its components with respect to the basis $\left(\frac{\partial}{\partial x_i}\big|_p\right)$, i.e., $q_{\psi}(v) = (v_1, \ldots, v_m)$ if $v = \sum_{i=1}^m v_i \frac{\partial}{\partial x_i}\big|_p$.
@@ -245,10 +261,10 @@ Using such a chart, we can start looking at the flow itself and try to find easy
 	Let $\psi$ be a coordinate system around a critical point $p$. I.e. $\psi: p\in U\to V$ with $\psi(p)=0$ and let $\left( \frac{\partial}{\partial x_1}\big|_x,\dots ,\frac{\partial}{\partial x_m}\big|_x\right)$ be the induced basis of $T_xM$. Then the Jacobian of the gradient reads
 	\begin{equation}
 		J(\grad(f))_\psi(0)= \left(\sum_{k}g^{ki}(0)\frac{\partial ^2 f\circ \psi^{-1} }{\partial x_j \partial x_k} \right)_{ij}\, ,
-	\end{equation}where $g^{ij}$ is defined as in definition \ref{def:vb-localDescriptionOfGradientGij}.
+	\end{equation}where $g^{ij}$ is defined as in Definition \ref{def:vb-localDescriptionOfGradientGij}.
 \end{lemma}
 \begin{proof}
-	Let $q_{\psi}$ denote the coordinate function $TU\to R^m$ induced from the basis $\left( \frac{\partial}{\partial x_1}\big|_x,\dots ,\frac{\partial}{\partial x_m}\big|_x\right)$. Then the gradient in $\psi$ reads:
+	Let $q_{\psi}$ denote the coordinate function $TU\to \R^m$ induced from the basis $\left( \frac{\partial}{\partial x_1}\big|_x,\dots ,\frac{\partial}{\partial x_m}\big|_x\right)$. Then the gradient in $\psi$ reads:
 	\begin{align*}
 		q_{\psi}\circ \grad(f)=\left(\sum_kg^{k1  }\frac{\partial f	}{\partial x_k},\dots, \sum_kg^{k m }\frac{\partial f	}{\partial x_k}\right)
 	\end{align*}
@@ -257,7 +273,7 @@ Using such a chart, we can start looking at the flow itself and try to find easy
 		\frac{\partial}{\partial x}  q_{\psi}\circ \grad(f)\circ \psi^{-1}
 		&= \left(\frac{\partial}{\partial x_j} \sum_k g^{ki}\frac{\partial f \circ \psi^{-1}}{\partial x_k}\right)_{ij} \\
 		&= \left(\sum_k \left[ 
-		\frac{\partial g^{ki}}{\partial x_j}\frac{\partial f \circ \psi^{-1}}{\partial x_k} +  g^{ki}\frac{\partial^2 f \circ \psi}{\partial x_j ~\partial x_k}
+		\frac{\partial g^{ki}}{\partial x_j}\frac{\partial f \circ \psi^{-1}}{\partial x_k} +  g^{ki}\frac{\partial^2 f \circ \psi^{-1}}{\partial x_j ~\partial x_k}
 		\right]\right)_{ij} \, .
 	\end{align*}
 	and now in $p=\psi^{-1}(0)$ we have
@@ -269,16 +285,16 @@ Using such a chart, we can start looking at the flow itself and try to find easy
 \end{proof} Now that we know how the gradient locally looks, it is reasonable to assume that the flow locally looks like its exponential:
 
 \begin{lemma}\label{lem:morse-differentialOfTheFlowInCriticalPoint}
-Let $t\in \mathbb{R}$ be small enough and $\phi_t: M\to M$ be the flow map corresponding to the negative gradient. Assume that $U$ is the domain of a chart $\psi$ and $p\in U$ is a critical point. Then the linear map $\mathrm{d} \phi_t \big|_p: T_pM\to T_{\phi_t(p)}M$ has a local representation in the coordinates induced by $\psi$ given by:
+Let $t\in \mathbb{R}$ be small enough and $\phi_t: M\to M$ be the flow map corresponding to the negative gradient. Assume that $U$ is the domain of a chart $\psi$ centered at $p\in U$ is a critical point. Then the linear map $\mathrm{d} \phi_t \big|_p: T_pM\to T_{\phi_t(p)}M$ has a local representation in the coordinates induced by $\psi$ given by:
 \[
-\frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))=\exp\left(-\left(\sum_{k}g^{ki}(0)\frac{\partial ^2 f\circ \psi^{-1} }{\partial x_j \partial x_k} \right)_{ij} \cdot t \right) \, .
+\restr{\frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))}{\psi(p)=0}=\exp\left(-\left(\sum_{k}g^{ki}(0)\frac{\partial ^2 f\circ \psi^{-1} }{\partial x_j \partial x_k} \right)_{ij} \cdot t \right) \, .
 \]
 \end{lemma}
 \begin{proof}
-For this we consider the function $ (t,x)\mapsto \psi \circ  \phi_t(\psi^{-1}(x)):\R \times U \to U$ For fixed $x$ we can calculate
+For this we consider the function $ (t,x)\mapsto \psi \circ  \phi_t(\psi^{-1}(x)):\R \times U \to U$. For fixed $x$ we can calculate
 \begin{align*}
 	q_{\psi}\frac{\diff}{\diff t} \phi_t(\psi^{-1}(x))=-q_{\psi} \circ \grad(f)(\phi_t(\psi^{-1}(x)))
-\end{align*} and by changing the order of integration we have:
+\end{align*} and by changing the order of differentiation we have:
 \begin{align*}
 	\frac{\partial}{\partial t}   \frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))
 	&= \frac{\partial}{\partial x}   \frac{\partial}{\partial t} \psi \circ \phi_t(\psi^{-1}(x))\\
@@ -287,7 +303,7 @@ For this we consider the function $ (t,x)\mapsto \psi \circ  \phi_t(\psi^{-1}(x)
 	&= -\frac{\partial}{\partial x} q_{\psi} \circ \grad(f)\left(\psi^{-1}\circ \psi\circ \phi_t(\psi^{-1}(x))\right)\\
 	&=-\frac{\partial}{\partial x} \left( q_{\psi} \circ \grad(f)\circ \psi^{-1} \right)\frac{\partial }{\partial x}  \left(\psi\circ \phi_t(\psi^{-1}(x))\right)
 \end{align*}
-Hence by the theory of linear differential equation with $\frac{\partial}{\partial x} \psi \circ \phi_0(\psi^{-1}(x))=\Idm_m$ we have:
+Hence by the theory of linear differential equations with $\frac{\partial}{\partial x} \psi \circ \phi_0(\psi^{-1}(x))=\Idm_m$ we have:
 \begin{align*}
 	\frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))=\exp\left(-\frac{\partial}{\partial x} \left( q_{\psi} \circ \grad(f)\circ \psi^{-1} \right)\cdot t \right) \, .
 \end{align*} The preceding Lemma \ref{lem:morse-jabobianOfTheGradient} now finishes the proof.
@@ -299,14 +315,14 @@ Hence in a refined Morse chart we have:
 \begin{remark}\label{rem:morse-jacobianOfTheFlowInRefinedMorsechart}
 	Let $\psi$ be a refined Morse chart, and hence:
 	\begin{enumerate}[(a)]
-		\item $g^{ik}(0)=\delta_{ik}\mu_k$ with $\mu_k>0$ for any $k$.
+		\item $g^{ik}(0)=\delta_{ik}\mu_k^{-1}$ with $\mu_k>0$ for any $k$ and hence $\mu_k^{-1}>0$ for any $k$.
 		\item $\frac{\partial ^2 f\circ \psi^{-1}}{\partial x_j\partial x_k}=s_k2\delta_{jk}$ where $s_k=-1$ for $k\leq \lambda_p$ and $s_k=1$ else.
-	\end{enumerate}  Then the Jacobian of the flow in the critical point $p$ reads:
+	\end{enumerate}  Then the Jacobian of the flowat the critical point $p$ reads:
 	\begin{align*}
 	\frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))
-	&=\exp(-J(\grad(f))(p)\cdot t)\\
-	&=\exp \left(-\sum_k \underbrace{g^{ki}}_{=\delta_{ik}\mu_k}(0) \underbrace{\frac{\partial ^2 f\circ \psi^{-1}}{\partial x_j\partial x_k}}_{=s_k2\delta_{jk}}\cdot t\right) \\
-	&=\diag\left(e^{2\mu_1 t},\dots,e^{2\mu_{\lambda_p} t},-e^{2\mu_{\lambda_p+1} t},\dots ,-e^{2\mu_m t} \right)
+	&=\exp(-J(\grad(f))_\psi(0)\cdot t)\\
+	&=\exp \left(-\sum_k \underbrace{g^{ki}}_{=\delta_{ik}\mu_k^{-1}}(0) \underbrace{\frac{\partial ^2 f\circ \psi^{-1}}{\partial x_j\partial x_k}}_{=s_k2\delta_{jk}}\cdot t\right) \\
+	&=\diag\left(e^{2\mu_1^{-1} t},\dots,e^{2\mu_{\lambda_p}^{-1} t},e^{-2\mu_{\lambda_p+1}^{-1} t},\dots ,e^{-2\mu_m^{-1} t} \right)
 	\end{align*}
 \end{remark}
 
@@ -327,10 +343,10 @@ In a refined Morse chart we have that the (un-)stable manifold embedding:
 	Those sets will turn out to be manifolds, which explains the names \textbf{(un-)stable manifolds}.
 \end{definition} 
 
-\begin{theorem}[Stable and unstable manifold theorem] \label{thm:morse-stableAndUnstableManifoldTheorem}
-	Let $f:M\to \R$ be a smooth function on a smooth compact Riemannian manifold $(M,g)$. Let $p$ be a critical point of $f$. Then the tangent space splits as:
+\begin{theorem}[Stable and Unstable Manifold Theorem] \label{thm:morse-stableAndUnstableManifoldTheorem}
+	Let $f:M\to \R$ be a Morse function on a smooth compact Riemannian manifold $(M,g)$. Let $p$ be a critical point of $f$. Then the tangent space splits as:
 	\begin{equation*}
-		T_pM=T^s_p(M) \bigoplus T^u_pM
+		T_pM=T^s_pM \bigoplus T^u_pM
 	\end{equation*} such that the Hessian is positive definite on $T^s_pM$ and negative definite on $T^u_pM$. Moreover, the stable and unstable manifolds are submanifolds and images of smooth embeddings: 
 	
 	\begin{align*}
@@ -339,33 +355,45 @@ In a refined Morse chart we have that the (un-)stable manifold embedding:
 	\end{align*}
 \end{theorem}
 \begin{proof}
-	I will summarise the proof given in Chapter 4.3 \cite{banyaga2004lectures}.  We work in the discrete setting meaning that we take the negative gradient flow $\phi_t$ for a fixed positive $t$ and the limit-behaviour of the flow is captured by $\lim_{n\to \infty}\phi_t^n$ instead of the $t$-limit. First, one shows the splitting of spaces locally in a small neighbourhood $U$ around a critical point $p$ and then extends the splitting globally. Around $U$ we already know by remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart} that the tangent space $T_pM$ splits into $T^s_pM\oplus T^u_pM$ such that the differential of the flow is a contraction around $T^s_pM$ and an expansion in $T^u_pM$. We can now map a small neighbourhood $U$ around $p$ into $T^pM$ using the map $\Psi:U\to T_pM$ given by a refined Morse chart and the identification of $\R^n$ with $T_pM$ via $e_i\mapsto \partial_i(p)$, where the latter uses the same refined Morse chart. Now inspect the image of the stable manifold $W(\to p)$ under said map. This looks to be a small perturbation of the subspace $T^s_pM$ and the local stable manifold theorem supports that intuition: 
+	I will summarise the proof given in Chapter 4.3 \cite{banyaga2004lectures}.  We work in the discrete setting meaning that we take the negative gradient flow $\phi_t$ for a fixed positive $t$ and the limit behaviour of the flow is captured by $\lim_{n\to \infty}\phi_t^n$ instead of the $t$-limit. First, one shows the splitting of spaces locally in a small neighbourhood $U$ around a critical point $p$ and then extends the splitting globally. Around $U$ we already know by Remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart} that the tangent space $T_pM$ splits into $T^s_pM\oplus T^u_pM$ such that the differential of the flow is a contraction around $T^s_pM$ and an expansion in $T^u_pM$. We can now map a small neighbourhood $U$ around $p$ into $T_pM$ using the map $\Psi:U\to T_pM$ given by a refined Morse chart and the identification of $\R^n$ with $T_pM$ via $e_i\mapsto \partial_i(p)$, where the latter uses the same refined Morse chart. Now inspect the image of the stable manifold $W(\to p)$ under said map. This looks to be a small perturbation of the subspace $T^s_pM$ and the local stable manifold theorem supports that intuition: 
 	\begin{lemma}[Local (Un-)stable Manifold Theorem] \label{lem:morse-localUnStableManifoldTheorem}
 	We define:
 	\begin{align*}
 		T:=\diff \phi_t\big|_p,\quad T_s:=T\big|_{T_p^sM},\quad T_u:=T\big|_{T_p^uM}.
-	\end{align*} Let $\lambda<1$ such that $\norm{T_s}<\lambda$ and $\norm{T_u^{-1}}<\lambda$, where $\norm{T}= \sup\{T(x)|\norm{x}\leq 1\}$ denotes the operator norm. Now for this setting there exists an $\varepsilon_{\lambda}$ depending only on $\lambda$, and there exists a $\delta>0$ for every $r>0$ which satisfy: For all $\theta:T_p^sM \times T_p^uM \to T_pM$ that satisfies $\theta-T$ is Lipschitz with Lipschitz constant
+	\end{align*} Let $\lambda<1$ such that $\norm{T_s}<\lambda$ and $\norm{T_u^{-1}}<\lambda$, where $\norm{T}= \sup\{\norm{T(x)}|\norm{x}\leq 1\}$ denotes the operator norm. Now for this setting there exists an $\varepsilon_{\lambda}$ depending only on $\lambda$, and there exists a $\delta>0$ for every $r>0$ which satisfy: For all $\theta:T_p^sM \times T_p^uM \to T_pM$ that satisfies $\theta-T$ is Lipschitz with Lipschitz constant
 	\begin{equation*}
 		\Lip(\theta-T)<\epsilon , \text{ and }\norm{\theta(0)}<\delta.
 	\end{equation*}In this setting, 
 	\begin{equation*}
-	W^s_r(\theta)\coloneq \{x\in T_pM\,|\, \forall n\geq 0, \theta^n(X) \text{ is defined and } \norm{\theta^n(x)}\leq r\}
+	W^s_r(\theta)\coloneq \{x\in T_pM\,|\, \forall n\geq 0, \theta^n(x) \text{ is defined and } \norm{\theta^n(x)}\leq r\}
 	\end{equation*} is the graph of a Lipschitz function $g:T^s_pM\to T^u_pM$ with $ \text{Lip}(g)\leq 1$ and:
 	\begin{enumerate}
 		\item If $\theta$ is $C^k$ ($k$-times continuously differentiable), then so is $g$.
-		\item If $\theta$ is smoothly differentiable, $\theta(0)=0$ and $\diff \theta\big|_0=T$, then $g(0)=0$ and $\diff g |_0=0$. Hence, $T _pW^s_r(\theta)=T^s_pM$.
+		\item If $\theta$ is continuously differentiable, $\theta(0)=0$ and $\diff \theta\big|_0=T$, then $g(0)=0$ and $\diff g |_0=0$. Hence, $T _pW^s_r(\theta)=T^s_pM$.
 	\end{enumerate}
 	\end{lemma}
 	\begin{proof}
 		For a proof we refer to Chapter 4.2 \cite{banyaga2004lectures}.
 	\end{proof}
-	We can now define $\theta \coloneq \Psi \circ \phi \circ \Psi^{-1}$. The local (un-)stable manifold theorem now tells us that $W^s_r(\theta)$ is the graph of a smooth function $g: T^s_pM\to T^u_pM$. Furthermore, it is easy to see that in a small neighbourhood of the origin we have the the equiality of $W^s_r(\theta)$ and $Psi(W(\to p)\cap U)$. Hence the projection $\pi$ of said graph to its domain gives us a chart of the stable manifold around $p$. A whole atlas of $W(\to p)$ is obtained by $U^n\coloneq \phi^{-n}(U)$ which covers the whole $W(\to p)$ and with this  the maps $\chi^n:\pi\circ \Psi \circ \phi^n$ give us an atlas.
-	The smooth embeddings are obtained as follows: We define $h\coloneq \chi \circ \phi \circ \chi^{-1}$ and $B\coloneq W(\to p)\cap U$. Now $\diff \big(\restr{\phi_p}{T^s_pM}\big)$ having an operator norm less than one translates to $\diff h_p$ as they are similar as matrices. Let $0<\alpha<1$ and $B_0\subseteq B$ be a ball centred at $p$ such that $\norm{\diff h_x}\leq \alpha$ for all $x\in B_0$. Then $\restr{h}{B_0}$ is a contraction, which can be extended to a global contraction $\tilde{h}:T^s_pM\to T^s_pM$. Now we define the embedding:
+	We can now define $\theta \coloneq \Psi \circ \phi_t \circ \Psi^{-1}$. The local (un-)stable manifold theorem now tells us that $W^s_r(\theta)$ is the graph of a smooth function $g: T^s_pM\to T^u_pM$. Furthermore, it is easy to see that in a small neighbourhood of the origin we have the the equiality of $W^s_r(\theta)$ and $\Psi(W(\to p)\cap U)$. Hence the projection $\pi$ of said graph to its domain gives us a chart of the stable manifold around $p$. A whole atlas of $W(\to p)$ is obtained by $U^n\coloneq \phi^{-n}(U)$ which covers the whole $W(\to p)$ and with this the maps $\chi^n\coloneq \pi\circ \Psi \circ \phi^n$ give us an atlas.
+	The smooth embeddings are obtained as follows: We define $h\coloneq \chi \circ \phi \circ \chi^{-1}$ and $B\coloneq W(\to p)\cap U$. 
+	Now $\diff \big(\restr{\phi_p}{T^s_pM}\big)$ having an operator norm less than one translates to $\diff h_0$, since $\chi$ comes from a refined Morse chart (without restriction the same that makes up $T_s$) and thereby $\diff h_0=T_s$ after the canonical identification in the tangend space that comes from the chart $\chi$.
+	 Let $0<\alpha<1$ and $B_0\subseteq B$ be a ball centred at $p$ such that $\norm{\diff h_x}\leq \alpha$ for all $x\in \chi(B_0)$. Then $\restr{h}{\chi(B_0)}$ is a contraction, which can be extended to a global contraction $\tilde{h}:T^s_pM\to T^s_pM$. Now we define the embedding:
 	\begin{align*}
 		E^s:T^s_pM&\to W(\to p) \\
-		x\mapsto \phi^{-n}\circ \chi^{-1}\circ \tilde{h}^n(x)\quad n \text{such that }\tilde{h}^n(x)\in B_0 \,.
-	\end{align*} All required properties and the well-definedness of $E^s$ are now standard calculations. The stable manifold theorem follows from the unstable one by replacing $f$ with $-f$. 
+		x &\mapsto \phi^{-n}\circ \chi^{-1}\circ \tilde{h}^n(x)\quad n \text{ such that }\tilde{h}^n(x)\in \chi(B_0) \,.
+	\end{align*} All required properties and the well-definedness of $E^s$ are now standard calculations. The unstable manifold theorem follows from the stable one by replacing $f$ with $-f$. 
 \end{proof}
+
+
+
+
+
+
+
+
+\todo{Mittwoch vormittag Bis hier!}
+
 
 
 \begin{remark}\label{rem:morse-tangendspaceOfStableManifold}
@@ -420,7 +448,7 @@ We want to refine the unstable embedding $E^u_q:T^u_qM\to W(q\to)$. For this we 
 		\diff \theta_t\big|_0
 		&= \diff \left(\pi \circ \psi \circ \phi_t\circ \psi^{-1}\circ \pi^{-1} \right)\big|_0\\
 		&= \diff \pi \big|_{(0,0)} \circ \diff \psi \circ \phi_t\circ \psi^{-1} \big|_{0,0}\circ \diff \id\times g \big|_0\\
-		&= \left(\id_{m-\lambda_p},0_{\lambda_p}\right) \circ \diag\left(e^{-2\mu_1 t},\dots,e^{-2\mu_{\lambda_p} t},e^{2\mu_{\lambda_q+1} t},\dots ,e^{2\mu_m t} \right) \circ \left(\id_{m-\lambda_p},0_{\lambda_p}\right)^T\\
+		&= \left(\id_{m-\lambda_p},0_{\lambda_p}\right) \circ \diag\left(e^{-2\mu_1 t},\dots,e^{-2\mu_{\lambda_p} t},e^{2\mu_{\lambda_q+1} t},\dots ,e^{2\mu_m t} \right) \circ \left(\id_{m-\lambda_p},0_{\lambda_p}\right)^{\top}\\
 		&= \diag\left(e^{-2\mu_1 t},\dots,e^{-2\mu_{\lambda_p} t} \right)
 	\end{align*} Now define for a small neighbourhood $V\subseteq \R^{m-\lambda_p}$ the map
 	\begin{equation*}
@@ -560,7 +588,7 @@ Furthermore, we define the counting of signed flow lines:
  \subsection{A Morse-Theoretik Künneth Formula}
 
 \begin{definition}\label{def: Definition produce Morse datum}
-	Let $(M,\mathfrak{A},\Lambda)$ and $(M',\mathfrak{A}',\Lambda)$ be two Morse data with $\mathfrak{A}=(g,f,\mathfrak{o})$ and $ \mathfrak{A}'=(g',f',\mathfrak{o}')$. On $M\times M'$ we define the Morse function $f+f'$ and the metric $g\oplus g'$. Then, $\diff_{(x,x')}(f+f')=\diff_x(f)+\diff_x'(f')$ and hence the critical points of $f+f'$ are pairs $(p,p')$ such that $p$ is critical for $f$ and $p'$ is critical for $f'$. By corollary \ref{cor:morse-localHessian} we conclude that the Hessian splits into block diagonal form and hence the property of non degenerayc follows. Since we use the product metric $g\oplus g'$ we also get a splitting of the gradient of $f+f'$: 
+	Let $(M,\mathfrak{A},\Lambda)$ and $(M',\mathfrak{A}',\Lambda)$ be two Morse data with $\mathfrak{A}=(g,f,\mathfrak{o})$ and $ \mathfrak{A}'=(g',f',\mathfrak{o}')$. On $M\times M'$ we define the Morse function $f+f'$ and the metric $g\oplus g'$. Then, $\diff_{(x,x')}(f+f')=\diff_x(f)+\diff_x'(f')$ and hence the critical points of $f+f'$ are pairs $(p,p')$ such that $p$ is critical for $f$ and $p'$ is critical for $f'$. By corollary \ref{cor:morse-localHessian} we conclude that the Hessian splits into block diagonal form and hence the property of non-degenerayc follows. Since we use the product metric $g\oplus g'$ we also get a splitting of the gradient of $f+f'$: 
 	\begin{align*}
 		\diff_{(x,x')}(f+f')(V,V')
 		&=\diff_x(f)(V)+\diff_{x'}(f')(V')\\
