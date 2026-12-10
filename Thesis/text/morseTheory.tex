@@ -205,7 +205,7 @@ Now we can prove that a Morse chart exists where the gradient is of a particular
 	Let $p$ be a critical point of a Morse function $f$ on a manifold $M$ and let $g(p)$ be the Riemannianian metric on $T_pM$. Then there exists a Morse chart $\psi$ around $p$ such that the representation of $g(p)$ in the basis induced by the Morse chart is given by a diagonal matrix $\diag(\mu_1,\dots \mu_m)$ with $\mu_i>0$ for all $i$.
 \end{theorem}
 \begin{proof}
-	The quadratic form of $f \circ \psi^{-1} - f(p)$ in the coordinates of any Morse chart $\psi$ is $q_H(v) = v^{\top} H v$. The quadratic form induced by the Riemannianian metric $g(p)$ is $q_G(v) = v^{\top} G v$, where $v \in \mathbb{R}^m$ are the coordinate vectors with respect to the Morse chart. 
+	The quadratic form of $f \circ \psi^{-1} - f(p)$ in the coordinates of any Morse chart $\psi$ is $q_H(v) = v^{\top} H v$. The quadratic form induced by the Riemannianian metric $g(p)$ is $q_G(v) = v^{\top} G v$, where $v \in \R^m$ are the coordinate vectors with respect to the Morse chart. 
 	To be precise this means for $v,w\in \R^m$:
 	\begin{align*}
 		g\circ ( q_{\psi}\big|_p\oplus q_{\psi}\big|_p ) (v,w)=v^{\top}G w \text{ and } f\circ \psi^{-1} (v)=f(p)+v^{\top} H v \, .
@@ -249,7 +249,7 @@ Now we can prove that a Morse chart exists where the gradient is of a particular
 Using such a chart, we can start looking at the flow itself and try to find easy local formulas around critical points. For this we start by looking at the Jacobian of the gradient at a critical point: 
 \begin{definition}[Jacobian of the Gradient]\label{def:morse-jacobeanOfTheGradient}
 	The gradient is a section into the tangent bundle, $\grad(f):M\to TM$.
-	Let $\psi: M\supseteq U\to V \subseteq \mathbb{R}^m$ be a chart. The coordinate map $q_{\psi}$ on $TU$ assigns to a vector $v \in T_pM$ (where $p \in U$ with $\psi(p) = x$) its components with respect to the basis $\left(\frac{\partial}{\partial x_i}\big|_p\right)$, i.e., $q_{\psi}(v) = (v_1, \ldots, v_m)$ if $v = \sum_{i=1}^m v_i \frac{\partial}{\partial x_i}\big|_p$.
+	Let $\psi: M\supseteq U\to V \subseteq \R^m$ be a chart. The coordinate map $q_{\psi}$ on $TU$ assigns to a vector $v \in T_pM$ (where $p \in U$ with $\psi(p) = x$) its components with respect to the basis $\left(\frac{\partial}{\partial x_i}\big|_p\right)$, i.e., $q_{\psi}(v) = (v_1, \ldots, v_m)$ if $v = \sum_{i=1}^m v_i \frac{\partial}{\partial x_i}\big|_p$.
 	We define the Jacobian of the gradient with respect to the chart $\psi$ as the Jacobian matrix of the coordinate representation of the gradient in this chart:
 	\begin{equation*}
 		J(\grad(f))_\psi(x) \coloneq J\left(q_{\psi}\circ \grad(f)\circ \psi^{-1}\right)(x) = \left(\frac{\partial (q_{\psi}\circ \grad(f)\circ \psi^{-1})_i}{\partial x_j}(x)\right)_{ij} \;.
@@ -285,7 +285,7 @@ Using such a chart, we can start looking at the flow itself and try to find easy
 \end{proof} Now that we know how the gradient locally looks, it is reasonable to assume that the flow locally looks like its exponential:
 
 \begin{lemma}\label{lem:morse-differentialOfTheFlowInCriticalPoint}
-Let $t\in \mathbb{R}$ be small enough and $\phi_t: M\to M$ be the flow map corresponding to the negative gradient. Assume that $U$ is the domain of a chart $\psi$ centered at $p\in U$ is a critical point. Then the linear map $\mathrm{d} \phi_t \big|_p: T_pM\to T_{\phi_t(p)}M$ has a local representation in the coordinates induced by $\psi$ given by:
+Let $t\in \R$ be small enough and $\phi_t: M\to M$ be the flow map corresponding to the negative gradient. Assume that $U$ is the domain of a chart $\psi$ centered at $p\in U$ is a critical point. Then the linear map $\mathrm{d} \phi_t \big|_p: T_pM\to T_{\phi_t(p)}M$ has a local representation in the coordinates induced by $\psi$ given by:
 \[
 \restr{\frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))}{\psi(p)=0}=\exp\left(-\left(\sum_{k}g^{ki}(0)\frac{\partial ^2 f\circ \psi^{-1} }{\partial x_j \partial x_k} \right)_{ij} \cdot t \right) \, .
 \]
@@ -322,7 +322,7 @@ Hence in a refined Morse chart we have:
 	\frac{\partial}{\partial x} \psi \circ \phi_t(\psi^{-1}(x))
 	&=\exp(-J(\grad(f))_\psi(0)\cdot t)\\
 	&=\exp \left(-\sum_k \underbrace{g^{ki}}_{=\delta_{ik}\mu_k^{-1}}(0) \underbrace{\frac{\partial ^2 f\circ \psi^{-1}}{\partial x_j\partial x_k}}_{=s_k2\delta_{jk}}\cdot t\right) \\
-	&=\diag\left(e^{2\mu_1^{-1} t},\dots,e^{2\mu_{\lambda_p}^{-1} t},e^{-2\mu_{\lambda_p+1}^{-1} t},\dots ,e^{-2\mu_m^{-1} t} \right)
+	&=\diag\left(\euler^1{2\mu_1^{-1} t},\dots,\euler^1{2\mu_{\lambda_p}^{-1} t},\euler^1{-2\mu_{\lambda_p+1}^{-1} t},\dots ,\euler^1{-2\mu_m^{-1} t} \right)
 	\end{align*}
 \end{remark}
 
@@ -408,7 +408,7 @@ In a refined Morse chart we have that the (un-)stable manifold embedding:
 
 We want to refine the unstable embedding $E^u_q:T^u_qM\to W(q\to)$. For this we will make use of the Hartman--Grobman conjugation theorem:
 \begin{theorem}[Hartman-Grobman Theorem]
-	Let $E$ be an open subset of $R^n$ containing the origin, let $f\in \mathcal{C}$, and let $\phi_t$ be a flow given by $f$. (i.e. $\frac{\partial}{\partial t} (\phi_t(x))=f(x)$). Assume that $f(0)=0$, i.e. that $0$ is a fixed point of $\phi_t$ and furthermore assume that fixed point to be hyperbolic, i.e. $Df$ has no eigenvalue with zero real part. Then there exists a homeomorphism $H$ of an open set $U$ containing the origin onto an open set $V$ containing the origin such that for each $x_0\in I$, there is an open interval $I_0\subseteq  \R$ containing zero such that for all $x_0\in U$ and $t\in I_0$ the diagram
+	Let $E$ be an open subset of $\R^n$ containing the origin, let $f\in \mathcal{C}$, and let $\phi_t$ be a flow given by $f$. (i.e. $\frac{\diff}{\diff t} (\phi_t(x))=f(x)$). Assume that $f(0)=0$, i.e. that $0$ is a fixed point of $\phi_t$ and furthermore assume that fixed point to be hyperbolic, i.e. $Df$ has no eigenvalue with zero real part. Then there exists a homeomorphism $H$ of an open set $U$ containing the origin onto an open set $V$ containing the origin such that for each $x_0\in I$, there is an open interval $I_0\subseteq  \R$ containing zero such that for all $x_0\in U$ and $t\in I_0$ the diagram
 	\begin{center}
 		\begin{tikzcd}
 			U \arrow[r, "H"] \arrow[d, "\phi_t"] & V \arrow[d, "\euler^{At}"] \\
@@ -416,62 +416,62 @@ We want to refine the unstable embedding $E^u_q:T^u_qM\to W(q\to)$. For this we 
 		\end{tikzcd}
 	\end{center}  commutes, meaning that locally the flow is topologically conjugate to its linearisation.
 \end{theorem}
-\begin{proof}A proof is given in chapter 2.8 in \cite{Perko2001}.
+\begin{proof}A proof is given in Chapter 2.8 in \cite{Perko2001}.
 \end{proof}
 
 
 \begin{theorem}[Refined Stable Embedding]\label{thm:morse-refinedUnstableEmbedding}
 	In the setting of the stable manifold theorem, we can refine the embedding
 \begin{equation*}
-	E^u_q:T^u_q M \to W(q\to )\,, 
+	E^s_q:T^s_q M \to W(\to q)\,, 
 \end{equation*}
-	such that it resembles the flow, meaning that for $x=E^s_p(v)$
+	such that it resembles the flow, meaning that for $x=E^s_q(v)$
 	the flow is given by
 	\begin{equation*}
-		\phi_t(x)=E^s_p(A_tv)\, ,
+		\phi_t(x)=E^s_q(A_tv)\, ,
 	\end{equation*} where $A_t$ is a linear map defined as:
-	$A_t=B_{\mathfrak{b}}\circ \diag\left(e^{-2\mu_{1} t},\dots,e^{-2\mu_{\lambda_p} t} \right)\circ B_{\mathfrak{b}}^{-1}$, where $\mathfrak{b}$ is the basis of $T^u_qM$ that comes from the basis of $T_qM$ which is induced by a refined Morse chart. The diagonal matrix is the stable part of the Jacobian of the flow in said refined Morse chart $\psi$.
+	$A_t=B_{\mathfrak{b}}\circ \diag\left(\euler^1{-2\mu_{\lambda_{q}+1}^{-1} t},\dots,\euler^1{-2\mu_{m}^{-1} t} \right)\circ B_{\mathfrak{b}}^{-1}$, where $\mathfrak{b}$ is the basis of $T^s_qM$ that comes from the basis of $T_qM$ which is induced by a refined Morse chart. The diagonal matrix is the stable part of the Jacobian of the flow in said refined Morse chart $\psi$.
 \end{theorem}
 \begin{proof} 
-	In the proof of the unstable manifold theorem from \cite{banyaga2004lectures} which was summarised above, we started with a local map $\rho': U\to V$, where $U\subseteq W(q\to)$ is a neighbourhood of $q$ and $V\supseteq T^u_q$. (This was a refined Morse chart together with a projection once realised that the stable part gets mapped to the graph of a smooth function). Now we define
+	In the proof of the (un-)stable manifold theorem from \cite{banyaga2004lectures} which was summarised above, we started with a local map $\rho': U\to V$, where $U\subseteq W(\to q)$ is a neighbourhood of $q$ and $V\subseteq T^s_qM$. (This was a refined Morse chart together with a projection, once we realised that the stable part gets mapped to the graph of a smooth function). Now we define
 	\begin{align*}
 		\theta_t:V&\to V\\
 		v&\mapsto \rho' \circ \phi_t \circ \rho'^{-1}(v)
-	\end{align*} for all $t$ such that the map is well defined. Now with a basis $\mathfrak{b}^s_p$ of $T^s_pM$ we can push these considerations into $\R^n$ and by abuse of notation assume that $\rho$ maps to $\R^n$ and hence $\theta$ is a flow around the origin of $\R^n$. Now by the Hartman--Grobman Theorem we find a homeomorphism $H$ around the origin, such that $H\circ \theta_t= e^{At} \circ H$, where $A=\diff \theta_t=$ To calculate said differential we look into the map $\rho'$ again. For this we give names to the functions:
+	\end{align*} for all $t$ such that the map is well defined. Now with a basis $\mathfrak{b}^s_q$ of $T^s_qM$ we can push these considerations into $\R^{m-\lambda_q}$ and by abuse of notation assume that $\rho'$ maps to $\R^{m-\lambda_q}$ and hence $\theta$ is a flow around the origin of $\R^{m-\lambda_q}$. Now by the Hartman-Grobman Theorem we find a homeomorphism $H$ around the origin, such that $H\circ \theta_t= \euler^1{At} \circ H$. To calculate said differential we look into the map $\rho'$ again. For this we give names to the functions:
 	\begin{itemize}
 		\item $\psi: U \to V$ is the refined Morse chart around $q$.
-		\item $g: T^s_pM\to T^u_pM$ is the map that defines the image of the stable part under $\psi$ to be a graph. I.e. $\psi\left(W(\to p)\right)=\Gamma_{g}$. We know that $g(0)=0$ and $\diff g\big|_0=0$.
-		\item $\pi: \Gamma_g\to T^s_pM$ is the projection. Its inverse is obviously $\id\times g$.
+		\item $g: T^s_qM\to T^u_qM$ is the map that defines the image of the stable part under $\psi$ to be a graph. I.e. $\psi\left(W(\to q)\right)=\Gamma_{g}$. We know that $g(0)=0$ and $\diff g\big|_0=0$.
+		\item $\pi: \Gamma_g\to T^s_qM$ is the projection. Its inverse is obviously $\id\times g$.
 	\end{itemize}
-	We know from the local stable manifold theorem \ref{lem:morse-localUnStableManifoldTheorem}, that $\diff g \big|_0=0$. With this we can calculate:
+	We know from the local stable manifold theorem (Lemma \ref{lem:morse-localUnStableManifoldTheorem}), that $\diff g \big|_0=0$. With this we can calculate:
 	\begin{align*}
 		\diff \theta_t\big|_0
 		&= \diff \left(\pi \circ \psi \circ \phi_t\circ \psi^{-1}\circ \pi^{-1} \right)\big|_0\\
-		&= \diff \pi \big|_{(0,0)} \circ \diff \psi \circ \phi_t\circ \psi^{-1} \big|_{0,0}\circ \diff \id\times g \big|_0\\
-		&= \left(\id_{m-\lambda_p},0_{\lambda_p}\right) \circ \diag\left(e^{-2\mu_1 t},\dots,e^{-2\mu_{\lambda_p} t},e^{2\mu_{\lambda_q+1} t},\dots ,e^{2\mu_m t} \right) \circ \left(\id_{m-\lambda_p},0_{\lambda_p}\right)^{\top}\\
-		&= \diag\left(e^{-2\mu_1 t},\dots,e^{-2\mu_{\lambda_p} t} \right)
-	\end{align*} Now define for a small neighbourhood $V\subseteq \R^{m-\lambda_p}$ the map
+		&= \diff \pi \big|_{(0,0)} \circ \diff \psi \circ \phi_t\circ \psi^{-1} \big|_{(0,0)}\circ \diff \id\times g \big|_0\\
+		&= \left(0_{\lambda_q},\Idm_{m-\lambda_q}\right) \circ \diag\left(\euler^1{2\mu_1^{-1} t},\dots,\euler^1{2\mu_{\lambda_q}^{-1} t},\euler^1{-2\mu_{\lambda_q+1}^{-1} t},\dots ,\euler^1{-2\mu_m^{-1} t} \right) \circ \left(0_{\lambda_q},\Idm_{m-\lambda_q}\right)^{\top}\\
+		&= \diag\left(\euler^1{-2\mu_{\lambda_{q}+1}^{-1} t},\dots,\euler^1{-2\mu_{m}^{-1} t} \right) 
+	\end{align*} Now define for a small neighbourhood $V\subseteq \R^{m-\lambda_q}$ the map
 	\begin{equation*}
-		\rho\coloneq \rho'\circ H: V \to U\, .
-	\end{equation*} $U$ is chosen such that the map is onto. Then we have that $\phi_t\circ \rho^{-1}=\rho^{-1} \circ \euler^{At}$, in that small neighbourhood of $p$. Now finally we can extend this property to be true for the whole stable set:
+		\rho\coloneq {\rho'}^{-1}\circ H^{-1}: V \to U\, .
+	\end{equation*} $U$ is chosen such that the map is onto. Then we have that $\phi_t\circ \rho^{}=\rho^{} \circ \euler^{At}$, in that small neighbourhood of $q$. Now finally we can extend this property to be true for the whole stable set:
 	For this we define the embedding
 	\begin{align*}
-		E^s_p: T^s_pM &\to W(\to p)\\
-		x&\mapsto \phi_{-n} \circ\rho^{-1} \circ A_n(x) \quad \text{ where }n\in \N \text{ is big enough such that }A_n(x)\in V\,.
+		E^s_q: T^s_qM &\to W(\to q)\\
+		x&\mapsto \phi_{-n} \circ\rho^{} \circ A_n(x) \quad \text{ where }n\in \N \text{ is big enough such that }A_n(x)\in V\,.
 	\end{align*} This map is in fact well defined since
 	\begin{align*}
-		\phi_n \circ\rho^{-1} \circ A_n(x)
-		&=\phi_{-n} \circ \phi_{-1}\circ \phi_1 \circ \rho^{-1} \circ A_n(x)\\
-		&=\phi_{-n} \circ \phi_{-1}\circ \rho^{-1} \circ A_{n+1}(x)\\
-		&=\phi_{-(n+1)} \circ \rho^{-1} \circ A_{n+1}(x)\\
+		\phi_{-n} \circ\rho^{} \circ A_n(x)
+		&=\phi_{-n} \circ \phi_{-1}\circ \phi_1 \circ \rho^{} \circ A_n(x)\\
+		&=\phi_{-n} \circ \phi_{-1}\circ \rho^{} \circ A_{n+1}(x)\\
+		&=\phi_{-(n+1)} \circ \rho^{} \circ A_{n+1}(x)\\
 	\end{align*}
 	
-	And obviously the flow compatibility that is given locally by $\rho$ is now true globally: Let $x\in W(\to p)$ and assume $x=E^s_p(y)$. Then:
+	And obviously the flow compatibility that is given locally by $\rho$ is now true globally: Let $x\in W(\to q)$ and assume $x=E^s_q(y)$. Then:
 	\begin{align*}
-		\phi_t(x)=\phi_t(E^s_p(y))
-		&=\phi_t\circ \phi_{-n}\circ \rho^{-1}\circ A_n(y)\\
-		&=\phi_{-n}\circ \phi_t\circ \rho^{-1}\circ A_n(y) \\
-		&=\phi_{-n}\circ \circ A_n(A_t(y))
+		\phi_t(x)=\phi_t(E^s_q(y))
+		&=\phi_t\circ \phi_{-n}\circ \rho^{}\circ A_n(y)\\
+		&=\phi_{-n}\circ \phi_t\circ \rho^{}\circ A_n(y) \\
+		&=\phi_{-n}\circ \rho \circ A_n(A_t(y))
 	\end{align*}
 	The details of the proof are exactly the same as in the standard (un-)stable manifold theorem.
 \end{proof}
@@ -480,7 +480,7 @@ We want to refine the unstable embedding $E^u_q:T^u_qM\to W(q\to)$. For this we 
 
 
 \begin{definition}
-	We say that a flow line $\gamma$ with respect to the negative gradient flow of a Morse function $f$ starts in $q$, if $\lim_{t\to -\infty} \gamma(t)=q$, and ends in $p$, if $\lim_{t\to \infty}\gamma(t)=p$. We denote the space of flow lines starting in $q$ by $\mathcal{M}(q \to)$, the ones ending in $p$ by $\mathcal{M}(\to p)$ and the flow lines from $q$ to $p$ $\mathcal{M}(q\to p)$.
+	We say that a flow line $\gamma$ with respect to the negative gradient flow of a Morse function $f$ starts at $q$, if $\lim_{t\to -\infty} \gamma(t)=q$, and ends at $p$, if $\lim_{t\to \infty}\gamma(t)=p$. We denote the space of flow lines starting at $q$ by $\mathcal{M}(q \to)$, the ones ending at $p$ by $\mathcal{M}(\to p)$ and the flow lines from $q$ to $p$ by $\mathcal{M}(q\to p)$.
 \end{definition}
 
 
@@ -496,28 +496,28 @@ We want to refine the unstable embedding $E^u_q:T^u_qM\to W(q\to)$. For this we 
 	Let $f:M\to \R$ be a Morse-Smale function on a Riemannian manifold $(M,g)$. Furthermore let $\mathfrak{o}$ be a choice of orientations for all unstable tangent spaces ($T_q^uM$ for all $q\in \Crit(f)$). The tuple $\mathfrak{A}\coloneq (g,f,\mathfrak{o})$ is a \textbf{Morse datum}.
 \end{definition}
 
-\begin{proposition}[Oriented Unstable Manifolds]\label{prop:morse-OrientedUnstableSpaces}All unstable manifolds of a manifold with Morse function are orientable which can be deduced from the (un-)stable embedding theorem. Hence, the orientations from a Morse datum $\mathfrak{A}\coloneq (g,f,\mathfrak{o})$ induce orientations in all unstable manifolds by enforcing Lemma \ref{lem:morse-OrientationsInAPointInduceOrientationsOfBundle}.
+\begin{proposition}[Oriented Unstable Manifolds]\label{prop:morse-OrientedUnstableSpaces}All unstable manifolds of a manifold with a Morse function are orientable, which can be deduced from the (un-)stable embedding theorem. Hence, the orientations from a Morse datum $\mathfrak{A}\coloneq (g,f,\mathfrak{o})$ induce orientations on all unstable manifolds by applying Lemma \ref{lem:morse-OrientationsInAPointInduceOrientationsOfBundle}.
 \end{proposition}
 
 \begin{lemma}\label{lem:morse-tangendBundleSMoothEmbeddingIsSmooth}
 	Let $M,N$ be smooth manifolds and $f:N\to M$ be a smooth embedding. Then the tangent bundle $T(f(N))$ of the smooth submanifold $f(N)$ is a smooth subbundle of $\restr{TM}{f(N)}$.
 \end{lemma}
 \begin{proof}
-    Write $S \coloneqq f(N)$, and let $n = \dim N$ and $m = \dim M$. Since $f$ 
+    Write $S \coloneq f(N)$, and let $n = \dim N$ and $m = \dim M$. Since $f$ 
     is an embedding, $S$ satisfies the local slice condition: around every 
-    $p \in S$ there is a chart $\phi \colon U \to \mathbb{R}^m$ of $M$ with 
-    $\phi(S \cap U) = \phi(U) \cap (\mathbb{R}^n \times \{0\})$, and the 
-    restriction $\restr{\phi}{S \cap U} \colon S \cap U \to \mathbb{R}^n 
-    \times \{0\} \cong \mathbb{R}^n$ is a chart for $S$. With respect to these 
+    $p \in S$ there is a chart $\phi \colon U \to \R^m$ of $M$ with 
+    $\phi(S \cap U) = \phi(U) \cap (\R^n \times \{0\})$, and the 
+    restriction $\restr{\phi}{S \cap U} \colon S \cap U \to \R^n 
+    \times \{0\} \cong \R^n$ is a chart for $S$. With respect to these 
     two charts, the inclusion $S \cap U \hookrightarrow U$ has the coordinate 
     representation $v \mapsto (v,0)$, hence for every $q \in S \cap U$ we have
     \begin{equation*}
-        T_q S \;=\; \operatorname{span}\big(\partial_1(q),
+        T_q S \;=\; \gen\big(\partial_1(q),
         \dots, \partial_n(q) \big) \;\subset\; T_q M,
     \end{equation*}
     where $\partial_1,\dots,\partial_m$ denotes the coordinate frame of $\phi$.
     Hence the trivialisation of $\restr{TM}{U}$ induced by $\phi$ maps
-    $\restr{TS}{S \cap U}$ onto $(S \cap U) \times (\mathbb{R}^n \times \{0\})$, 
+    $\restr{TS}{S \cap U}$ onto $(S \cap U) \times (\R^n \times \{0\})$, 
     i.e.\ $TS$ is locally the standard subbundle. Moreover, any transition map 
     between two slice charts sends slices to slices, so its Jacobian along $S$ 
     is block upper triangular; the transition functions of $TS$ are the smooth 
@@ -526,7 +526,7 @@ We want to refine the unstable embedding $E^u_q:T^u_qM\to W(q\to)$. For this we 
 \end{proof}
 
 
-
+\todo{bis hier kam ich Donnerstag}
 \begin{proposition}\label{prop:morse-orientTheQuotient}
 	Let $\mathfrak{A}\coloneq (g,f,\mathfrak{o})$ be a Morse Datum. Then for all critical points $p$ the quotient bundles $\restr{TM}{W(\to p)}\big/ TW(\to p)$ inherit canonical orientations from $\mathcal{o}$.
 \end{proposition}
