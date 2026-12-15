@@ -244,16 +244,16 @@ This obviously becomes a new functor, where the tagging removed uniqueness probl
 \end{corollary}
 
 \begin{remark}[Critical points as isolated compact invariant subsets] \label{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets}
-	Let ${f:M\to \R}$ be a Morse function on a smooth Riemannian manifold $(M,g)$. Let $q\in \Crit_k(f)$. Around $q$ we have refined Morse charts $\psi:U \to \R^m\cong \R^{m-\lambda_q}\oplus \R^{\lambda_q}$ where  the splitting of $\R^m$ is taken such that $\diff \phi_q$ is expanding in $\R^{\lambda_q}$ and contracting in $\R^{m-\lambda_q}$. With this we can define the balls:
+	Let ${f:M\to \R}$ be a Morse function on a smooth Riemannian manifold $(M,g)$. Let $q\in \Crit_k(f)$. Around $q$ we have refined Morse charts $\psi:U \to \R^m\cong \R^{m- \ind_{q}(f) }\oplus \R^{ \ind_{q}(f) }$ where  the splitting of $\R^m$ is taken such that $\diff \phi_q$ is expanding in $\R^{ \ind_{q}(f) }$ and contracting in $\R^{m- \ind_{q}(f) }$. With this we can define the balls:
 	\begin{align*}
-		D^{s}_\epsilon &~\coloneq~\{v\in \R^{m-\lambda_q} \mid \norm{v}\leq \epsilon \}, \\
-		D^{u}_\epsilon &~\coloneq~\{v\in \R^{\lambda_q\phantom{-m}} \mid \norm{v}\leq \epsilon \}. 
+		D^{s}_\epsilon &~\coloneq~\{v\in \R^{m- \ind_{q}(f) } \mid \norm{v}\leq \epsilon \}, \\
+		D^{u}_\epsilon &~\coloneq~\{v\in \R^{ \ind_{q}(f) \phantom{-m}} \mid \norm{v}\leq \epsilon \}. 
 	\end{align*}
 For $\epsilon$ small enough, they give rise to the index pair $N_q\coloneq\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon)$ and $L_q\coloneq\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon)$. To see this, notice that in such a refined Morse chart $\psi$, the differential of the flow in the critical point splits the tangent space into $T^u_qM\times T^s_qM$. Finally, since the property of $\diff \phi_x$ being a contraction on $T^s_qM$ is an open condition and thereby there is an $\epsilon>0$ such that $\diff \phi_x$ is a contraction on $T^s_qM$ for all $x$ with $\norm{\psi(x)}<\epsilon$. Thereby, the norm of $\phi_t(x)$ projected to $T^s_qM$ is strictly decreasing in $t$. The same shows that $\phi_t(x)$ projected to $T^u_qM$ is strictly increasing in $t$. This proves that $L_q$ is an exit set of $N_q$. Similarly, one sees that $L_q$ is positively invariant in $N_q$. 
 
 This index pair is in fact a compact pair, since $(N_q,L_q)\cong  (D^{ s}_\epsilon\times  D^{u }_\epsilon, D^{s}_\epsilon\times \partial D^{u}_\epsilon) \simeq (D^{u}_{\epsilon},\partial D^{u}_{\epsilon} )$. We will call such an index pair a \textbf{standard index pair of $q$}.
 
-Furthermore, the index pair $(N_q,L_q)$ is homotopically equivalent to $\overline{T^u_qM}$, which is clear, as $(D^{u}_{\epsilon},\partial D^{u}_{\epsilon} ) \simeq \overline{T^u_qM}$ by mapping $\R^{\lambda_q}\to T^u_qM$ via $\restr{\diff \phi^{-1}}{0}\circ R_0$, where $R_0:\R^m\to T_0\R^m$ is the linear identification from Definition \ref{def:vb-linearIdentification}. Finally, we just need to stretch the ball to infinity. 
+Furthermore, the index pair $(N_q,L_q)$ is homotopically equivalent to $\overline{T^u_qM}$, which is clear, as $(D^{u}_{\epsilon},\partial D^{u}_{\epsilon} ) \simeq \overline{T^u_qM}$ by mapping $\R^{ \ind_{q}(f) }\to T^u_qM$ via $\restr{\diff \phi^{-1}}{0}\circ R_0$, where $R_0:\R^m\to T_0\R^m$ is the linear identification from Definition \ref{def:vb-linearIdentification}. Finally, we just need to stretch the ball to infinity. 
 
 
 We know the K-group of such a pair for any $l\in \N$ to be:
@@ -320,11 +320,6 @@ We know the K-group of such a pair for any $l\in \N$ to be:
 
 
 
-\todo{ den nächten abschnitt habe ich noch nicht fertig. vgl claude}
-
-
-
-
 
 
 
@@ -334,10 +329,10 @@ We know the K-group of such a pair for any $l\in \N$ to be:
 	Hence, there is an isomorphism 
 	\begin{equation*}
 		C^k(M,\mathfrak{A},K^{-l}(pt))\to K^{-(k+l)}_{\#}(\mathcal{IP}_k)\,.
-	\end{equation*} This isomorphism can be made natural. For this we need to establish a natural generating set of $K^{-k}_{\#}(\mathcal{IP}_k)$, which is done by defining a generating set for any (and thereby for all) groups in $K^{-k}_{\#}(\mathcal{IP}_k)$. We pick the group $\rK^{-k}(\bigvee_{q\in \Crit_k(f)} (N_q/L_q))$. Additivity tells us that a generating set is given by including generators of the summands $\rK^{-k}(N_q/L_q)$. Now for each summand we have the isomorphism $\tilde{K}^{-\lambda_q}(N_q/L_q)\cong \tilde{K}^{-\lambda_q}(\overline{T^u_qM})$, which is natural and described in Remark \ref{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets}. Hence, if $T^u_qM$ is oriented, Corollary \ref{cor:orient-vectorspaceOrientationInducesKtheoreticOrientation} gives us just what we need, making the map canonical. The generator is then given by pulling back the generator of $K^{-\ind_q}(\overline{T^u_qM})$ along the map of pairs:
+	\end{equation*} This isomorphism can be made natural. For this we need to establish a natural generating set of $K^{-k}_{\#}(\mathcal{IP}_k)$, which is done by defining a generating set for any (and thereby for all) groups in $K^{-k}_{\#}(\mathcal{IP}_k)$. We pick the group $\rK^{-k}(\bigvee_{q\in \Crit_k(f)} (N_q/L_q))$. Additivity tells us that a generating set is given by including generators of the summands $\rK^{-k}(N_q/L_q)$. Now for each summand we have the isomorphism $\tilde{K}^{- \ind_{q}(f) }(N_q/L_q)\cong \tilde{K}^{- \ind_{q}(f) }(\overline{T^u_qM})$, which is natural and described in Remark \ref{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets}. Hence, if $T^u_qM$ is oriented, Corollary \ref{cor:orient-vectorspaceOrientationInducesKtheoreticOrientation} gives us just what we need, making the map canonical. The generator is then given by pulling back the generator of $K^{-\ind_q}(\overline{T^u_qM})$ along the map of pairs:
 	\begin{align*}
 	 \kappa_q\coloneq  \restr{\diff \psi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u \circ \psi	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})
-	\end{align*} where $\mathrm{pr}_u$ is the projection onto the unstable coordinates and $s$ is the stretching $x\mapsto  (\frac{x}{\epsilon-\norm{x}})$ with $\restr{\diff s}{0}=\frac{1}{\epsilon}\Idm$. So for every critical point $q\in \Crit_k(f)$ we get a generator of $\alpha_q\in \tilde{K}^{-\lambda_q}(N_q/L_q)$ which pulls back along the collapsing map $c_q^*(\alpha_q)\in \rK^{-k}(\bigvee_{r\in \Crit_k}(N_r/L_r))$and then induces an element in $K^{-k}_{\#}(\mathcal{IP}_k)$. 	
+	\end{align*} where $\mathrm{pr}_u$ is the projection onto the unstable coordinates and $s$ is the stretching $x\mapsto  (\frac{x}{\epsilon-\norm{x}})$ with $\restr{\diff s}{0}=\frac{1}{\epsilon}\Idm$. So for every critical point $q\in \Crit_k(f)$ we get a generator of $\alpha_q\in \tilde{K}^{- \ind_{q}(f) }(N_q/L_q)$ which pulls back along the collapsing map $c_q^*(\alpha_q)\in \rK^{-k}(\bigvee_{r\in \Crit_k}(N_r/L_r))$and then induces an element in $K^{-k}_{\#}(\mathcal{IP}_k)$. 	
 	We denote said element as $(\alpha_q^{(N_q,L_q)})_{\#}$ and call it the \textbf{canonical generator corresponding} to $q$. 
 	
 	Notice the abuse of notation here, where $(\alpha_q^{(N_q,L_q)})_{\#}$ can either be an element of $K^{-k}_{\#}(\mathcal{IP}_k)$, or a generator of $K^{-k}_{\#}(\mathcal{IP}_{\{q\}})$. Those two meanings are related in the following sense: 
@@ -346,7 +341,7 @@ We know the K-group of such a pair for any $l\in \N$ to be:
 		\pcomp{(i_q^*)}((\alpha_q^{(N_q,L_q)})_{\#})=(\alpha_q^{(N_q,L_q)})_{\#}\in K^{-k}_{\#}(\mathcal{IP}_{\{q\}})
 	\end{align*}
 \end{remark}
-	We could have picked another refined Morse chart, or another $\epsilon$ and hence another index pair $(N_q',L_q')$ of $q$. This would give another generator $\alpha_q'^{(N_q',L_q')}\in \tilde{K}^{-\lambda_q}(N_q'/L_q')$. However, as canonical generators, they would agree: For this we need to check the following: let $h:N_q/L_q\to N_q'/L_q'$ be the homotopy equivalence from Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}. In their summands, $\alpha_q'^{(N_q',L_q')}$ and $\alpha_q^{(N_q,L_q)}$ are generators, and as $h^*$ induces an isomorphism we have $h^*(\alpha_q'^{(N_q',L_q')})=\pm \alpha_q^{(N_q,L_q)}$. So we need to show that the sign here is $+$. Whilst we could brute force a calculation here using the single preimage Lemma \ref{lem:orient-singleRegularPreimage} we will later in Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} prove said statement a bit more elegant.
+	We could have picked another refined Morse chart, or another $\epsilon$ and hence another index pair $(N_q',L_q')$ of $q$. This would give another generator $\alpha_q'^{(N_q',L_q')}\in \tilde{K}^{- \ind_{q}(f) }(N_q'/L_q')$. However, as canonical generators, they would agree: For this we need to check the following: let $h:N_q/L_q\to N_q'/L_q'$ be the homotopy equivalence from Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}. In their summands, $\alpha_q'^{(N_q',L_q')}$ and $\alpha_q^{(N_q,L_q)}$ are generators, and as $h^*$ induces an isomorphism we have $h^*(\alpha_q'^{(N_q',L_q')})=\pm \alpha_q^{(N_q,L_q)}$. So we need to show that the sign here is $+$. Whilst we could brute force a calculation here using the single preimage Lemma \ref{lem:orient-singleRegularPreimage} we will later in Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} prove said statement a bit more elegant.
 \begin{remark}
 The independence of the chosen Morse chart was the main motivation for introducing the language of canonical isomorphism classes. 
 The book \cite{banyaga2004lectures} proves the homotopy equivalence of all index pairs and proceeds much as we do to show that singular homology and Morse homology are isomorphic, albeit in singular homology rather than complex K-theory. This is a written out version of Salamon's proof of said statement in \cite{Salamon1990}. 
@@ -356,11 +351,20 @@ Similar to us, they also introduce a generator for an index pair by orientation 
 
 
 \begin{definition}[From Morse to K-Theory] \label{def:MorseFiltr:TheIdentificationChi}
-	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$ and denote the one point pointed space by $pt$. Then for any $l\in \N$, on the generators $\Crit_k(f)$ we define the morphism of canonical isomorphism calses, where the left side consists of only one group:
+	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$ and denote the one-point space by $pt$. On the generators $\Crit_k(f)$ we define the morphism of canonical isomorphism classes, where the left side consists of only one group:
 	\begin{equation*}
-		\Chi: C^k(M,\mathfrak{A},\rK^{-l}(pt))\,\to\, \rK_{\#}^{-(k+l)}(\mathcal{IP}_k)\,,\quad q\mapsto (\alpha_q^{(N_q,L_q)})_{\#}\,.
-	\end{equation*}
-	Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} ensures invariance of the chosen $\epsilon$ and refined Morse chart, that made up $(\alpha_q^{(N_q,L_q)})_{\#}$.
+		\Chi_0: C^k(M,\mathfrak{A}, K^{0}(pt))\,\to\, K_{\#}^{-k}(\mathcal{IP}_k)\,, \quad 
+		q \mapsto 	
+			(\alpha_q^{(N_q,L_q)})_{\#}\,.
+	\end{equation*} For any $l\in \N$ this we define 
+	\begin{align*}
+		\Chi: C^k(M,\mathfrak{A}, K^{-l}(pt))\,&\to\, K_{\#}^{-k-l}(\mathcal{IP}_k)\\
+			&\begin{cases}
+				0&\text{ if $l$ is odd,}\\
+				b^{\frac{l}{2}}\circ \Chi_0 &\text{ if $l$ is even.}
+			\end{cases}
+	\end{align*} Here we identified $C^k(M,\mathfrak{A}, K^{-l}(pt))$ with $C^k(M,\mathfrak{A}, K^{0}(pt))$ by $b^{\frac{l}{2}}$ in the coefficients.
+	Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} ensures independence of the chosen $\epsilon$ and refined Morse chart that made up $(\alpha_q^{(N_q,L_q)})_{\#}$.
 \end{definition}
 
 \begin{definition}[Adapted Lyapunov Function]\label{def:morseFilt-adaptedLyapunov}
@@ -412,17 +416,17 @@ Similar to us, they also introduce a generator for an index pair by orientation 
 \begin{definition}Let $f:M\to \R$ be a Morse--Smale function on a compact smooth Riemannian manifold $(M,g)$ of dimension $m$.
 	For $0\leq j\leq k\leq m$ define:
 	\begin{align*}
-		W(j,k)=\bigcup_{j\leq \lambda_p \leq \lambda_q\leq k} W(q \to p).
+		W(j,k)=\bigcup_{j\leq  \ind_{p}(f)  \leq  \ind_{q}(f) \leq k} W(q \to p).
 	\end{align*}
 \end{definition}
 \begin{corollary}
-	The Filtration from definition \ref{def:morseFiltr-aFiltrationOfSublevelsets} satisfies: 
+	The Filtration from Definition \ref{def:morseFiltr-aFiltrationOfSublevelsets} satisfies: 
 	For $0\leq j\leq k\leq m$ we have that the pair $(M^{c_k},M^{c_j})$ is a compact index pair of $W(j,k+1)$
 \end{corollary}
 \begin{proof}
-	We need to check the three properties of a compact index pair. (compactnes is clear, by the definitinon of the sublevel sets as they are closed spaces in a compact space)
+	We need to check the three properties of a compact index pair. (compactness is clear, by the definition of the sublevel sets as they are closed spaces in a compact space)
 	\begin{enumerate}
-		\item  First we need to show that the maximal invcariant subset in the closure of $M^{c_k}\setminus M^{c_j}$ is given by $W(j+1,k)$. For $\epsilon>0$ small enough we have that $x\in \overline{M^{c_k}\setminus M^{c_j}}$ implies that $j+\epsilon < \ell(x)<k+1-\epsilon$ or equivalent $x\in \ell^{-1}[j+\epsilon,k+1-\epsilon]$. Hence by definition, the only critical points $q$ contained in $\overline{M^{c_k}\setminus M^{c_j}}$ satisfy $\ind_q(f)\in \{j+1,\dots, k\}$. Now assume that $x$ is contained in the invariant subset, meaning that  $\phi_t(x)\in \overline{M^{c_k}\setminus M^{c_j}}$ for all $t$. By the closedness, the same holds for the two limits $\lim_{t\mapsto \pm \infty}(\phi_t(x))\in \Crit(f)$, which are critical points by Proposition \ref{prop:morse-limitsAreCritical}. Thereby, there are some $q,p$ with $\ind_q(f),\ind_p(f)\in  \{j+1,\dots, k\}$ such that $x\in W(q \to p)\subseteq W(j+1,k)$.
+		\item  First we need to show that the maximal invariant subset in the closure of $M^{c_k}\setminus M^{c_j}$ is given by $W(j+1,k)$. For $\epsilon>0$ small enough we have that $x\in \overline{M^{c_k}\setminus M^{c_j}}$ implies that $j+\epsilon < \ell(x)<k+1-\epsilon$ or equivalently $x\in \ell^{-1}[j+\epsilon,k+1-\epsilon]$. Hence by definition, the only critical points $q$ contained in $\overline{M^{c_k}\setminus M^{c_j}}$ satisfy $\ind_q(f)\in \{j+1,\dots, k\}$. Now assume that $x$ is contained in the invariant subset, meaning that  $\phi_t(x)\in \overline{M^{c_k}\setminus M^{c_j}}$ for all $t$. By the closedness, the same holds for the two limits $\lim_{t\to \pm \infty}(\phi_t(x))\in \Crit(f)$, which are critical points by Proposition \ref{prop:morse-limitsAreCritical}. Thereby, there are some $q,p$ with $\ind_q(f),\ind_p(f)\in  \{j+1,\dots, k\}$ such that $x\in W(q \to p)\subseteq W(j+1,k)$.
 		\item The positive invariance follows from $\ell$ decreasing along flow lines, which in turn is a result from the first property in the definition of $\ell$, as the map $t\mapsto \ell(\phi_t(x))$ has as a differential $\diff \ell (-\grad_{\phi_t(x)}(f))<0$. 
 		\item The exit set property is also a direct result of $\ell$ decreasing along a flow line. 
 	\end{enumerate}
@@ -446,8 +450,8 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 \begin{proof}
 	We need to check the three axioms for the two pairs $(X,Y)$ and $(Y,Z)$. We start checking the axioms for $(X,Y)$:
 	\begin{enumerate}[1.]
-		\item Assume that $x\in I(\overline{X\setminus Y})$. Then $x\in I(\overline{X\setminus Z})$ and thereby $x=q$, or $x\in W(q\to p)$ for some $q\in \Crit_{k}(f)$, and $p\in \Crit_{k-1}(f)$. But the latter cannot be true, as for all $x\in W(q\to p)$, there is a $t>0$ such that $f(\phi_t(x))<c$. Hence $x=q$.
-		\item Assume that $Y$ would not be positively invariant in $X$. Then there would be an $x\in \ell^{-1}(-\infty,c]$ (since $Z$ is positively invarient), and such that $f(\phi_{t}(x))>c\geq f(x)$ which cannot happen, as $f$ decreases along flow lines.
+		\item Assume that $x\in I(\overline{X\setminus Y})$. Then $x\in I(\overline{X\setminus Z})$ and thereby $x=q$, or $x\in W(q\to p)$ for some $q\in \Crit_{k}(f)$, and $p\in \Crit_{k-1}(f)$. But the latter cannot be true, as for all $x\in W(q\to p)$, there is a $t>0$ such that $\ell(\phi_t(x))<c$. Hence $x=q$.
+		\item Assume that $Y$ would not be positively invariant in $X$. Then there would be an $x\in \ell^{-1}(-\infty,c]$ (since $Z$ is positively invariant), and such that $\ell(\phi_{t}(x))>c\geq \ell(x)$ which cannot happen, as $\ell$ decreases along flow lines.
 		\item Finally, as $Y$ contains $Z$, the exit set property is trivially satisfied.
 	\end{enumerate}
 	Now for $(Y,Z)$:
@@ -461,67 +465,67 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 	Let $\phi$ be a flow on $M$ (which is a locally compact metric space or in our case a smooth manifold), $K\subseteq M$ be compact and $U$ be an open set in $K$ containing the maximal invariant subset $I(K)$. Then there exists a $T>0$ with:
 
 	\begin{equation*}
-		\phi_{[-T,T]}(x)\subseteq K \qquad \Leftrightarrow\qquad x\in U
+		\phi_{[-T,T]}(x)\subseteq K \qquad \Rightarrow\qquad x\in U
 	\end{equation*}
 \end{lemma}
 \begin{proof}
-	The contradiction would imply that for all $T$ there would be an $x$ such that $\phi_{[-T,T]}(x)\subseteq K$ but $x\notin U$. With this we define the sequence $x_n$ such that $\phi_{[-n,n]}(x_n)\in K$ but $x_n\notin U$. Now decending to a subsequence gives us a sequence $x_n$ that converges in $K\setminus U$ to a point $x$. Continuity of the flow implies that $\phi_\R(x)\subseteq K$ and hence $x\in I(K)$ which implies that $U$ was not a neighbourhood of $I(K)$. Hence, by contraposition, the original claim follows.
+	Assume the contrary. Then for all $T$ there would be an $x$ such that $\phi_{[-T,T]}(x)\subseteq K$ but $x\notin U$. With this we define the sequence $x_n$ such that $\phi_{[-n,n]}(x_n)\in K$ but $x_n\notin U$. Now descending to a subsequence gives us a sequence $x_n$ that converges in $K\setminus U$ to a point $x$. Continuity of the flow implies that $\phi_\R(x)\subseteq K$ and hence $x\in I(K)$ which implies that $U$ was not a neighbourhood of $I(K)$. Hence, by contraposition, the original claim follows.
 \end{proof}
 
 \begin{lemma}[Flow Maps and Triples]\label{lem:morseFiltr-flowMapOfTriples}
-	Let $(X,Y,Z)$ be an index triple and $(\tilde{X},\tilde{Y},\tilde{Z})$ be a sublevel triple for $S_k$, with level $\tilde{c}$. Dentote by $h_t,\,h^{k-1}_t,\, h^k_t$ the maps of Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs} for the index pairs $(X,Z)\to (\tilde{X},\tilde{Z})$ of $S_{k}$,  $(Y,Z)\to (\tilde{Y},\tilde{Z})$ of $\{p\}$ and  $(X,Y)\to (\tilde{X},\tilde{Y})$ of $\{q\}$. Then there exists a $T_0$ such that for all $t\geq T_0$:
+	Let $(X,Y,Z)$ be an index triple and $(\tilde{X},\tilde{Y},\tilde{Z})$ be a sublevel triple for $S_k$, with level $\tilde{c}$. Denote by $h_t,\,h^{k-1}_t,\, h^k_t$ the maps of Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs} for the index pairs $(X,Z)\to (\tilde{X},\tilde{Z})$ of $S_{k}$,  $(Y,Z)\to (\tilde{Y},\tilde{Z})$ of $\Crit_{k-1}(f)$ and  $(X,Y)\to (\tilde{X},\tilde{Y})$ of $\Crit_k(f)$. Then there exists a $T_0$ such that for all $t\geq T_0$:
 	\begin{enumerate}[(i)]
 		\item $h_t(Y/Z)\subseteq \tilde{Y}/\tilde{Z}$,
 		\item $\restr{h_t}{Y/Z}=h^{k-1}_t$,
 		\item the map $X/Y \to \tilde{X}/\tilde{Y}$ induced by $h_t$ equals $h^k_t$.
 	\end{enumerate}
-	This means that we can view $h_t:(X/Z,Y/Z,[Z])\to (\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z},[\tilde{Z})$ as a map of triples, such that the two diagramms (where $q$ denotes thge quotient) commute: 
+	This means that we can view $h_t:(X/Z,Y/Z,[Z])\to (\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z},[\tilde{Z}])$ as a map of triples, such that the two diagrams (where $q$ denotes the quotient) commute: 
 	\begin{center}
 		\begin{tikzcd}
 			X/Y \arrow[d,"h^k_t"]&(X/Z,Y/Z)\arrow[d,"h_t"]\arrow[l,"q"]\\
-			\tilde{X}\tilde{Y}   & (\tilde{X}/\tilde{Z},\tilde{Y},\tilde{Z})\arrow[l,"q"]
+			\tilde{X}/\tilde{Y}   & (\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z})\arrow[l,"q"]
 		\end{tikzcd}
 		\qquad
 				\begin{tikzcd}
 			Y/Z \arrow[d,"h^{k-1}_t"]&(Y/Z,[Z])\arrow[d,"h_t"]\arrow[l,"q"]\\
-			\tilde{Y}\tilde{Z}   & (\tilde{Y}/\tilde{Z},\tilde{Z})\arrow[l,"q"]
+			\tilde{Y}/\tilde{Z}   & (\tilde{Y}/\tilde{Z},[\tilde{Z}])\arrow[l,"q"]
 		\end{tikzcd}
 	\end{center}
 	
-	in the first pair, it induces $h_t^k$ and in the second pair in induces $h_t^{k-1}$.
+	in the first pair, it induces $h_t^k$ and in the second pair it induces $h_t^{k-1}$.
 \end{lemma}
 \begin{proof}
 	As a reminder: For two index pairs $(N,L)$ and $(\tilde{N},\tilde{L})$, the map $h:N/L\to \tilde{N}/\tilde{L}$ is given by 
 	\begin{equation*}
 		([x],t) \mapsto \begin{cases}
-[\phi_{3t}(x)] & \text{ if }\underbrace{ \phi_{[0,2t]}(x)\subseteq N\setminus L \text{ and } \phi_{[t,3t]}(x)\subseteq \tilde{N}\setminus \tilde{L}}_{P^{(N,l)}_{(\tilde{N},\tilde{L})}(t,x)}\\
-[\tilde{L}] &\text{ else}
+[\phi_{3t}(x)] & \text{ if }\underbrace{ \phi_{[0,2t]}(x)\subseteq N\setminus L \text{ and } \phi_{[t,3t]}(x)\subseteq \tilde{N}\setminus \tilde{L}}_{P^{(N,L)}_{(\tilde{N},\tilde{L})}(t,x)}\text{ is true,}\\
+[\tilde{L}] &\text{ else,}
 		\end{cases}
-	\end{equation*} where $t$ is big enough. The property that gives the case destinction is denoted by $P^{(N,l)}_{(\tilde{N},\tilde{L})}(t,x)$.
-	Let $x\in Y\setminus Z$ with $\phi_{[0,2t]}(x)\subseteq X\setminus Z$. The positive invariance of $Y$ in $X$ implies that $\phi_{[0,2t]}(x)\in Y\setminus Z$. By Lemma \ref{lem:morseFiltr-kompactImpliesTwichImpliesU} applied to $K\coloneq \overline{Y\setminus Z}$ with $U\coloneq \{l<\tilde{c}\}\cap K$ and $t$ big enough implies that $\phi_t(x)\in U$. Hence, $\ell(\phi_t(x))<\tilde{c}$ and as $\ell$ decreases along $\phi$, we conclude that $\ell(\phi_{[t,3t]})<\tilde{c}$. Thereby for our $x$ the conditions 
+	\end{equation*} where $t$ is big enough. The property that gives the case distinction is denoted by $P^{(N,L)}_{(\tilde{N},\tilde{L})}(t,x)$.
+	Let $x\in Y\setminus Z$ with $\phi_{[0,2t]}(x)\subseteq X\setminus Z$. The positive invariance of $Y$ in $X$ implies that $\phi_{[0,2t]}(x)\in Y\setminus Z$. By Lemma \ref{lem:morseFiltr-kompactImpliesTwichImpliesU} applied to $K\coloneq \overline{Y\setminus Z}$ with $U\coloneq \{\ell <\tilde{c}\}\cap K$ and $t$ big enough implies that $\phi_t(x)\in U$. Hence, $\ell(\phi_t(x))<\tilde{c}$ and as $\ell$ decreases along $\phi$, we conclude that $\ell(\phi_{[t,3t]}(x))<\tilde{c}$. Thereby for our $x$ the conditions 
 	\begin{equation*}
 		\phi_{[t,3t]}(x)\in \tilde{X}\setminus \tilde{Z}\qquad\text{and}\qquad \phi_{[t,3t]}(x)\in \tilde{Y}\setminus \tilde{Z}
-	\end{equation*} are equivalent, for $t$ big enough, giving us that for $x\in Y\setminus Z$, the conditions are equal: $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)=P^{(X,Z)}_{(\tilde{Y},\tilde{Z})}(t,x)$. This implies $(i)$ and also $(ii)$, as the maps are given by the same case distinctions.
-	Now for the last statement: The induced map $\overline{h_t}:X/Y\to \tilde{X}/\tilde{Y}$ is well defined by $(i)$. Again, to check the equality of the induced map $\overline{h_t}$ and $h_t^q$ we go through the case destinctions in their definitions. This time, the conditions $P$ are not equivalent. And we go through the 4 possible cases: $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)$ and $P^{(X,Y)}_{(\tilde{X},\tilde{Y})}(t,x)$ are both true, are both false, or only one of them is true for $x\in X$. The first two conditions obviously give rise to the same functions. Now assume that $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)$ is true, whilst $P^{(X,Y)}_{(\tilde{X},\tilde{Y})}(t,x)$ is false. Then: 
+	\end{equation*} are equivalent, for $t$ big enough, giving us that for $x\in Y\setminus Z$, the conditions are equal: $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)=P^{(Y,Z)}_{(\tilde{Y},\tilde{Z})}(t,x)$. This implies $(i)$ and also $(ii)$, as the maps are given by the same case distinctions.
+	Now for the last statement: The induced map $\overline{h_t}:X/Y\to \tilde{X}/\tilde{Y}$ is well defined by $(i)$. Again, to check the equality of the induced map $\overline{h_t}$ and $h_t^k$ we go through the case distinctions in their definitions. This time, the conditions $P$ are not equivalent. And we go through the 4 possible cases: $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)$ and $P^{(X,Y)}_{(\tilde{X},\tilde{Y})}(t,x)$ are both true, are both false, or only one of them is true for $x\in X$. The first two conditions obviously give rise to the same functions. Now assume that $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)$ is true, whilst $P^{(X,Y)}_{(\tilde{X},\tilde{Y})}(t,x)$ is false. Then: 
 	\begin{equation*}
 		\text{either }\underbrace{\phi_{[0,2t]}(x)\begin{cases}
 			\subseteq X\setminus Z\\
 			\nsubseteq X\setminus Y
-		\end{cases}}_{Case 1}\qquad \text{,or }
+		\end{cases}}_{Case 1}\qquad \text{ ,or }
 		\underbrace{\phi_{[t,3t]}(x)\begin{cases}
 			\subseteq \tilde{X}\setminus \tilde{Z}\\
 			\nsubseteq \tilde{X}\setminus \tilde{Y}
 		\end{cases}}_{Case 2}\,.
 	\end{equation*}
-	Case 1: There exists a $s\leq 2t$ such that $\phi_s(x)\in Y$. Positive invariance of $Y$ in $X$ gives us that $\phi_{2t}(x)\in Y$. Now $\phi_{[t,3t]}(x)\in \tilde{X}\setminus \tilde{Z}$ gives us by Lemma \ref{lem:morseFiltr-kompactImpliesTwichImpliesU} that $\phi_t(x)$ is close to $S_{k}$, and since $q\notin Y$, we have that the number $c_0\coloneq \max\{\restr{\ell}{Y\cap S_{k}}\}<k$ Hence, by the closenes to $S_{k}$ there exists a $\delta>0$ such that $\ell(\phi_{2t}(x))<c_0+\delta<k$ for $t$ big enough. 
-	On $\overline{\tilde{X}\setminus \tilde{Z}}\cap \ell^{-1}(\tilde{c},c_0)$ there critical points and hence $\ell$ is strictly decreasing. Using compactnes and the mean value theorem, we can conclude that there is a $\mu$ such that for every $x\in \overline{\tilde{X}\setminus \tilde{Z}}\cap \ell^{-1}(\tilde{c},c_0+\delta)$ and $s>0$, $\ell(x)-\ell(\phi_{s}(x))\geq \mu\cdot s$. Now we apply this idea to the intervall $[2t,3t]$ and assume that there is no $T$ big enough such that for all $t>T$, $\ell(\phi_{3t}(x))>\tilde{c}$. Then the whole curfe $\phi_{[t,3t]}(x)$ would live in $\overline{\tilde{X}\setminus \tilde{Z}}\cap \ell^{-1}(\tilde{c},c_0+\delta)$ and hence, 
+	Case 1: There exists a $s\leq 2t$ such that $\phi_s(x)\in Y$. Positive invariance of $Y$ in $X$ gives us that $\phi_{2t}(x)\in Y$. Now $\phi_{[t,3t]}(x)\in \tilde{X}\setminus \tilde{Z}$ gives us by Lemma \ref{lem:morseFiltr-kompactImpliesTwichImpliesU} that $\phi_t(x)$ is close to $S_{k}$, and since $q\notin Y$, we have that the number $c_0\coloneq \max\{\restr{\ell}{Y\cap S_{k}}\}<k$ Hence, by the closeness to $S_{k}$ there exists a $\delta>0$ such that $\ell(\phi_{2t}(x))<c_0+\delta<k$ for $t$ big enough. 
+	On $\overline{\tilde{X}\setminus \tilde{Z}}\cap \ell^{-1}(\tilde{c},c_0+\delta)$ there are no critical points and hence $\ell$ is strictly decreasing. Using compactnes and the mean value theorem, we can conclude that there is a $\mu$ such that for every $x\in \overline{\tilde{X}\setminus \tilde{Z}}\cap \ell^{-1}(\tilde{c},c_0+\delta)$ and $s>0$, $\ell(x)-\ell(\phi_{s}(x))\geq \mu\cdot s$. Now we apply this idea to the interval $[2t,3t]$ and assume that there is no $T$ big enough such that for all $t>T$, $\ell(\phi_{3t}(x))\leq \tilde{c}$. Then the whole curve $\phi_{[2t,3t]}(x)$ would live in $\overline{\tilde{X}\setminus \tilde{Z}}\cap \ell^{-1}(\tilde{c},c_0+\delta)$ and hence, 
 	\begin{equation*}
-		c_0+\delta -\tilde{c}\geq \ell(\phi_{2t}(x))-\ell(\phi_{3t}(x))\geq \mu\cdot t\,.
-	\end{equation*} This cannot be true for all $t$ as the right side is unbounded in $t$ whilst the left side is constant, giving us a contradiction. Hence, for $t$ big enough $\ell(\phi_{3t}(x))<\tilde{c}$ and hence $\ell(\phi_{3t}(x))\in \tilde{Y}$. Thereby, the induced map maps such a $(x,t)$ to $[\tilde{Y}]$, similar to $h^q_t$.
+		c_0+\delta -\tilde{c}\geq \ell(\phi_{2t}(x))-\ell(\phi_{3t}(x))\geq \mu\cdot t\,, \text{ for arbitrary big $t$. }
+	\end{equation*} This cannot be true for all $t$ as the right side is unbounded in $t$ whilst the left side is constant, giving us a contradiction. Hence, for $t$ big enough $\ell(\phi_{3t}(x))<\tilde{c}$ and hence $\phi_{3t}(x)\in \tilde{Y}$. Thereby, the induced map maps such a $(x,t)$ to $[\tilde{Y}]$, similar to $h^k_t$.
 
-	Case 2: In this case, there exists an $s<3t$ such that $\phi_s(x)\in \tilde{Y}$ and as $\tilde{Y}$ is defined as a sublevel set and $\ell$ decreases along the folow, $\phi_{3t}(x)\in \tilde{Y}$ and hence, the induced map from $h_t$ and $h^q_t$ map $(x,t)$ to $[\tilde{Y}]$.
+	Case 2: In this case, there exists an $s<3t$ such that $\phi_s(x)\in \tilde{Y}$ and as $\tilde{Y}$ is defined as a sublevel set and $\ell$ decreases along the flow, $\phi_{3t}(x)\in \tilde{Y}$ and hence, the induced map from $h_t$ and $h^k_t$ map $(x,t)$ to $[\tilde{Y}]$.
 
-	Now the last Option we need to check is, if $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)$ is false, whilst $P^{(X,Y)}_{(\tilde{X},\tilde{Y})}(t,x)$ is true. This would mean that: 
+	Now the last option we need to check is, if $P^{(X,Z)}_{(\tilde{X},\tilde{Z})}(t,x)$ is false, whilst $P^{(X,Y)}_{(\tilde{X},\tilde{Y})}(t,x)$ is true. This would mean that: 
 		\begin{equation*}
 		\text{either }\underbrace{\phi_{[0,2t]}(x)\begin{cases}
 			\nsubseteq X\setminus Z\\
@@ -551,43 +555,48 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 
 
 
-\begin{definition}[A Map of K-goups]\label{def:morseFiltr-aMapOfKGroups}
-	For an index triple $(X,Y,Z)$ for $S_k$ we have $(Y,Z)\in \mathcal{IP_{k-1 }}$ and $(X,Y)\in \mathcal{IP}_k$, and we define for $k\geq 2$
-	\begin{equation*}
-		\Delta^{k-1}\coloneq \big(b\circ \delta_{triple}\big)_{\#}:
-		\pcomp{K^{-(k-1)}}(\mathcal{IP}_{k-1})\to  \pcomp{K^{-k}}(\mathcal{IP}_k)\,,
-	\end{equation*} where $\delta_{triple}:K^{-k+1}(Y,Z)\to K^{-k+2}(X,Y)$ is the triple connecting homomorphism and $b=\bottmap[]$. 
+\begin{definition}[A Map of K-Groups]\label{def:morseFiltr-aMapOfKGroups}
+	For an index triple $(X,Y,Z)$ for $S_k$ we have $(Y,Z)\in \mathcal{IP}_{k-1}$ and $(X,Y)\in \mathcal{IP}_k$, and we define for $k\geq 2$ and $l\in \N$
+	\begin{align*}
+		\Delta^{k-1}_l: \pcomp{K^{-(k-1)-l}}(\mathcal{IP}_{k-1}) &\to  \pcomp{K^{-k-l}}(\mathcal{IP}_k) \\
+		\pcomp{\alpha }&\mapsto 
+			\begin{cases}
+				0 &\text{ if }l\in 2\N+1\,,	\\
+				\big(b\circ \delta_{triple}\big)_{\#}(\pcomp{\alpha})&\text{ else }
+			\end{cases}
+	\end{align*} where $\delta_{triple}:K^{-k+1-l}(Y,Z)\to K^{-k+2-l}(X,Y)$ is the triple connecting homomorphism and $b=\bottmap[]$. (From now on we omit the index $l$, as the even cases are all naturally isomorphic via applying the Bott map and in the odd case, both domain and codomain are trivial)
 	For $k=1$ we just rearrange the order to get 
 	\begin{equation*}
 		\Delta^{0}\coloneq \big( \delta_{triple}\circ b\big)_{\#}:
-		\pcomp{K^{-(k-1)}}(\mathcal{IP}_{k-1})\to  \pcomp{K^{-k}}(\mathcal{IP}_k)\,,
-	\end{equation*} (notice by naturality, the ordere here doesnt really matter. We just need to make sure, that the triple connecting homomorphism is defined.)
-	This map is invariant unter the chosen index triple (compare Remark \ref{rem:morseFiltr-invarianceOfTriple}). Index triples exist by Lemma \ref{morseFiltr-sublevelTripoleGivePairs}, together with the existence of index pairs of $S_k$ by Remark \ref{rem:morseFiltr-existenceOfIndexPairs}.
+		\pcomp{K^{-l}}(\mathcal{IP}_{k-1})\to  \pcomp{K^{-1-l}}(\mathcal{IP}_k)\,,
+	\end{equation*} (notice by naturality, the order here does not matter. We just need to make sure that the triple connecting homomorphism is defined.)
+	This map is invariant under the chosen index triple (compare Remark \ref{rem:morseFiltr-invarianceOfTriple}). Index triples exist by Lemma \ref{morseFiltr-sublevelTripoleGivePairs}, together with the existence of index pairs of $S_k$ by Remark \ref{rem:morseFiltr-existenceOfIndexPairs}.
 
 	For $p\in \Crit_{k-1}(f)$ and $q\in \Crit_k(f)$ we call
 	\begin{equation*}
-		\pcomp{(\Delta^{k-1})^{q}_p}\coloneq \pcomp{(pr_q)}\circ \Delta^{k-1}\circ \pcomp{(i_p)}:\pcomp{K^{-(k+1)}}(\mathcal{IP}_{p})\to \pcomp{K^{-k}}(\mathcal{IP}_q)
+		\pcomp{(\Delta^{k-1})^{q}_p}\coloneq \pcomp{(pr_q)}\circ \Delta^{k-1}\circ \pcomp{(i_p)}:\pcomp{K^{-(k-1)-l}}(\mathcal{IP}_{p})\to \pcomp{K^{-k-l}}(\mathcal{IP}_q)
 	\end{equation*} the \textbf{components} of $\Delta^{k-1}$ (summand and factor functions with respect to Corollary \ref{cor:morseFilt-summandsAndFactorsOfMorphisms}). Careful, $pr_q$ and $i_p$ are the group theoretic inclusion/projections, and $i_p= \pcomp{(c_p^*)}\neq \pcomp{(i_p^*)}$ by Remark \ref{rem:MorseFiltr-ProductStruktureOfKIPk}. 
 \end{definition}
+
 \begin{remark}[Invariance of the Chosen Triple]\label{rem:morseFiltr-invarianceOfTriple}
 	The map $\Delta^{k-1}$ does not depend on the chosen index triple.
 \end{remark}
 \begin{proof}
-		Let $(X,Y,Z)$ be an index triple and $(\tilde{X},\tilde{Y},\tilde{Z})$ be a sublevel triple for $S_k$. We now want to show, that the diagram
+		Let $(X,Y,Z)$ be an index triple and $(\tilde{X},\tilde{Y},\tilde{Z})$ be a sublevel triple for $S_k$. We now want to show that the diagram
 \begin{center}\begin{adjustbox}{width=\textwidth}
-% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAGkA9YAWgZ4CMAXwAUAHTF4GsYAE0hpCVJkAtIQEoQC9Jlz5CKMgGYqtRizZde-YSNmkVm7SAzY8BIgNIDT9Zq0QObj5BUSUsaRg5IQB6cMjgNVIAKidSHTd9T1IAJl9zAKDrULsYlRS0jL0PFBzvfP9LYIYwyQiZAA1Y+NUFHqj5OLaEtUqXXXcDZDq86j8LQKsQ2w6y0lky9THXaqmjermCputW5SiuobPoiq108cya5H3Zs0bF5pLV+1TtiayUAAs5AaCyKfFO7XOfWGMnkvweUyBJkObzBNlE9kcWlMMCgAHN4ERQAAzABOEAAtkgyCAcBAkHUQAwsGBClAIEwAEYMVjUAAWMDoUCQYCYDAY1BwdAibEgrNuJPJVMQjLpSH2r1BIj5AH0cNwANahdScZIgagMOicmAMAAKfxqIFJWDxfJwCpAZMp1Ml9MQwjuXuVqr9QM1hQksAYUp1wBwzrQPKEHqD6t9SAArCjQZGbTG4wmk+amVabfaEWxna73c5U4gw2rEAA2C0stkc7m8kACoUisUS2nShiygisWtKzPpxAAdlb8sC7K5POLPeFgTlXalMvXo5TE+bU9n4bY2r1ho0pr33sQAA4p2HmfOQIvOyvBWvReLJUOR-Lx9eaUbO9j0CXNozoWN4ywRMYCEbhxBhKFFEQ65+kSDRk3-ZUvFpP0AE5swjMQo3zKCYLg4ARA6dYHHUZMLVLO0HQMJ0XTdK9lQI3DJyZNs2BfZd+XfPsv0HbdwF3LCkBwxsNUfdsly7VcRIHLdhx3P9A33YDGzwoQKCEIA
+% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAGkA9YAWgZ4CMAXwAUAHTF4GsYAE0hpCVJkAtIQEoQC9Jlz5CKMgGYqtRizZde-YSNmkVm7SAzY8BIgNIDT9Zq0QObj5BUSUsaRg5IQB6cMjgNVIAKidSHTd9T1IAJl9zAKDrULsYlRS0jL0PFBzvfP9LYIYwyQiZAA1Y+NUFHqj5OLaEtUqXXXcDZDq86j8LQKs+UQ6y0lkysddqqaN6uYKm61blKK6h0+iKrXTxzJrkPdmzRsXmlZj7VJuqyaIAFnIDQWRWW4mGnT6EIGGh+dx2ANIJgOr1BLREHXWTlMMCgAHN4ERQAAzABOEAAtkgyCAcBAkHUQAwsGBClAIEwAEYMVjUAAWMDoUCQYCYDAY1BwdAibEgrLhZMpDMl9MQexeIJEfIA+jhuABrULqTjJEDUBh0TkwBgABQmWUCpKweL5OAV5KpiBpdKQwluis9jJ9iEBGsKElgDCl2uAOCdaB5QndSrVKqQAFYUSCI9bo7H44mzUzLda7fcDCAnS63c4A0hQ8GAGzmllsjnc3kgAVCkViiW06UMWUEVi1j0ZtOIADsLflgXZXJ5Re7wsCcs7Upla5Hyc9zdpqpnYbYWt1Bo0Jt3SAAHJPQ8y5yAFx3l4LV6LxZLB8P5WOU97VVvY9AhzKM6BjOMsATGAhG4cFLi6RRoSufpEg0JM-09LwDyQABOLNwzESM80g6DYOADF1gcdQk3NEtbXtGpK2dV0r0QfCcMQTMmVbNhnyXfk317T8By3cAd0w31J3VB820XTsV2E-tNyHbdf39cdECA4NcKECghCAA
 \begin{tikzcd}
 {K^{-l-1}(\tilde{Y},\tilde{Z})} \arrow[rd, Rightarrow] \arrow[ddd] \arrow[rrrr, "{\delta_{triple}^{(\tilde{X},\tilde{Y},\tilde{Z})}}"] &                                                                                            &                                                                         &                                                          & {K^{-l}(\tilde{X},\tilde{Y})} \arrow[lld, Rightarrow] \arrow[ddd] \\
                                                                                                                                        & {K^{-l-1}(\tilde{Y}/\tilde{Z},*)} \arrow[d, "(h_t^{k-1})^*"'] \arrow[r, "\delta_{triple}"] & {K^{-l}(\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z})} \arrow[r, Rightarrow] & {K^{-l}(\tilde{X}/\tilde{Y},*)} \arrow[d, "(h_t^{k})^*"] &                                                                   \\
-                                                                                                                                       & {K^{-l-1}(Y/Z,*)} \arrow[r, "\delta_{triple}"']                                            & {K^{-l}(X/Z,Y/Z)} \arrow[r, no head, Rightarrow]                     & {K^{-l}(X/Y,*)}                                       &                                                                   \\
-{K^{-l-1}(Y,Z)} \arrow[rrrr, "{\delta_{triple}^{(X,Y,Z)}}"'] \arrow[ru, Rightarrow]                                                    &                                                                                            &                                                                         &                                                          & {K^{-l}(Y,Z)} \arrow[llu, Rightarrow]                          
-\end{tikzcd}			\end{adjustbox}
+                                                                                                                                       & {K^{-l-1}(Y/Z,*)} \arrow[r, "\delta_{triple}"']                                            & {K^{-l}(X/Z,Y/Z)} \arrow[r, no head, Rightarrow]                        & {K^{-l}(X/Y,*)}                                          &                                                                   \\
+{K^{-l-1}(Y,Z)} \arrow[rrrr, "{\delta_{triple}^{(X,Y,Z)}}"'] \arrow[ru, Rightarrow]                                                    &                                                                                            &                                                                         &                                                          & {K^{-l}(X,Y)} \arrow[llu, Rightarrow]                            
+\end{tikzcd}	\end{adjustbox}
 			\end{center} where
 		\begin{equation*}
 			h_t^{k}:(X/Y,*)\to (\tilde{X}/\tilde{Y},*)\qquad \text{and}\qquad h_t^{k-1}:(Y/Z,*)\to (\tilde{Y}/\tilde{Z},*)
 		\end{equation*}
-		are the maps from Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}, viewed as maps of pairs. The outside vertical arrows are defind by the inside veritcal arrows. Thereby, the squares on the left and right commute by definition. The top and bottom sqare commute, as they are introduced by the quotient map 
-			$q_Z:(X,Y,Z)\to (X/Z,Y/Z,*)$, which is a map of triples. The double arrows are isomorphisms. The whole square commutes, if the inner rectangle commutes. However, we know by lemma \ref{lem:morseFiltr-flowMapOfTriples}, that both $h$ maps are induced by the same $h_t$ and hence we get the diagramm:
+		are the maps from Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}, viewed as maps of pairs. The outside vertical arrows are defined by the inside vertical arrows. Thereby, the squares on the left and right commute by definition. The top and bottom square commute, as they are introduced by the quotient map 
+			$q_Z:(X,Y,Z)\to (X/Z,Y/Z,*)$, which is a map of triples. The double arrows are isomorphisms. The whole square commutes if the inner rectangle commutes. However, we know by Lemma \ref{lem:morseFiltr-flowMapOfTriples} that both $h$ maps are induced by the same $h_t$ and hence we get the diagram:
 			\begin{center}
 				% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAGkA9YAWgZ4CMAXwAUAHTF4GsYAE0hAeglSZALSGkAVAEoQG9Jlz5CKMgKq1GLNl179hI2QtVbd+kBmx4CRAeQv0zKyIHNx8ospY0jDAABqKkdHA6qSJMvJKklFqQm6kBl7GvqTm1IHWIbZ8gqKxzqROqtp5BUY+KABM-mVWwaF2EVlJ8ZkqMfKuevkeht4myF2llkE2Yfa1CrKubhYwUADm8ESgAGYAThAAtkhkIDgQSH7LFSAiABYA+jjcANY12pxNCBqAw6AAjGAMAAKsyKITOWH2bxwwJAELAUCQPAAbMR3OcrjdqPckF1nn0JLAGDg6B9gDgEWgGDAhFNThdrogniTEABmHorEKUyE0ukMrBMlmo0EQ6Gw9ogBFIlH4jmk4kPRAAFhBWDAfSgECYYOZqLeMDomMQYCYDAYxLoUTYkH1bJABM5-LumoArLrXSFDcbTdRzZbnQRWA6nSEXaxVYTtRqkH7yWx3l9frlAW6PUTvY9qOirbzbuU+p9vkCE5yyTyveW2JWc0IKEIgA
 \begin{tikzcd}
@@ -596,7 +605,7 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 \end{tikzcd}
 			\end{center}where the outside commutes by Lemma \ref{lem:morseFiltr-flowMapOfTriples} and the inside square commutes, as $h_t$ is a map of triples. Let $x_\#\in K^{-l-1}_\#(\mathcal{IP}_{k-1})$ with representatives
 	$\tilde x\in K^{-l-1}(\tilde Y,\tilde Z)$ and $x\in K^{-l-1}(Y,Z)$, i.e.
-	$x=(h^{k-1}_t)^*\tilde x$. If we denote the map $\Delta^{k-1}$ coming from any index tiple $(A,B,C)$ by $\Delta_{(A,B,C)}$ we can calculate using the established commutativity, the naturality of the bott isomorphism $b$ and identifying $h_t^*$ and $(h_t^k)^*$:
+	$x=(h^{k-1}_t)^*\tilde x$. If we denote the map $\Delta^{k-1}$ coming from any index triple $(A,B,C)$ by $\Delta_{(A,B,C)}$ we can calculate using the established commutativity, the naturality of the Bott isomorphism $b$ and identifying $h_t^*$ and $(h_t^k)^*$:
 	\begin{align*}
 		\Delta^{k-1}_{(X,Y,Z)}(\pcomp{x})
 			&=\pcomp{\Big(b\circ \delta_{triple}(x)\Big)}\\
@@ -607,5 +616,3 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 	\end{align*}
 For two arbitrary index triples $(X_i,Y_i,Z_i)$, $i=1,2$ we can now choose a sublevel triple (existence is assured by Lemma \ref{morseFiltr-sublevelTripoleGivePairs}) and apply the argument to both triples to deduce: $\Delta^{k-1}_{(X_1,Y_1,Z_1)}=\Delta^{k-1}_{(X_2,Y_2,Z_2)}$.
 \end{proof}
-
-	

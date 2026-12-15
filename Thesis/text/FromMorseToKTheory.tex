@@ -1,16 +1,16 @@
 
 
-
+\todo{hier kam ich noch nicht weit}
 \subsection{Commuting Boundary Maps}
 \begin{theorem}\label{thm:morseFilt-commutingMorsecoboundary}
-	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$, denote the one pointed topological space by $pt$ and let $\Chi$ be the map from Definition \ref{def:MorseFiltr:TheIdentificationChi}. Then, for any $l\in \Z$ the following diagram comutes:
+	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$, denote the one pointed topological space by $pt$ and let $\Chi$ be the map from Definition \ref{def:MorseFiltr:TheIdentificationChi}. Then, for any $l\in \N$ the following diagram comutes:
 	\begin{equation}
 		\begin{tikzcd}\label{eq:morseFilt-commutingDiagramTheorem}
-			C^{k-1}(M,\mathfrak{A},\rK^{-l}(pt)) \arrow[r,"\partial^{k-1}"] \arrow[d,"\Chi"'] 
+			C^{k-1}(M,\mathfrak{A},K^{-l}(pt)) \arrow[r,"\partial^{k-1}"] \arrow[d,"\Chi"'] 
 			& 
-			C^{k}(M,\mathfrak{A},\rK^{-l}(pt)) \arrow[d,"\Chi"]
+			C^{k}(M,\mathfrak{A},K^{-l}(pt)) \arrow[d,"\Chi"]
 			\\
-			K^{-(k-1)-l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1+l}"]& K^{-(k)-l}_{\#}(\mathcal{IP}_{k})
+			K^{-(k-1)-l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]& K^{-(k)-l}_{\#}(\mathcal{IP}_{k})
 		\end{tikzcd}
 	\end{equation}
 \end{theorem}
@@ -93,6 +93,14 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 		\item For every neighbourhoof $U$ of $W(\to p)\cap \ell^{-1}(c)$ that is open in $\ell^{-1}(c)$ there is a $T$ such that $N_p\cap \ell^{-1}(c)\subseteq U$.
 	\end{enumerate}
 \end{lemma}
+
+
+
+
+
+
+
+
 \begin{proof}
 	$A_k$ is colsed, as $L^{k-1}$ is closed and the closure 
 	\begin{equation*}
