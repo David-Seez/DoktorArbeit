@@ -3,7 +3,7 @@
 \todo{hier kam ich noch nicht weit}
 \subsection{Commuting Boundary Maps}
 \begin{theorem}\label{thm:morseFilt-commutingMorsecoboundary}
-	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$, denote the one pointed topological space by $pt$ and let $\Chi$ be the map from Definition \ref{def:MorseFiltr:TheIdentificationChi}. Then, for any $l\in \N$ the following diagram comutes:
+	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$, denote the one-point space by $pt$ and let $\Chi$ be the map from Definition \ref{def:MorseFiltr:TheIdentificationChi}. Then, for any $l\in \N$ the following diagram comutes:
 	\begin{equation}
 		\begin{tikzcd}\label{eq:morseFilt-commutingDiagramTheorem}
 			C^{k-1}(M,\mathfrak{A},K^{-l}(pt)) \arrow[r,"\partial^{k-1}"] \arrow[d,"\Chi"'] 
@@ -14,7 +14,7 @@
 		\end{tikzcd}
 	\end{equation}
 \end{theorem}
-The proof of this statment will be take the most part of the rest of this section. We start by defining spaces that we well need throughout the rest of the section:
+The proof of this statement will take up most of the rest of this section. We start by defining spaces that we will need throughout the rest of the section:
 \begin{figure}
 	\begin{center}
 	\includegraphics[width=0.49\textwidth]{text/images/sideViewDefinitionGlobalTriple.jpg}
@@ -24,7 +24,7 @@ The proof of this statment will be take the most part of the rest of this sectio
 \end{figure}
 
 \begin{definition}[The Global Setup]\label{def:morseFilt-globalSetup}
-	Let $(M,g)$ be a smooth Riemannian manifold with the Morse Smale function $f$ and orientations $\mathfrak{o}_r$ of all unstable tangend spaces $T^u_r$ for $r\in \Crit$. Let furthermore $\ell$ be an adapted Lyapunov function. Now we fix $k$, $c\in (k-1,k)$, $\epsilon \in (0,1)$ and $T>0$. With this define the sub- and superlevel sets 
+	Let $(M,g)$ be a smooth Riemannian manifold with the Morse--Smale function $f$ and orientations $\mathfrak{o}_r$ of all unstable tangend spaces $T^u_r$ for $r\in \Crit(f)$. Let furthermore $\ell$ be an adapted Lyapunov function. Now we fix $k$, $c\in (k-1,k)$, $\epsilon \in (0,1)$ and $T>0$. With this define the sub- and superlevel sets 
 	\begin{equation*}
 		M_c\coloneq \ell^{-1}[c,\infty)=\{\ell \geq c\}\qquad \text{ and }\qquad M^c\coloneq \ell^{-1}(-\infty,c]=\{\ell \leq c\}\,
 	\end{equation*} 
@@ -51,15 +51,15 @@ The proof of this statment will be take the most part of the rest of this sectio
 
 
 \begin{lemma}[Cantor's Intersection Theorem]\label{lem:morseFiltr-cantorsIntersectionTheorem}
-	Let $C_k$ be a family of compact spaces non-empty such that $C_k\supseteq C_{k+1}$ for all $k\in I$, where $I$ is an ordered set containing smallest element $1\in I$. Then the intersection 
-	$\bigcap_{k\in I} C_k \neq \emptyset$ is non-empty.
+	Let $K_k$ be a family of non-empty compact spaces such that $K_k\supseteq K_{j}$ for all $k\leq j \in I$, where $I$ is a totally ordered set containing a smallest element $1\in I$. Then the intersection 
+	$\bigcap_{k\in I} K_k \neq \emptyset$ is non-empty.
 \end{lemma}
 \begin{proof}
-	Assume the opposite, that $\bigcup_{k\in I} C_k=\emptyset$.
-	 As we defined compact spaces to be hausdorff, we can conclude that all $C_k$ are closed and thereby $U_k\coloneq C_1\setminus C_k$ is open in $C_1$. Now by our assumption, the $U_k$ cover $C_1$ (for every $x\in C_1$ there exists a $k\in I$ such that $x\notin C_k$ and hence $x\in U_k$). As $C_1$ is compact, there is a finite ascending subfamiliy that already covers $C_1=U_{k_1}\cup \cdots \cup U_{k_m}$, where ascending means that $U_{k_i}\subseteq U_{k_{i+1}}$. Hence, $C_1=U_{k_m}=C_1\setminus C_{k_m}$ (notice, that we used existence of maximum elements in finite ordered sets), and as $C_{k_m} \subseteq C_1$ this implies that $C_{k_m}=\emptyset$ which contradicts our assumtion. Hence, by contraposition, we arrived at the statement. 
+	Assume the opposite, that $\bigcap_{k\in I} K_k=\emptyset$.
+	 As we defined compact spaces to be Hausdorff, we can conclude that all $K_k$ are closed and thereby $U_k\coloneq K_1\setminus K_k$ is open in $K_1$. Now by our assumption, the $U_k$ cover $K_1$ (for every $x\in K_1$ there exists a $k\in I$ such that $x\notin K_k$ and hence $x\in U_k$). As $K_1$ is compact, there is a finite ascending subfamily that already covers $K_1=U_{k_1}\cup \cdots \cup U_{k_m}$, where ascending means that $U_{k_i}\subseteq U_{k_{i+1}}$. Hence, $K_1=U_{k_m}=K_1\setminus K_{k_m}$ (notice that we used existence of maximum elements in finite ordered sets), and as $K_{k_m} \subseteq K_1$ this implies that $K_{k_m}=\emptyset$ which contradicts our assumption. Hence, by contraposition, we arrived at the statement. 
 \end{proof}
 \begin{lemma}[Splitting into Pieces]\label{lem:morseFilt-piecesOfGlobalSetup}
-	Choose pairwise disjoint open subsets $U_q\supseteq D_q$ ($q\in \Crit_k(f)$)and $U_p\subseteq W(\to p)\cap M^c$ ($p\in \Crit_{k-1}(f)$). For $T$ large enough 
+	Choose pairwise disjoint open subsets $U_q\supseteq D_q$ ($q\in \Crit_k(f)$) and $U_p\supseteq W(\to p)\cap M^c$ ($p\in \Crit_{k-1}(f)$). For $T$ large enough 
 	$N^k\subseteq \bigsqcup_q U_q$ and $N^{k-1}\subseteq \bigsqcup_p U_p$. In this setting
 	\begin{equation*}
 		N_q\coloneq N^k 	\cap U_q, \quad L_q \coloneq L^k    \cap U_q,\quad 
@@ -67,17 +67,17 @@ The proof of this statment will be take the most part of the rest of this sectio
 	\end{equation*} are compact, $N^k=\bigsqcup_qN_q$, $L^k=\bigsqcup_q L_q$, $N^{k-1}=\bigsqcup_p N_p$ and $L^{k-1}=\bigsqcup_p L_p$.
 \end{lemma}
 \begin{proof}
-	Notice, that the limit $\bigcap_{T\in \R_{>0}} N^k=\bigsqcup_q D_q$: If $x\in D_q$ then $\phi_{-T}\in D_q$ for all $T$ and hence $x\in \bigcap_{T\in \R_{>0}} N^k$. Is on the other hand $x\notin D_q$ for any $q\in \Crit_k$ hence $x\notin W(q\to)\cap M^c$, then $x\in W(r\to)$ for some $r$ with $\ind(r)\neq k$, and as $\ell(r)\geq \ell(x)>{k-1}$, we know that $\ind(r)>k$. Thereby, $\phi_{-T}(x)$ approaches $r$ implying that $\ell(\phi_{-T}(x))$ approaches $\ind(r)\geq{k+1}$ and hence, for $T$ big enough $\ell(\phi_{-T}(x))\geq k+\epsilon$, concluding that indeed $\bigcap_{T\in \R_{>0}} N^k=\bigsqcup_q D_q$.
+	Notice that the limit $\bigcap_{T\in \R_{\geq 0}} N^k=\bigsqcup_q D_q$: If $x\in D_q$ then $\phi_{-T}(x)\in D_q$ for all $T$ and hence $x\in \bigcap_{T\in \R_{\geq 0}} N^k$. Is on the other hand $x\notin D_q$ for any $q\in \Crit_k$ then $x\notin W(q\to)\cap M_c$, then $x\in W(r\to)$ for some $r$ with $ \ind_r(f) \neq k$, and as $\ell(r)\geq \ell(x)>{k-1}$, we know that $ \ind_r(f) >k$. Thereby, $\phi_{-T}(x)$ approaches $r$ implying that $\ell(\phi_{-T}(x))$ approaches $ \ind_r(f) \geq{k+1}$ and hence, for $T$ big enough $\ell(\phi_{-T}(x))>k+\epsilon$, concluding that indeed $\bigcap_{T\in \R_{>0}} N^k=\bigsqcup_q D_q$.
+
+	\textbf{todo: ich brauche eine referenz zum $\lambda$ lemma hier}
+	Now the $D_q$ themselves are compact, as by the $\lambda$-Lemma, the boundary of $W(q\to)$ is given by unstable manifolds of critical points of lower index. Hence, their $\ell$-value is below $c$ and we could rewrite our intersection $W(q\to)\cap M_c$ to become $\overline{W(q\to)\cap M_c}=\overline{W(q\to)}\cap \overline{M_c}$ which in turn is the intersection of two compact spaces and thereby compact again.
 
 
-	Now the $D_q$ themself are compact, as by the $\lambda$-Lemma, the boundary of $D_q$ is given by unstably manifolds of critical points of lower degree. Hence, their $\ell$-value is below $c$ and we could rewrite our intersection $W(q\to)\cap M^c$ to become $\overline{W(q\to)\cap M^c}$ which in turn is the intersection of two compact spaces and thereby compact again.
+	Finally, for every $T$, the $N^k_T$ are compact (as they are given by a closed condition on a compact manifold). Hence, if we assume $T$ to be increasing to infinity, we have a descending family of compact spaces that approaches $\bigsqcup_q D_q$. Assume that $N^k_T$ would never be contained in our neighbourhood $\bigcup_q U_q$. Then for all $T$, $N^k_T\setminus \bigcup_q U_q$ would be non-empty, compact, and again a descending family, meaning that the intersection $\bigcap_T (N^k_T\setminus U)\neq \emptyset$ by Cantor's Intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}. This however contradicts that the $N^k_T$ approach $\bigsqcup_q D_q$.
 
-
-	Finally, For every $T$, the $N^k_T$ are compact (as they are given by a closed condition on a compact manifold). Hence, if we assume $T$ to be increasing to infinity, we have a decending family of compact spaces that approaces $\bigsqcup_q D_q$. Assume that $N^k_T$ would never be contained in our neighbourhoof $\bigcup_q U_q$. Then for all $T$, $N^k_T\setminus U$ would be non-empt, compact, and again a decending family, meaning that the intersection $\bigcap_T (N^k_T\setminus U)\neq \emptyset$ by Cantor's intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}. This however contradicts that the $N^k_T$ approach $\bigsqcup_q D_q$.
-
-	The same argument (where instead of the $-T$-limit we take toe $T$-limit) shows that $N^k$ is contained in an open neighbourhood $\bigsqcup_p U_p$ for $T$ big enough. The rest of the lemma follows imidiatly from the fact that the intersections seperate disjoint pieces of a compact space, which are compact themself.
+	The same argument (where instead of the $-T$-limit we take the $T$-limit) shows that $N^{k-1}$ is contained in an open neighbourhood $\bigsqcup_p U_p$ for $T$ big enough. The rest of the lemma follows immediately from the fact that the intersections separate disjoint pieces of a compact space, which are compact themself.
 \end{proof}
-From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and Lemma \ref{lem:morseFilt-piecesOfGlobalSetup} is used.
+From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and Lemma \ref{lem:morseFilt-piecesOfGlobalSetup} are used.
 
 \begin{lemma}[The Global Triple]\label{lem:morseFilt-globalTriple}
 	For $\epsilon$ small and $T$ large: 
@@ -87,10 +87,10 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 		\item the inclusions induce homeomorphisms:
 			\begin{equation*}
 				\bigvee_q N_q/L_q = N^k/L^k \xrightarrow{\ \cong \ } C_k/B_k\,,\qquad
-				\bigvee_p N_p/L_p = N^{k-1}/L^{k-1} \xrightarrow{\ \cong \ }B_k/A/k\,. 
+				\bigvee_p N_p/L_p = N^{k-1}/L^{k-1} \xrightarrow{\ \cong \ }B_k/A_k\,. 
 			\end{equation*}
 		\item $(N_q,L_q)$ is an index pair of $\{ q\}$ and $(N_p,L_p)$ of $\{p\}$.
-		\item For every neighbourhoof $U$ of $W(\to p)\cap \ell^{-1}(c)$ that is open in $\ell^{-1}(c)$ there is a $T$ such that $N_p\cap \ell^{-1}(c)\subseteq U$.
+		\item For every neighbourhood $U$ of $W(\to p)\cap \ell^{-1}(c)$ that is open in $\ell^{-1}(c)$ there is a $T$ such that $N_p\cap \ell^{-1}(c)\subseteq U$.
 	\end{enumerate}
 \end{lemma}
 
@@ -98,21 +98,25 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 
 
 
-
+\todo{hier gehts weiter}
 
 
 \begin{proof}
 	$A_k$ is colsed, as $L^{k-1}$ is closed and the closure 
 	\begin{equation*}
-		\overline{L^k\setminus N^{k-1}}=L^k\setminus \inti( \underbrace{N^{k-1} \cap L^k}_{N^{k-1}\cap \ell^{-1}(c)})=L^k\setminus N^{k-1}\cap \partial N^{k-1}\cap L^k
-	\end{equation*} is only gaining the points $\partial N^{k-1}\cap L^k=\{\ell \circ \phi_T=k-1-\epsilon\}\subseteq L$ which are already in $L^{k-1}$. 
+		\overline{L^k\setminus N^{k-1}}=L^k\setminus \inti( \underbrace{N^{k-1} \cap L^k}_{N^{k-1}\cap \ell^{-1}(c)})=(L^k\setminus N^{k-1})\cup (\partial N^{k-1}\cap L^k)
+	\end{equation*} is only gaining the points $\partial N^{k-1}\cap L^k=\{\ell \circ \phi_T=\subseteq k-1-\epsilon\}\subseteq L^{k-1}$ which are already in $L^{k-1}$. (Interior and boundary is to be understood relative $\ell^{-1}(c)$
 	
 	(i) We need to check the three properties:
 	\begin{enumerate}
-		\item  It is clear that for all $T$ and $\epsilon$ $S_k\subseteq \inti(A_k \setminus C_k)$, as $N^k \cup N^{k-1}$ give an open neighbourhood of the closed $S_k$, and $A_k\subseteq \partial N^k\cup N^{k-1}$. The latter is true, as any element  $x\in A_k$ is either in $L^{k-1}\subseteq \partial N^{k-1}\setminus \overline{N^k}$, or in $L^{k-1}\setminus N^{k-1}$. But $L^{k-1}\setminus N^{k-1}\subseteq \partial N^k \setminus  \overline{N^{k-1}}$. Since $S_k$ is invariant, we have that for all $T,\epsilon$ $S_k\subseteq I(\overline{C_k\setminus A_k})$. Now for any $T>0$, and any $\epsilon \in (0,1)$ $x\in C_k\in \ell^{-1}(k-1-\epsilon,k+\epsilon)$. The flow invariant subset $I(\overline{C_k\setminus A_k})$ is contained in the flow invariant subset $I(\overline{\ell^{-1}(k-1-\epsilon,k+\epsilon)})\subseteq I(\ell^{-1}(k-2,k-1))$.
+		\item  It is clear that for all $T$ and $\epsilon$ $S_k\subseteq \inti(C_k \setminus A_k)$, as $N^k \cup N^{k-1}$ contains an open neighbourhood of the closed $S_k$, and $A_k\subseteq \partial N^k\cup N^{k-1}$ (for example $\{\ell\circ\phi_{-T}<k+\epsilon\}\cap\{\ell\circ\phi_T>k-1-\epsilon\}$). 
+		The latter is true, as any element  $x\in A_k$ is either in $L^{k-1}\subseteq \partial N^{k-1}\setminus \overline{N^k}$, or in $L^{k-1}\setminus N^{k-1}$. 
+		But $L^{k-1}\setminus N^{k-1}\subseteq \partial N^k \setminus  \overline{N^{k-1}}$. 
+		Since $S_k$ is invariant, we have that for all $T,\epsilon$ $S_k\subseteq I(\overline{C_k\setminus A_k})$. 
+		Now for any $T>0$, and any $\epsilon \in (0,1)$ $x\in C_k\in \ell^{-1}(k-1-\epsilon,k+\epsilon)$. The flow invariant subset $I(\overline{C_k\setminus A_k})$ is contained in the flow invariant subset $I(\overline{\ell^{-1}(k-1-\epsilon,k+\epsilon)})\subseteq I(\ell^{-1}(k-2,k-1))$.
 	For any $x\in \ell^{-1}(k-2,k-1)$, the limit $\lim_{s\to \pm \infty} \phi_s(x)$ either stays in the cylinder $\ell^{-1}(k-2,k-1)$ and thereby $x\in W(q\to p)\subseteq S_k$ for some $q\in \Crit_k$, $p\in \Crit_{k-1}$, or it leaves the cylinder. Hence, $I(\overline{C_k\setminus A_k}) \subseteq S_k$ and with the containmend above we can conclude, that $S_k=I(\overline{C_k\setminus A_k})$.
-		\item  The positive invariance of $A_k$ in $C_k$ is a direct consequence of $\ell$ decending along the flow $\phi_s$.
-		\item The exit set property is also a direct consequence of $\ell$ decending along the flow $\phi_s$.
+		\item  The positive invariance of $A_k$ in $C_k$ is a direct consequence of $\ell$ descending along the flow $\phi_s$.
+		\item The exit set property is also a direct consequence of $\ell$ descending along the flow $\phi_s$.
 	\end{enumerate}
 
 	(ii) This is just a reformulation:
@@ -129,6 +133,18 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 
 	(v) Similar to the proof of Lemma \ref{lem:morseFilt-piecesOfGlobalSetup}: Assume that $T$ is increasing to infinity. Notice how the intersection $\bigcap_T (N_p \cal \ell^{-1}(c))=(W(\to p)\cup \{p\})\cap \ell^{-1}(c)$. Let $U$ be a neighbourhood of $W(\to p)\cap \ell^{-1}(c)$ and assume that for all $T$, the intersection $\big(N_p\cap \ell^{-1}(c)\big)\cap U^c\neq \emptyset$ where $U^c$ denotes the complement of $U$. Then by Canotrs intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}, the intersection $\cap_T \big(N_p\cap \ell^{-1}(c)\big)\cap U^c \neq \emptyset$ which contradicts $\cap_T (N_p \cal \ell^{-1}(c))=(W(\to p)\cup \{p\})\cap \ell^{-1}(c)$ and thereby the final statement is shown.
 \end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
 \begin{definition}[Lokal Triple]\label{def:morseFiltr-localTriplaABC}
 	We define the local triple 
 	\begin{equation*}
@@ -760,7 +776,7 @@ T_x\Sigma \arrow[r, "\restr{\diff h}{x}"] \arrow[d, "\cong"'] & T^u_qM{}        
 			\tilde{K}^{-n}(Y') \arrow[r, "\sigma_n"] \arrow[d, "f^*"] & \tilde{K}^{-n+1}(\Sigma Y') \arrow[d, "\Sigma(f)^*"] \\
 			\tilde{K}^{-n}(Y) \arrow[r, "\sigma_n"]                 & \tilde{K}^{-n+1}(\Sigma Y)                        
 		\end{tikzcd}
-	\end{center} comutes.
+	\end{center} commutes.
 \end{corollary}
 \begin{proof}
 	This follows directly from the definitions. Remember that $\Sigma(f):S^1\wedge Y\to S^1\wedge Y'$ is given by $\id_{S^1}\wedge f$, and \begin{equation*}
@@ -1050,7 +1066,7 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 	For all $l\in \Z$ we get the commuting square 
 	\begin{center}
 		\begin{tikzcd}
-			K^{-(k-1)-l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^k"]\arrow[d,"b"]& K^{-(k)-l}_{\#}(\mathcal{IP}_{k})\arrow[d,"b"]\\
+			K^{-(k-1)-l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^k"]\arrow[d,"b"]& K^{-k-l}_{\#}(\mathcal{IP}_{k})\arrow[d,"b"]\\
 			K^{-(k-1)-l-2}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^k"]& K^{-(k)-l-2}_{\#}(\mathcal{IP}_{k})
 		\end{tikzcd}
 	\end{center}
