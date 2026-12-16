@@ -67,15 +67,15 @@ The proof of this statement will take up most of the rest of this section. We st
 	\end{equation*} are compact, $N^k=\bigsqcup_qN_q$, $L^k=\bigsqcup_q L_q$, $N^{k-1}=\bigsqcup_p N_p$ and $L^{k-1}=\bigsqcup_p L_p$.
 \end{lemma}
 \begin{proof}
-	Notice that the limit $\bigcap_{T\in \R_{\geq 0}} N^k=\bigsqcup_q D_q$: If $x\in D_q$ then $\phi_{-T}(x)\in D_q$ for all $T$ and hence $x\in \bigcap_{T\in \R_{\geq 0}} N^k$. Is on the other hand $x\notin D_q$ for any $q\in \Crit_k$ then $x\notin W(q\to)\cap M_c$, then $x\in W(r\to)$ for some $r$ with $ \ind_r(f) \neq k$, and as $\ell(r)\geq \ell(x)>{k-1}$, we know that $ \ind_r(f) >k$. Thereby, $\phi_{-T}(x)$ approaches $r$ implying that $\ell(\phi_{-T}(x))$ approaches $ \ind_r(f) \geq{k+1}$ and hence, for $T$ big enough $\ell(\phi_{-T}(x))>k+\epsilon$, concluding that indeed $\bigcap_{T\in \R_{>0}} N^k=\bigsqcup_q D_q$.
+	Notice that the limit $\bigcap_{T\in \R_{\geq 0}} N^k=\bigsqcup_q D_q$: If $x\in D_q$ then $\phi_{-T}(x)\in D_q$ for all $T$ and hence $x\in \bigcap_{T\in \R_{\geq 0}} N^k$. Is on the other hand $x\notin D_q$ for any $q\in \Crit_k(f)$ then $x\notin W(q\to)\cap M_c$, then $x\in W(r\to)$ for some $r$ with $ \ind_r(f) \neq k$, and as $\ell(r)\geq \ell(x)>{k-1}$, we know that $ \ind_r(f) >k$. Thereby, $\phi_{-T}(x)$ approaches $r$ implying that $\ell(\phi_{-T}(x))$ approaches $ \ind_r(f) \geq{k+1}$ and hence, for $T$ big enough $\ell(\phi_{-T}(x))>k+\epsilon$, concluding that indeed $\bigcap_{T\in \R_{\geq 0}} N^k=\bigsqcup_q D_q$.
 
 	\textbf{todo: ich brauche eine referenz zum $\lambda$ lemma hier}
-	Now the $D_q$ themselves are compact, as by the $\lambda$-Lemma, the boundary of $W(q\to)$ is given by unstable manifolds of critical points of lower index. Hence, their $\ell$-value is below $c$ and we could rewrite our intersection $W(q\to)\cap M_c$ to become $\overline{W(q\to)\cap M_c}=\overline{W(q\to)}\cap \overline{M_c}$ which in turn is the intersection of two compact spaces and thereby compact again.
+	Now the $D_q$ themselves are compact, as by the $\lambda$-Lemma, the boundary of $W(q\to)$ is given by unstable manifolds of critical points of lower index. Hence, their $\ell$-value is below $c$ and we could rewrite our intersection $W(q\to)\cap M_c$ to become ${W(q\to)\cap M_c}=\overline{W(q\to)}\cap {M_c}$ which in turn is the intersection of two compact spaces and thereby compact again.
 
 
-	Finally, for every $T$, the $N^k_T$ are compact (as they are given by a closed condition on a compact manifold). Hence, if we assume $T$ to be increasing to infinity, we have a descending family of compact spaces that approaches $\bigsqcup_q D_q$. Assume that $N^k_T$ would never be contained in our neighbourhood $\bigcup_q U_q$. Then for all $T$, $N^k_T\setminus \bigcup_q U_q$ would be non-empty, compact, and again a descending family, meaning that the intersection $\bigcap_T (N^k_T\setminus U)\neq \emptyset$ by Cantor's Intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}. This however contradicts that the $N^k_T$ approach $\bigsqcup_q D_q$.
+	Finally, for every $T$, the $N^k_T$ are compact (as they are given by a closed condition on a compact manifold). Hence, if we assume $T$ to be increasing to infinity, we have a descending family of compact spaces that approaches $\bigsqcup_q D_q$. Assume that $N^k_T$ would never be contained in our neighbourhood $\bigcup_q U_q$. Then for all $T$, $N^k_T\setminus \bigcup_q U_q$ would be non-empty, compact, and again a descending family, meaning that the intersection $\bigcap_T (N^k_T\setminus \bigcup_q U_q)\neq \emptyset$ by Cantor's Intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}. This however contradicts that the $N^k_T$ approach $\bigsqcup_q D_q$.
 
-	The same argument (where instead of the $-T$-limit we take the $T$-limit) shows that $N^{k-1}$ is contained in an open neighbourhood $\bigsqcup_p U_p$ for $T$ big enough. The rest of the lemma follows immediately from the fact that the intersections separate disjoint pieces of a compact space, which are compact themself.
+	The same argument (where instead of the $-T$-limit we take the $T$-limit) shows that $N^{k-1}$ is contained in an open neighbourhood $\bigsqcup_p U_p$ for $T$ big enough. The rest of the lemma follows immediately from the fact that the intersections separate disjoint pieces of a compact space, which are compact themselves.
 \end{proof}
 From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and Lemma \ref{lem:morseFilt-piecesOfGlobalSetup} are used.
 
@@ -102,50 +102,37 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 
 
 \begin{proof}
-	$A_k$ is colsed, as $L^{k-1}$ is closed and the closure 
-	\begin{equation*}
-		\overline{L^k\setminus N^{k-1}}=L^k\setminus \inti( \underbrace{N^{k-1} \cap L^k}_{N^{k-1}\cap \ell^{-1}(c)})=(L^k\setminus N^{k-1})\cup (\partial N^{k-1}\cap L^k)
-	\end{equation*} is only gaining the points $\partial N^{k-1}\cap L^k=\{\ell \circ \phi_T=\subseteq k-1-\epsilon\}\subseteq L^{k-1}$ which are already in $L^{k-1}$. (Interior and boundary is to be understood relative $\ell^{-1}(c)$
+	$A_k$ is closed, as $L^{k-1}$ is closed and the closure 
+	$$\overline{L^k\setminus N^{k-1}}\;\subseteq\; L^k\cap\overline{\ell^{-1}(c)\setminus N^{k-1}}\;\subseteq\;(L^k\setminus N^{k-1})\cup\big(L^k\cap\partial N^{k-1}\big),$$
+	where $\partial$ is read relative to $\ell^{-1}(c)$. Here we have that $\partial N^{k-1}\subseteq\{\ell\circ\phi_T=k-1-\epsilon\}\cap\ell^{-1}(c)\subseteq L^{k-1}$. Thereby closing the second pomponent of $A_k$ only gives points, that are already in the first component, which was already closed resulting in $\overline{A_k}=A_k$
+
 	
 	(i) We need to check the three properties:
 	\begin{enumerate}
-		\item  It is clear that for all $T$ and $\epsilon$ $S_k\subseteq \inti(C_k \setminus A_k)$, as $N^k \cup N^{k-1}$ contains an open neighbourhood of the closed $S_k$, and $A_k\subseteq \partial N^k\cup N^{k-1}$ (for example $\{\ell\circ\phi_{-T}<k+\epsilon\}\cap\{\ell\circ\phi_T>k-1-\epsilon\}$). 
-		The latter is true, as any element  $x\in A_k$ is either in $L^{k-1}\subseteq \partial N^{k-1}\setminus \overline{N^k}$, or in $L^{k-1}\setminus N^{k-1}$. 
-		But $L^{k-1}\setminus N^{k-1}\subseteq \partial N^k \setminus  \overline{N^{k-1}}$. 
-		Since $S_k$ is invariant, we have that for all $T,\epsilon$ $S_k\subseteq I(\overline{C_k\setminus A_k})$. 
-		Now for any $T>0$, and any $\epsilon \in (0,1)$ $x\in C_k\in \ell^{-1}(k-1-\epsilon,k+\epsilon)$. The flow invariant subset $I(\overline{C_k\setminus A_k})$ is contained in the flow invariant subset $I(\overline{\ell^{-1}(k-1-\epsilon,k+\epsilon)})\subseteq I(\ell^{-1}(k-2,k-1))$.
-	For any $x\in \ell^{-1}(k-2,k-1)$, the limit $\lim_{s\to \pm \infty} \phi_s(x)$ either stays in the cylinder $\ell^{-1}(k-2,k-1)$ and thereby $x\in W(q\to p)\subseteq S_k$ for some $q\in \Crit_k$, $p\in \Crit_{k-1}$, or it leaves the cylinder. Hence, $I(\overline{C_k\setminus A_k}) \subseteq S_k$ and with the containmend above we can conclude, that $S_k=I(\overline{C_k\setminus A_k})$.
+		\item  It is clear that for all $T$ and $\epsilon$: $S_k\subseteq \inti(C_k \setminus A_k)$, as $N^k \cup N^{k-1}=C_k$ contains an open neighbourhood of the closed $S_k$ (for example $\{\ell\circ\phi_{-T}<k+\epsilon\}\cap\{\ell\circ\phi_T>k-1-\epsilon\}$), and $A_k\cap S_k=\emptyset$. The latter follows from an inspection of $A_k$, which consists of $L^{k-1}$ and $(L^k\setminus N^{k-1})$. The first part satisfies that $\ell(\phi_T(x))\leq k-1-\epsilon$ by definition and is therefore disjoint from $S_k$ (which obviously is contained in the set $\ell\circ \phi_T\geq k-1$). The second part is disjoint from $N^{k-1}$ giving us that $\ell\circ \phi_T<k-1-\epsilon$ and therefore it is also disjoint from $S_k$. 
+		
+		Now for any $T>0$, and any $\epsilon \in (0,1)$ $x\in C_k\subseteq  \ell^{-1}[k-1-\epsilon,k+\epsilon]$. The flow invariant subset $I(\overline{C_k\setminus A_k})$ is contained in the flow invariant subset $I(\overline{\ell^{-1}[k-1-\epsilon,k+\epsilon]})\subseteq I(\ell^{-1}(k-2,k+1))$.
+	For any $x\in \ell^{-1}(k-2,k+1)$, the limit $\lim_{s\to \pm \infty} \phi_s(x)$ either stays in the cylinder $\ell^{-1}(k-2,k+1)$ and thereby $x\in W(q\to p)\subseteq S_k$ for some $q\in \Crit_k(f)$, $p\in \Crit_{k-1}(f)$, or it leaves the cylinder. Hence, $I(\overline{C_k\setminus A_k}) \subseteq S_k$ and with the containment above we can conclude that $S_k=I(\overline{C_k\setminus A_k})$.
 		\item  The positive invariance of $A_k$ in $C_k$ is a direct consequence of $\ell$ descending along the flow $\phi_s$.
 		\item The exit set property is also a direct consequence of $\ell$ descending along the flow $\phi_s$.
 	\end{enumerate}
 
 	(ii) This is just a reformulation:
 	\begin{equation*}
-		A_k\cup \underbrace{(C_k\cap \ell^{-1}[-\infty,c))}_{=C_k\cap M^c=N^{k-1}\cup L^k}=\underbrace{L^{k-1}}_{\subseteq N^{k-1}}\cup (L^k\setminus N^{k-1})\cup N^{k-1} \cup L^k =L^k\cup N^{k-1}
+		A_k\cup \underbrace{(C_k\cap \ell^{-1}(-\infty,c])}_{=C_k\cap M^c=N^{k-1}\cup L^k}=\underbrace{L^{k-1}}_{\subseteq N^{k-1}}\cup (L^k\setminus N^{k-1})\cup N^{k-1} \cup L^k =L^k\cup N^{k-1}
 	\end{equation*}
-	(iii) Obviously $N^k/L^k \to C_k / B_k$ is a homeomorphism, as the inclusion induces a continuous bijection between two compact and Hausdorff spaces. The same argument works for $N^{k-1}/L^{k-1}\to B^k/ A_k$ once we realice, that if $x\in B^k$ but $x\notin N^{k-1}$ then $x\in L^k\setminus N^{k-1}\subseteq A_k$. 
+	(iii) Obviously $N^k/L^k \to C_k / B_k$ is a homeomorphism, as the inclusion induces a continuous bijection between two compact and Hausdorff spaces. The same argument works for $N^{k-1}/L^{k-1}\to B_k/ A_k$ once we realise that if $x\in B_k$ but $x\notin N^{k-1}$ then $x\in L^k\setminus N^{k-1}\subseteq A_k$. 
 
-	(iv) By (ii) and Lemma \ref{morseFiltr-sublevelTripoleGivePairs} (together with (iii) )we know that $(C_k,B_k)$ is an index pair for $\Crit_k$ and $C_k=\sqcup_q N_q$, where the $N_q$ are closed and open in $C_k$. Hence, $(N_q,B_k\cap N_q)$ is an index pair of $\{q\}$, as all properties translate to the smapper space that only contains $\{q\}$ as an invariant subset and finally 
-		\begin{equation*}
-			B_k\cap N_q=(N^{k-1}\cup L^k)\cap N_q=\underbrace{(N^{k-1}\cap N_q)}_{\subseteq (N^k\cap N^{k-1})\cap N_q \subseteq L^k \cap N_q}\cup (L^k\cap N_q)=L_q
-		\end{equation*}
-		Hence, $(N_q,B_k\cap N_q)=(N_q,L_q)$ is an index pair of $\{q\}$ and similar we can show that $(N_p,L_q)$ is an index pair of $\{p\}$.
 
-	(v) Similar to the proof of Lemma \ref{lem:morseFilt-piecesOfGlobalSetup}: Assume that $T$ is increasing to infinity. Notice how the intersection $\bigcap_T (N_p \cal \ell^{-1}(c))=(W(\to p)\cup \{p\})\cap \ell^{-1}(c)$. Let $U$ be a neighbourhood of $W(\to p)\cap \ell^{-1}(c)$ and assume that for all $T$, the intersection $\big(N_p\cap \ell^{-1}(c)\big)\cap U^c\neq \emptyset$ where $U^c$ denotes the complement of $U$. Then by Canotrs intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}, the intersection $\cap_T \big(N_p\cap \ell^{-1}(c)\big)\cap U^c \neq \emptyset$ which contradicts $\cap_T (N_p \cal \ell^{-1}(c))=(W(\to p)\cup \{p\})\cap \ell^{-1}(c)$ and thereby the final statement is shown.
+	(iv) We prove that $(N^k,L^k)$ is an index pair of $\Crit_k(f)$. Due to the containment $\overline{N^k\setminus L^k}\subseteq \ell^{-1}[c,k+\epsilon]$, the flow lines that stay in said space need to start and finish at the level $\ell^{-1}(k)$ and are therefore constant. Conversely it is obvious that $\Crit_k(f)$ is contained. As $\ell^{-1}(c)$ contains no critical point and $\ell$ is decreasing along the flow, every point $x\in L^k$ immediatly leaves $N^k$ making $L^k$ positively invariant in $N^k$. Finally, $t\mapsto \ell(\phi_{-T}(\phi_t(x)))$ is decreasing. Hence a point of $N^k$ can only leave by crossing $N^k\cap\ell^{-1}(c)=L^k$ giving us the exit set property. Now $N_q$ being simultaneously open and closed in $N^k$ and $L_q=L^k\cap N_q$, every flow segment $\phi_{[a,b]}(x)\subseteq N^k$ stays in a single $N_q$. This lets us restrict the three properties to $(N_q,L_q)$ making it an index pair for $\{q\}$. Reversing the roles of $\phi_T$ and $\phi_{-T}$, the same argument can be applied to $(N^{k-1},L^{k-1})$ and $(N_p,L_p)$ .
+
+	(v) Similar to the proof of Lemma \ref{lem:morseFilt-piecesOfGlobalSetup}: Assume that $T$ is increasing to infinity. Notice how the intersection $\bigcap_T (N_p \cap \ell^{-1}(c))=(W(\to p)\cup \{p\})\cap \ell^{-1}(c)$. Let $U$ be a neighbourhood of $W(\to p)\cap \ell^{-1}(c)$ and assume that for all $T$, the intersection $\big(N_p\cap \ell^{-1}(c)\big)\cap U^c\neq \emptyset$ where $U^c$ denotes the complement of $U$. Then by Cantor's Intersection Theorem \ref{lem:morseFiltr-cantorsIntersectionTheorem}, the intersection $\cap_T \big(N_p\cap \ell^{-1}(c)\big)\cap U^c \neq \emptyset$ which contradicts $\cap_T (N_p \cap \ell^{-1}(c))=(W(\to p)\cup \{p\})\cap \ell^{-1}(c)$ and thereby the final statement is shown.
 \end{proof}
 
+ 
 
 
-
-
-
-
-
-
-
-
-
-\begin{definition}[Lokal Triple]\label{def:morseFiltr-localTriplaABC}
+\begin{definition}[Local Triple]\label{def:morseFiltr-localTriplaABC}
 	We define the local triple 
 	\begin{equation*}
 		C^{qp}\coloneq N_q\cup N_p\,\qquad B^{qp}\coloneq N_p\cup L_q\,,\qquad A^{qp}\coloneq L_p \cup (L_q\setminus N_p)\,.
@@ -154,12 +141,12 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 \begin{corollary}
 	The pair $(C^{qp},B^{qp})$ is an index pair of $\{q\}$ and $(B^{qp},A^{qp})$ is an index pair of $\{p\}$. 
 \end{corollary}
-\begin{proof}\todo{ zeigen, dass es ein compaktes paar ist}
-	The three needed properties are easy the check. The first stating that $\{q\}$ respectively $\{p\}$ is the only contained invarient subspace in the closer, follows from the smallnes of $U_q$ respectifely $U_p$. The second and third property can be deduced from the fact that our pairs are connected subspaces (that are closed and open) of index pairs. 
+\begin{proof}
+	The three needed properties are easy to check. The first stating that $\{q\}$ respectively $\{p\}$ is the only contained invariant subspace in the closure, follows from the smallness of $U_q$ respectifely $U_p$. The second and third property can be deduced from the fact that our pairs are connected subspaces (that are closed and open) of index pairs. The pair is closed by the same argument as in Lemma \ref{lem:morseFilt-globalTriple}.
 \end{proof}
-\todo{ist im folgenden alles immer in der kategorpie KOMPAKTER paare?}
+
 \begin{lemma}[Restricting to Summands]\label{lem:morseFiltr-restrictingToSummand}
-	Let $i_q:N_q/L_q \to \bigvee_{q'\in \Crit_k}N_{q'}/L_{q'}$ be the inclusion of a summand and $c_p:\bigvee_{p'\in \Crit_{k-1}}N_{p'}/L_{p'}\to N_p/L_p$ the collaps of everything but one summand. Under the identifications of Lemma \ref{lem:morseFilt-globalTriple}(iii) and $C^{qp}/B^{qp}=N_q/L_q$, $B^{qp}/A^{qp}=N_p/L_p$,
+	Let $i_q:N_q/L_q \to \bigvee_{q'\in \Crit_k(f)}N_{q'}/L_{q'}$ be the inclusion of a summand and $c_p:\bigvee_{p'\in \Crit_{k-1}(f)}N_{p'}/L_{p'}\to N_p/L_p$ the collapse of everything but one summand. Under the identifications of Lemma \ref{lem:morseFilt-globalTriple}(iii) and $C^{qp}/B^{qp}=N_q/L_q$, $B^{qp}/A^{qp}=N_p/L_p$,
 	\begin{equation*}
 		i_q^* \circ \delta_{triple}^{(C_k,B_k,A_k)}\circ c_p^*\;=\; \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\,.
 	\end{equation*}
@@ -172,25 +159,25 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 \begin{figure}
 	\begin{center}
 		\includegraphics[width=0.7\textwidth]{text/images/restrictingToASummand.png}
-	\caption{The triples of Proof of Lemma \ref{lem:morseFiltr-restrictingToSummand}. The image continuous the exampe esteblished in Figure \ref{fig:morseFiltr-SideAndTopViewDefinitionGlobalSetup}}\label{fig:MorseFiltr-theTriplesInRestrictionOfSummondsProof}
+	\caption{The triples of Proof of Lemma \ref{lem:morseFiltr-restrictingToSummand}. The image continues the example established in Figure \ref{fig:morseFiltr-SideAndTopViewDefinitionGlobalSetup}}\label{fig:MorseFiltr-theTriplesInRestrictionOfSummondsProof}
 	\end{center}
 \end{figure}
 \begin{proof}
-	This does not follow immidiatly, as the inclusion $(\qp{C},\qp{B},\qp{A})\hookrightarrow (C_k,B_k,A_k)$ is not a map of triples. This can be seen as there are elements in $L_q\setminus N_q$ that fo not live in $A_k$ but in $B_k$ (Compare Figure \ref{fig:MorseFiltr-theTriplesInRestrictionOfSummondsProof}, where the proplematic area is marked). So we go through intermediate triples
+	This does not follow immediately, as the inclusion $(\qp{C},\qp{B},\qp{A})\hookrightarrow (C_k,B_k,A_k)$ is not a map of triples. This can be seen as there are elements in $L_q\setminus N_p$ that do lie in $\qp{A}$ but not in $A_k$ (Compare Figure \ref{fig:MorseFiltr-theTriplesInRestrictionOfSummondsProof}, where the problematic area is marked). So we go through intermediate triples
 		\begin{align*}
 			T_q &\coloneq \big(N_q \cup N^{k-1},\; L_q \cup N^{k-1},\; L^{k-1}\cup (L_q \setminus N^{k-1})\big)\,,\\
 			W   &\coloneq \big(N_q\cup N^{k-1},\; L_q\cup N^{k-1},\;
-						       L_p\cup \bigcup_{p'\in \Crit_{k-1}\setminus\{p\}}N_{p'}\cup (L_q\setminus N^{k-1})\big)\,,
+						       L_p\cup \bigcup_{p'\in \Crit_{k-1}(f)\setminus\{p\}}N_{p'}\cup (L_q\setminus N^{k-1})\big)\,,
 		\end{align*}
 	and get the maps of triples (all induced by the inclusions)
 	\begin{equation*}
 		(C_k,B_k,A_k)\xleftarrow{\ \iota_1\ }T_q \xrightarrow{\ \iota_2 \ } W \xleftarrow{ \ \iota_3 \ }(\qp{C},\qp{B},\qp{A})
 	\end{equation*}
-	In the quotient of the first two summands of the triples, the maps induce 
-	$i_q$, $\id_{N_q/ L_q}$ and $ \id_{N_q/ L_q}$. In the quotients of the second and third summands of the triples the three maps induce the maps
+	In the quotient of the first two entries of the triples, the maps induce 
+	$i_q$, $\id_{N_q/ L_q}$ and $ \id_{N_q/ L_q}$. In the quotients of the second and third entries of the triples the three maps induce the maps
 	$\id_{N^{k-1}/L^{k-1}}$, $c_p$ and $\id_{N_p/L_p}$. 
-	Here we always identified the quotiends of the second by the third summands of the triples with $N^{k-1}/L^{k-1}$ 
-	respectifely with $N_p/L_p$ via the inclusion as in Lemma \ref{lem:morseFilt-globalTriple} (iii). Now naturality of the triple connecting homomorphism gives
+	Here we always identified the quotients of the second by the third summands of the triples with $N^{k-1}/L^{k-1}$ 
+	respectively with $N_p/L_p$ via the inclusion as in Lemma \ref{lem:morseFilt-globalTriple} (iii). Now naturality of the triple connecting homomorphism gives
 	\begin{equation*}
 		\delta_{triple}^{T_q}=i_q^* \circ \delta^{(C_k,B_k,A_k)}_{triple},\qquad
 		\delta_{triple}^{T_q} \circ c_p^*=\delta_{triple}^{W}\,,\qquad
@@ -199,7 +186,7 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 	Now by definition (compare Corollary \ref{cor:morseFilt-summandsAndFactorsOfMorphisms}), and the calculations of Remark \ref{rem:MorseFiltr-ProductStruktureOfKIPk} we calculate
 	\begin{align*}
 		(\Delta^{k-1})^{q}_p
-		&=\pcomp{pr_q}circ \Delta^{k-1}\circ \pcomp{i_p}\\
+		&=\pcomp{pr_q}\circ \Delta^{k-1}\circ \pcomp{i_p}\\
 		&= \pcomp{i_q^*}\circ \pcomp{\left(b\circ \delta^{(C_k,B_k,A_k)}_{triple}\right)} \circ \pcomp{c^*_p}\\
 		&=\pcomp{b}\circ \pcomp{i_q^*}\circ \pcomp{ \delta^{(C_k,B_k,A_k)}_{triple}} \circ \pcomp{c^*_p}\\
 		&=\pcomp{b}\circ \pcomp{\delta_{triple}^{T_q}} \circ \pcomp{c^*_p}\\
@@ -209,11 +196,18 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 	The global statement is just the calculation (again with Corollary \ref{cor:morseFilt-summandsAndFactorsOfMorphisms} and  Remark \ref{rem:MorseFiltr-ProductStruktureOfKIPk}): 
 	\begin{align*}
 			 \Delta^{k-1}
-			 &=\sum_p\left(\sum_q \left(\pcomp{i_q} \circ \pcomp{(\Delta^{k-1})^{q}_p}\right)\pcomp{pr_p}\right)\\
-			 &=\sum_p\left(\sum_q \left(\pcomp{c^*_q} \circ \pcomp{(\Delta^{k-1})^{q}_p}\right)\pcomp{i^*_p}\right)\\
+			 &=\sum_p\left(\sum_q \left(\pcomp{i_q} \circ \pcomp{(\Delta^{k-1})^{q}_p}\right)\circ\pcomp{pr_p}\right)\\
+			 &=\sum_p\left(\sum_q \left(\pcomp{c^*_q} \circ \pcomp{(\Delta^{k-1})^{q}_p}\right)\circ\pcomp{i^*_p}\right)\\
 			 &=\sum_p \sum_q \pcomp{ \left(c^*_q\circ \left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right) \circ i^*_p\right)}
 	\end{align*}
 \end{proof}
+
+
+
+
+
+
+
 
  \begin{comment}
 \begin{definition}[Definitions and Setup]\label{def:morseFilt-setupCommutingDiff}
@@ -420,26 +414,34 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 \begin{figure}
 	\includegraphics[width=0.49\textwidth]{text/images/TauAndRho.jpg}
 	\includegraphics[width=0.49\textwidth]{text/images/theMapGinQ.jpg}
-	\caption{The map $\tau$ and $\rho$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (a) is shown on the left and the map $G$ from (c) is shown on the right.}
+	\caption{The maps $\tau$ and $\rho$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (a) and (b) is shown on the left and the map $G$ from (c) is shown on the right.}
 \end{figure}
 
 \begin{lemma}\label{lem:morseFilt-flowTimeAndProjectionToLevelSets}
 	Let $\ind_q(f)\geq1$.
 	\begin{enumerate}[(a)]
-		\item For $x\in D_q\setminus \{q\}$ there is a unique $\tau(x)\geq 0$ with $\ell(\phi_{\tau(x)}(x))=c$. The resulting map $\tau:D_q\setminus \{q\}\to [0,\infty)$ is smooth, $\tau^{-1}(0)=S(q\to)$, $\tau(\phi_s(x))=\tau(x)-s$, $\restr{\diff \tau}{x}(-\grad_x(f))=-1$ and $\tau(x)\to \infty$ for $x\to q$. We set $\tau(q)=\infty$. 
+		\item For $x\in D_q\setminus \{q\}$ there is a unique $\tau(x)\geq 0$ with $\ell(\phi_{\tau(x)}(x))=c$. The resulting map $\tau:D_q\setminus \{q\}\to [0,\infty)$ is smooth, $\tau^{-1}(0)=S(q\to)$, $\tau(\phi_s(x))=\tau(x)-s$ for $s\leq \tau(x)$, $\restr{\diff \tau}{x}(-\grad_x(f))=-1$ and $\tau(x)\to \infty$ for $x\to q$. We set $\tau(q)=\infty$. 
 		\item The map $\rho: D_q\setminus \{q\}\to S(q\to),~\rho(x)\coloneq \phi_{\tau(x)}(x)$ is a smooth retraction with $\rho\circ \phi_s=\rho$. In particular, $\restr{\diff \rho}{x}(\grad_x(f))=0$ and for $y\in S(q\to),~w\in T_y(S(q\to))$ and $s\geq 0$:
 		 \begin{equation*}
 			\diff \rho \big(\restr{\diff \phi_{-s}}{y}w\big)=w,\quad \diff \tau \big(\restr{\diff \phi_{-s}}{y}w\big)=0\,.
 		\end{equation*}
-		\item $S(q\to)$ is a closed submanifold of $W(q\to)$ of dimension $\ind_q-1$. There are homeomorphisms $g_q:S^{\ind_q} \to D_q /S(q\to) $ with $g_q(S)=[S(q\to)]$ and a constant $T_q\geq 0$ such that, with the open neighbourhood 
+		\item $S(q\to)$ is a closed submanifold of $W(q\to)$ of dimension $\ind_q-1$. There are homeomorphisms $g_q:S^{\ind_q(f)} \to D_q /S(q\to) $ with $g_q(S)=[S(q\to)]$ ($S$ denotes the south pole of $S^{\ind_q(f)}$) and a constant $T_q\geq 0$ such that, with the open neighbourhood 
 		\begin{equation*}
 			W_q\coloneq \{x\in D_q \mid \tau(x)>T_q\}\ni q
-		\end{equation*} of $q$, the map $g_q$ restricts to an orientation preserving diffeomorphism from $U_q\coloneq g_q^{-1}(W_q)$ onto $W_q$. 
+		\end{equation*} of $q$, the maps $g_q$ restrict to a orientation preserving diffeomorphisms from $g_q^{-1}(W_q)$ onto $W_q$. 
 	\end{enumerate}
-\end{lemma}\todo{Bild}
+\end{lemma}
+
+
+
+
+
+
+
+
 
 \begin{proof}
-(a) Every flow line in $W(q\to)\setminus \{q\}$ has to end in a critical point of index $<k$, where $\ell\leq k-1$. Thereby the flow line needs to pass through $\ell^{-1}(c)$ which is between $k-1$ and $k$. Since $\ell$ strictly decreases along flow lines (ouside of critical points), the flow line passes through $\ell^{-1}(c)$ exactly once.
+(a) Every flow line in $W(q\to)\setminus \{q\}$ has to end in a critical point of index $<k$, where $\ell\leq k-1$. Thereby the flow line needs to pass through $\ell^{-1}(c)$ which is between $k-1$ and $k$. Since $\ell$ strictly decreases along flow lines (outside of critical points), the flow line passes through $\ell^{-1}(c)$ exactly once.
  
 The smoothness follows from the implicit function theorem applied to $G(x,t)\coloneq \ell(\phi_t(x))-c$, since $\partial_t G(x,t)=\diff \ell (-\grad(f))\neq 0$ (by definition of $\ell$). Differentiating $\tau(\phi_s(x))=\tau(x)-s$ in $s=0$ gives $\diff \tau (-\grad(f))=-1$. Finally assume that $x_n\to q$ whilst $\tau(x_n)\leq T$ for some $T>0$. Then we can pass to a subsequence such that $\tau(x_n)\to t$ for $t\leq T$. In this subsequence we then have that $\lim_{n\to \infty}\ell(\phi_{\tau(x_n)}(x_n))=\ell(\phi_t(q))=k$ contradicting $\ell\big(\phi_{\tau(x_n)}(x_n)\big)=c<k$ for all $n\in \N$. 
 
@@ -447,26 +449,26 @@ The smoothness follows from the implicit function theorem applied to $G(x,t)\col
 
 (c) $\grad(f)$ is tangent to $W(q\to)$ (meaning that it is contained in the tangent bundle of $W(q\to)$ as a subbundle of $TM$) and non-zero away from $q$. Hence, $c$ is a regular value of $\restr{\ell}{W(q\to)}$, ($\diff \restr{\ell}{W(q\to)} (\grad(f))$ is nonzero outside of critical points) hence $S(q\to)$ is a submanifold of $W(q\to)$.
 
-Let $\psi=(\psi_s,\psi_u)$ be a refined Morse chart around $q$ such that the unstable coordinates correspond to a positively oriented basis of $T^u_qM=T_qW(q\to)$. Assume the domain to be small enough such that $\ell=f+\mathrm{const}$, and hence, we have a refinde morse function for $ell$ aswell.
+Let $\psi=(\psi_s,\psi_u)$ be a refined Morse chart around $q$ such that the unstable coordinates correspond to a positively oriented basis of $T^u_qM=T_qW(q\to)$. Assume the domain to be small enough such that $\ell=f+\mathrm{const}$, and hence, we have a refinde Morse chart for $\ell$ as well.
 Here, $\psi_u$ denotes $\pi_u\circ \psi$ where $\pi_u$ projects to the unstable coordinates (and $\pi_s$ is defined analogously). 
-By Lemma \ref{lem:morse-localUnStableManifoldTheorem} the unstable manifold is, in these coordinates the graph of a smooth function $g$ with $g(0)=0$, that is Lipschitz with Lipschitz constant less than one. (This $g$ does not denote the Riemannian metric, which doesnt appear by name in this proof.)
+By Lemma \ref{lem:morse-localUnStableManifoldTheorem} the unstable manifold is, in these coordinates the graph of a smooth function $g$ with $g(0)=0$, that is Lipschitz with Lipschitz constant less than one. (This $g$ does not denote the Riemannian metric, which does not appear by name in this proof.)
 Hence, $\psi_u$ restricts to a diffeomorphism from a neighbourhood $O$ of $q$ in $W(q\to)$ onto an open ball around $0$ and $\norm{\psi(x)}\leq \sqrt{2}\norm{\psi_u(x)}$ on $O$ 
-(The latter is deduced from the lipschitz constant of $g$  being less than or equal to one). Write $u(t)\coloneq \psi_u(\phi_t(x))$ for $x\in O$ (and $t$ small enough such that $\phi_t(x)\in O$) and denote pullback of the gradient via the chart $\psi$ by $X\coloneq -q_{\psi}\circ \grad(f)\circ \psi^{-1}$, where $q_\psi$ denotes the coordinate map on the tangent bundle induced by the frame $\partial_i$ (which comes from the morse chart. Compare Definition \ref{def:morse-jacobeanOfTheGradient}). 
+(The latter is deduced from the Lipschitz constant of $g$  being less than or equal to one). Write $u(t)\coloneq \psi_u(\phi_t(x))$ for $x\in O$ (and $t$ small enough such that $\phi_t(x)\in O$) and denote the pullback of the gradient via the chart $\psi$ by $X\coloneq -q_{\psi}\circ \grad(f)\circ \psi^{-1}$, where $q_\psi$ denotes the coordinate map on the tangent bundle induced by the frame $\partial_i$ (which comes from the Morse chart as in Definition \ref{def:morse-jacobeanOfTheGradient}). 
 By Lemma \ref{lem:morse-jabobianOfTheGradient} together with Remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart} we know that $\restr{\diff X}{0}=J(\grad(f))_{\psi}(0)$ is diagonal. Now we define 
 \begin{equation*}
-	Y:\R^{\ind_q}\supseteq B \to \R^{\ind_q}\,,\quad v\mapsto Y(v)\coloneq \pi_u \circ (X_{g(v),v})
-\end{equation*} and Taylor-expand said function in the origin. By the chain rule and splitting of the tanget space at the origin we get that $Y(v)=\Lambda v+R(v)$ with $\Lambda=\diag(2\mu_1,\dots ,2\mu_{\ind_q})$ and $\norm{R(v)}=o(\norm{v})$.
+	Y:\R^{\ind_q(f)}\supseteq B \to \R^{\ind_q(f)}\,,\quad v\mapsto Y(v)\coloneq \pi_u \circ (X_{g(v),v})
+\end{equation*} and Taylor-expand said function in the origin. By the chain rule and splitting of the tangent space at the origin we get that $Y(v)=\Lambda v+R(v)$ with $\Lambda=\diag(2\mu_1^{-1},\dots ,2\mu_{\ind_q(f)}^{-1})$ and $\norm{R(v)}=o(\norm{v})$.
  Now \begin{equation*}
 	\frac{\diff}{\diff t} (u(t))=\pi_u \circ  q_\psi\circ \frac{\diff}{\diff t} \phi_t(x)=\pi_u \circ q_\psi \circ -\grad_{\phi_t(x)}(f)=Y(u(t))\,.
-\end{equation*} Thus, with Cauchy-Schwarz we can calculate that for $v$ close enough to zero:
+\end{equation*} Thus, with Cauchy-Schwarz we can calculate that for $u(t)$ close enough to zero:
 
 \begin{equation*}
-	\frac{\diff}{\diff t}\frac12\norm{u(t)}^2=\big\langle u(t),\Lambda u(t)\big\rangle\underbrace{+\big\langle u(t),R(u(t))\big\rangle}_{\geq -\norm{u(t)}\cdot \underbrace{\norm{R(u(t))}}_{\leq \mu_{min}\norm{u(t)}}}\geq 2\mu_{\min}\norm{u(t)}^2-\mu_{\min}\norm{u(t)}^2>0\,.
+	\frac{\diff}{\diff t}\frac12\norm{u(t)}^2=\big\langle u(t),\Lambda u(t)\big\rangle\underbrace{+\big\langle u(t),R(u(t))\big\rangle}_{\geq -\norm{u(t)}\cdot \underbrace{\norm{R(u(t))}}_{\leq \mu_{\min}\norm{u(t)}}}\geq 2\mu_{\min}\norm{u(t)}^2-\mu_{\min}\norm{u(t)}^2>0\,.
 \end{equation*} 
 Now choose $r$ small enough such that the estimate holds and the ball $B_r(0)\subseteq \psi_u(O)$, and $\ell>c$ on $E_r\coloneq (\restr{\psi_u}{O})^{-1}(B_r(0))$. Then:
 \begin{enumerate}[(i)]
-	\item For $y\in \partial E_r$ and $t>0$ we have $\phi_{-t}(y)\in \inti(E_r)$, since $\psi_u(\phi_{-t}(y))$ strictly decreases in $t$, by the estimate above.
-	\item Every flow line in  $D_q\setminus \{q\}$ meets $\partial E_r$ exactly once: It meets the boundary at least once, as it starts in $q\in \inti(E_r)$ and ends in $S(q\to)$ which is disjoint from $E_r$. If a flow line met the boundary at multiple times, there would be a time $t_0$ where the flow line reenters $E_r$, which forces the $t$ differential of said flow line in the chart $\psi_u$ to be less than or equal to $0$ (the norm needs to be non-increasing), which contradicts the estimate above.
+	\item For $y\in \partial E_r$ and $t>0$ we have $\phi_{-t}(y)\in \inti(E_r)$, since $\norm{\psi_u(\phi_{-t}(y))}$ strictly decreases in $t$, by the estimate above.
+	\item Every flow line in  $D_q\setminus \{q\}$ meets $\partial E_r$ exactly once: It meets the boundary at least once, as it starts in $q\in \inti(E_r)$ and ends in $S(q\to)$ which is disjoint from $E_r$. If a flow line met the boundary multiple times, there would be a time $t_0$ where the flow line reenters $E_r$, which forces the $t$ differential of said flow line in the chart $\psi_u$ to be less than or equal to $0$ (the norm needs to be non-increasing), which contradicts the estimate above.
 \end{enumerate}
 
 Now we come to the homeomorphism: By (ii), the map 
@@ -474,20 +476,28 @@ Now we come to the homeomorphism: By (ii), the map
 	\Theta:\{(y,s)\mid y\in \partial E_r, 0\leq s \leq \tau(y)\}\to D_q\setminus \inti(E_r)\,,\quad \Theta(y,s)\coloneq \phi_s(y)
 \end{equation*}  is a continuous bijection from a compact set into a Hausdorff space and hence a homeomorphism. Now we define for the unit ball $D_1$:
 \begin{align*}
-	G:D_q\to D_1\subseteq \R^{\ind_q}\,, \quad 
+	G:D_q\to D_1\subseteq \R^{\ind_q(f)}\,, \quad 
 	\begin{cases}
 		G(x)\coloneq \frac{1}{2r}\psi_u(x) & \text{ for }x\in E_r,\\
 		G(\phi_s(y))\coloneq \left(\frac12 + \frac{s}{2 \tau(y)}\right) \frac{\psi_u(y)}{r}&\text{ for } y\in \partial E_r,~ 0\leq s\leq \tau(y)\,.
 	\end{cases}
 \end{align*}
-Both formulas define something continuous (even smooth on their domain) and agree on $\partial E_r$. Hence $G$ is continuous. Furthermore, $G$ is bijective and the domain is compact, whilst the image is Hausdorff, giving us a homeomorphism that maps $S(q)$ onto $\partial D_1$. Now let $\overline{\pi_S}:S^{\ind_q}\to \overline{\R^{\ind_q}}$ denote the function from Definition \ref{def:orient-fromRelaSpaceToTheSphere} and with this define 
+Both formulas define something continuous (even smooth on their domain) and agree on $\partial E_r$. Hence $G$ is continuous. Furthermore, $G$ is bijective and the domain is compact, whilst the image is Hausdorff, giving us a homeomorphism that maps $S(q\to)$ onto $\partial D_1$. Now let $\overline{\pi_S}:S^{\ind_q(f)}\to \overline{\R^{\ind_q(f)}}$ denote the function from Definition \ref{def:orient-fromRelaSpaceToTheSphere} and with this define 
 \begin{equation*}
-	g_q^{-1}\coloneq \overline{\pi_S^{-1}}(\frac{G}{1-\norm{G}}): D_q\big/S(q\to) \to S^{\ind_q}
-	\quad \text{ where $\frac{x}{0}\coloneq \infty$. for $x\in \R$}
+	g_q^{-1}\coloneq \overline{\pi_S^{-1}}\circ (\frac{G}{1-\norm{G}}): D_q\big/S(q\to) \to S^{\ind_q(f)}
+	\quad \text{ where $\frac{x}{0}\coloneq \infty$ for $x\in \R^{\ind_q(f)}$}
 \end{equation*} 
 
-Now only the statement about the orientation preservation of $g_q$ at a neighbourhood of $q$ is missing: Define $T_q\coloneq \max_{\partial E_r}\tau$. If $\tau(x)>T_q$ and $x\neq q$, let $y$ be the point, where the flow line through $x$ passes through the boundary $\partial E_r$. Then $x=\phi_{-t}(y)$ with $t=\tau(x)-\tau(y)>0$ and thereby $x\in \inti(E_r)$ by (i). Hence, $W_q\subseteq \inti (E_r)$ and in said interior of $E_r$ $G$ is a diffeomorphism that is orientation preserving at $q$ by the definition of $\psi_u$ and by Lemma \ref{lem:orient-computingSignInCharts} we know that the sign of the determinant of a diffeomorphism of oriented manifolds is computed by a smooth procedure, and thereby it is locally constant, making $G$ orientation preserving on the whole $\inti(E_r)$. The map $\overline{\pi_S^{-1}}$ is orientation preserving: This follows from the orientation of $S^{\ind_q}$ by Remark \ref{conv:orient-orientationOfTheSphere}. Furthermore, the stretching $v\mapsto \frac{v}{1-\norm{v}}$ is orientation preserving where $D_1$ is oriented as a subspace of $\R^{\ind_q}$(this can be shown by looking at the sign of the determinant of its Jacobian). Hence the whole composition $g_q^{-1}$ is orientation preserving and thereby also $g_q$ is.
+Now only the statement about the orientation preservation of $g_q$ at a neighbourhood of $q$ is missing: Define $T_q\coloneq \max_{\partial E_r}\tau$. If $\tau(x)>T_q$ and $x\neq q$, let $y$ be the point, where the flow line through $x$ passes through the boundary $\partial E_r$. Then $x=\phi_{-t}(y)$ with $t=\tau(x)-\tau(y)>0$ and thereby $x\in \inti(E_r)$ by (i). Hence, $W_q\subseteq \inti (E_r)$ and in said interior of $E_r$ $G$ is a diffeomorphism that is orientation preserving at $q$ by the definition of $\psi_u$ and by Lemma \ref{lem:orient-computingSignInCharts} we know that the sign of the determinant of a diffeomorphism of oriented manifolds is computed by a smooth procedure, and thereby it is locally constant, making $G$ orientation preserving on the whole $\inti(E_r)$. The map $\overline{\pi_S^{-1}}$ is orientation preserving: This follows from the orientation of $S^{\ind_q(f)}$ by Remark \ref{conv:orient-orientationOfTheSphere}. Furthermore, the stretching $v\mapsto \frac{v}{1-\norm{v}}$ is orientation preserving where $D_1$ is oriented as a subspace of $\R^{\ind_q(f)}$(this can be shown by looking at the sign of the determinant of its Jacobian). Hence the whole composition $g_q^{-1}$ is orientation preserving and thereby also $g_q$ is.
 \end{proof}
+
+
+
+
+
+
+
+
 \begin{figure}
 	\centering
 	\includegraphics[width=0.6\textwidth]{text/images/InduceOrientationByLinearAndDiffeo.jpg}
@@ -514,14 +524,14 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 			\sign \det(\restr{\diff \xi}{g^{-1}(y)})=\sign \det (\restr{\diff h}{y})\,.
 		\end{equation*}
 	\end{enumerate}
-	Hence by the Single Regular Preimage Lemma \ref{lem:orient-singleRegularPreimage} applied to $\xi^*$ we can calculate
+	Hence by the Single Regular Preimage Lemma \ref{lem:orient-singleRegularPreimage} applied to $\xi$ we can calculate
 	\begin{equation*}
 		g^*h^*(\beta_V)=\xi^*(\beta_n)=\sign \det \left(\restr{\diff h}{y}\right)\cdot \beta_n\,.
 	\end{equation*} Finally we can apply $(g^{-1})^*$ from the left to finish the proof.
 \end{proof}
-\begin{corollary}
+\begin{corollary}\label{cor:morseFiltr-orientationClassOfADisk}
 	Let $g,g':S^n \to \Sigma /\partial \Sigma$ both satisfy the conditions of Lemma \ref{lem:morseFiltr-orientationClassOfADisk} with respect to $U,U'$, and assume 
-	$g(U) \cap g(U')\neq \emptyset$. Then $(g^{-1})^*(\beta_n)=({g'}^{-1})^*(\beta_n)$. Hence, $o_\Sigma$ does only depend on the orientation of $\Sigma\setminus \partial \Sigma$. 
+	$g(U) \cap g'(U')\neq \emptyset$. Then $(g^{-1})^*(\beta_n)=({g'}^{-1})^*(\beta_n)$. Hence, $o_\Sigma$ depends only on the orientation of $\Sigma\setminus \partial \Sigma$. 
 \end{corollary}
 \begin{proof}
 	Let $y\in g(U)\cap g'(U')$ and let $V=\R^n$. Define $h \coloneq \overline{\pi_S} \circ {g'}^{-1}\;:\Sigma / \partial \Sigma\to \overline{\R^n}$ and $z\coloneq h(y)$. Obviously $h^{-1}(z)=\{y\}$ and $h$ is $C^1$ near $y$ with orientation preserving differential. Then Lemma \ref{lem:morseFiltr-orientationClassOfADisk} gives us 
@@ -529,41 +539,66 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 		({g'}^{-1})^*(\underbrace{\beta_n}_{\overline{\pi_S}^*(\beta_V)})=h^*(\beta_V)=o_{\Sigma}^{\mathrm{w.r.t.} g}=(g^{-1})^*(\beta_n)\,.\qedhere
 	\end{equation*}
 \end{proof}
- \begin{remark}[Canonical Generators]\label{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon}
-	Let $\psi$ and $\tilde{\psi}$ be two refined oriented morse charts and $\epsilon,\tilde{\epsilon}>0$ such that the boxes
+
+
+
+
+
+
+
+
+
+
+\begin{remark}[Canonical Generators]\label{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon}
+	Let $\psi$ and $\tilde{\psi}$ be two refined oriented Morse charts and $\epsilon,\tilde{\epsilon}>0$ such that the boxes
 	\begin{align*}
 		(N_q,L_q)&=(\psi^{-1}(D^s_\epsilon \times D^u_\epsilon)\,,\, \psi^{-1}(D^s_\epsilon \times \partial D^u_\epsilon))\quad \text{and}\\
-		(\tilde{N_q},\tilde{L_q})&=(\tilde{\psi^{-1}}(D^s_{\tilde{\epsilon}} \times D^u_{\tilde{\epsilon}})\,,\, \tilde{\psi}^{-1}(D^s_{\tilde{\epsilon}} \times \partial D^u_{\tilde{\epsilon}}))\\
-	\end{align*} are index pairs. Let furthermore 
+		(\tilde{N_q},\tilde{L_q})&=(\tilde{\psi}^{-1}(D^s_{\tilde{\epsilon}} \times D^u_{\tilde{\epsilon}})\,,\, \tilde{\psi}^{-1}(D^s_{\tilde{\epsilon}} \times \partial D^u_{\tilde{\epsilon}}))\\
+	\end{align*} are index pairs, and $W(q\to)\cap N_q$ resp. $W(q\to)\cap\tilde N_q$ is the graph of a $C^1$-function over the unstable coordinates. Let furthermore 
 	\begin{align*}
 		\kappa_q\coloneq&  \restr{\diff \psi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u \circ \psi	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\quad \text{and}\\
-		\tilde{\kappa}_q\coloneq & \restr{\diff \tilde{\psi}^{-1}}{0}\circ R_0\circ \tilde{s}\circ \mathrm{pr}_u \circ \tilde{\psi}	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\,,
-	\end{align*} such that $\alpha_q^{(N_q,L_q)}\coloneq \kappa_q^*(\beta_{T^u_qM})$ is a generator of $\rK^{-\ind(q)}(N_q,L_q)$ and 
-	$\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)}\coloneq \tilde{\kappa}_q^*(\beta_{T^u_qM})$ is a generator of $\rK^{-\ind(q)}(\tilde{N}_q,\tilde{L}_q)$. Then the induced elements $(\alpha_q^{(N_q,L_q)})_{\#}$ and $(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}$ agree. 
+		\tilde{\kappa}_q\coloneq & \restr{\diff \tilde{\psi}^{-1}}{0}\circ R_0\circ \tilde{s}\circ \mathrm{pr}_u \circ \tilde{\psi}	\,:\,(\tilde{\psi}^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\tilde{\psi}^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\,,
+	\end{align*} such that $\alpha_q^{(N_q,L_q)}\coloneq \kappa_q^*(\beta_{T^u_qM})$ is a generator of $K^{-\ind(q)}(N_q,L_q)$ and 
+	$\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)}\coloneq \tilde{\kappa}_q^*(\beta_{T^u_qM})$ is a generator of $K^{-\ind(q)}(\tilde{N}_q,\tilde{L}_q)$. Then the induced elements $(\alpha_q^{(N_q,L_q)})_{\#}$ and $(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}$ agree. 
  \end{remark}
  \begin{proof}
-	We start by assumeing $\epsilon$ small enough such that in the box $\psi(N_q)$, the image of the unstable manifold $\psi(W(q\to)\cap N_q)$ is the graph of a $C^1$-function $f: D^u_\epsilon\to D^s_\epsilon$. (If $\epsilon$ from the Remark was to big we defined a third index pair in this step. We will later show that the inuced generator of this one agrees with all other.) Now we define $\Sigma \coloneq f(D^u_\epsilon)$ to be oriented, via $T_q\Sigma=T^u_qM$. Let $\partial \Sigma \coloneq \Sigma \cap L_q$. Now let $j:(\Sigma,\partial \Sigma)\to (N_q,L_q)$ be the inclusion. Then we can apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} to the two maps:
+	We start by assuming $\epsilon$ small enough such that in the box $\psi(N_q)$, the image of the unstable manifold $\psi(W(q\to)\cap N_q)$ is the graph of a $C^1$-function $\eta: D^u_\epsilon\to D^s_\epsilon$.  Now we define $\Sigma \coloneq \psi^{-1}(\{(\eta(v),v)\mid v\in D^u_\epsilon\})$ to be oriented, via $T_q\Sigma=T^u_qM$. Let $\partial \Sigma \coloneq \Sigma \cap L_q$, $h$ denote the homotopy equivalence $h\colon N_q/L_q\to\tilde N_q/\tilde L_q$ from Theorem $thm:morseFiltr-homotopyEquivalenceOfIndexPairs$ and let $j:(\Sigma,\partial \Sigma)\to (N_q,L_q)$ be the inclusion. Then we can apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} to the two maps:
 	\begin{equation*}
     	\kappa_q\circ j\,,\quad \tilde{\kappa}_q\circ h\circ j\;:\;\Sigma/\partial\Sigma\to\overline{T^u_qM}\,.
 	\end{equation*}
 
 	\begin{itemize}
-		\item Restricted to $\Sigma$ the map $pr_u\circ \psi$ is injective with $f(q)=0$. Furthermore, one calculates that $\restr{\diff(\kappa_q\circ j)}{q}=\tfrac{1}{\epsilon}\Idm_{T^u_qM}$.
-		\item $\Sigma$ lies in $W^u(q)$, which is flow invariant, and on $\Sigma$ the map $h$ is either the
+		\item Restricted to $\Sigma$ the map $pr_u\circ \psi$ is injective with $pr_u\circ \psi(q)=0$. Furthermore, one calculates that $\restr{\diff(\kappa_q\circ j)}{q}=\tfrac{1}{\epsilon}\Idm_{T^u_qM}$.
+		\item $\Sigma$ lies in $W(q\to)$, which is flow invariant, and on $\Sigma$ the map $h$ is either the
     flow $\phi_{3t}$ or the collapse. For $\tilde{\epsilon}$ small, $W^u(q)\cap \tilde{N}_q$ is the graph of the local
     unstable manifold in the chart $\tilde{\psi}$, so $\mathrm{pr}_u\circ\tilde{\psi}$ vanishes on it only at $q$.
     Since $\phi_{3t}(x)=q$ if and only if $x=q$, we get $(\tilde{\kappa}_q\circ h\circ j)^{-1}(0)=\{q\}$.
     Near $q$ we have $h=\phi_{3t}$, hence
     $\restr{\diff(\tilde{\kappa}_q\circ h\circ j)}{q}=\tfrac{1}{\tilde{\epsilon}}\,\restr{\diff(\phi_{3t})_q}{T^u_qM}$.
     This has positive determinant, as $\tau\mapsto \restr{\diff(\phi_{3\tau t})_q}{T^u_qM}$, $\tau\in[0,1]$,
-    is a path in $\mathrm{GL}(T^u_qM)$ starting at $\Idm$.
+    is a path in $\GL(T^u_qM)$ starting at $\Idm$.
 	\end{itemize}
 	Thereby the Lemma \ref{lem:morseFiltr-orientationClassOfADisk} gives us 
 	\begin{equation*}
-		j^*\circ \kappa_q^*(\beta_{T^u_qM})=(\kappa_q\circ j)^*(\beta_{T^u_qM})=o_\sigma=(\tilde{\kappa}_q\circ h\circ j)(\beta_{T^u_qM})=j^*\circ h^*\circ \tilde{\kappa}_q^(\beta_{T^u_qM})
+		j^*\circ \kappa_q^*(\beta_{T^u_qM})=(\kappa_q\circ j)^*(\beta_{T^u_qM})=o_\Sigma=(\tilde{\kappa}_q\circ h\circ j)^*(\beta_{T^u_qM})=j^*\circ h^*\circ \tilde{\kappa}_q^*(\beta_{T^u_qM})
 	\end{equation*}
-	Now $j^*$ is an isomorphism, as it sends the generator $\beta_{T^u_qM}$ to a generator $o_\sigma$, letting us apply its inverse to conclude that $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})= h^*\circ \tilde{\kappa}_q^(\beta_{T^u_qM})=h^*(\alpha_q^{(\tilde{N}_q,\tilde{L}_q)})$. Now two induced elements in a canonical isomorphism class agree, if for any group, the corresponding element agrees. Hence, $(\alpha_q^{(N_q,L_q)})_{\#}=(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}\,.$
+	Now $j^*$ is an isomorphism, as it sends the generator $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})$ to a generator $o_\Sigma$, letting us apply its inverse to conclude that $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})= h^*\circ \tilde{\kappa}_q^*(\beta_{T^u_qM})=h^*(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})$. Now two induced elements in a canonical isomorphism class agree if for any group, the corresponding element agrees. Hence, $(\alpha_q^{(N_q,L_q)})_{\#}=(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}\,.$
  \end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\todo{hier der nächste ist schon in claude aber noch nicht bearbeitet}
+
 
 
 
@@ -582,7 +617,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 	\begin{equation*}
 		g_j\coloneq \overline{\chi_j^{-1}}\circ \overline{r_\delta}\circ \overline{\pi_S}:
 		S^n \to V_j/\partial V_j\,.
-	\end{equation*}($\overline{r_\delta}:\overline{R^n}\to D_\delta /\partial D_\delta$ denotes the map that is induced by the schrinking $r_\delta$ of $\R^n$ to the open disc $D_\delta$). Near the north pole $g_j$ is an orientation preserving diffeomorphism, so $o_{V_j}\coloneq (g_j^{-1})^*(\beta_n)$ is defined and by Corollary \ref{lem:morseFiltr-orientationClassOfADisk}, depends only on the orientation of $V_j$.
+	\end{equation*}($\overline{r_\delta}:\overline{R^n}\to D_\delta /\partial D_\delta$ denotes the map that is induced by the schrinking $r_\delta$ of $\R^n$ to the open disc $D_\delta$). Near the north pole $g_j$ is an orientation preserving diffeomorphism, so $o_{V_j}\coloneq (g_j^{-1})^*(\beta_n)$ is defined and by Corollary \ref{cor:morseFiltr-orientationClassOfADisk}, depends only on the orientation of $V_j$.
 	
 	Now for any oriented vector space $W$ we define 
     \begin{equation*}
@@ -591,6 +626,12 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
     \end{equation*}. This map is orientation preserving, as $\overline{\kappa_V^{-1}}$ and $g_j^{-1}$ are and in this setup, we can apply the Lemma \ref{lem:morseFiltr-orientationClassOfADisk} above with $h^{-1}(0)=\{x_j\}$ to conclude that $h^*_j(\beta_V)=o_{V_j}=(g_j^{-1})^*(\beta_n)$.(It is easy to see that $h_j$ is locally a diffeomorphism and $h$ has an invertable differential in the origin.) \todo{ Bildchen?}
 	Just as a reminder i want to emphasis the case $k=1$. Then $S(q\to)$ is a collection of points and hence, the $V_j$ are points. Their orientation is an assignement of a sign, that equals the orientation of $T^u_pM$ (which is just a sign aswell) 
 \end{definition}
+
+
+
+
+
+
 
 
 \begin{comment}
@@ -716,7 +757,7 @@ Now we apply Step 1 to the two charts $\chi=\psi$ and $\chi=\tilde{\psi}$ with $
 	c_1^*\circ \kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})=\kappa_q^*(\beta_{T^u_qM})=\alpha_q^{(N_\psi,L_\psi)}\,.
 \end{equation*}
 
-But the canonical generators are compatible with the maps $c$ and $c_1^*$ is an isomorphism, we know that $\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}$ is the unique element with $c_1^*(\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})})=\alpha_q^{(N_{{\psi}},L_{{\psi}})}$. Thereby 
+But the canonical generators are compatible with the maps $c$ and $c_1^*$ is an isomorphism, we know that $\tilde{\alpha}_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}$ is the unique element with $c_1^*(\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})})=\alpha_q^{(N_{{\psi}},L_{{\psi}})}$. Thereby 
 \begin{equation*}
 	\kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})=\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}\,.
 \end{equation*}
@@ -975,7 +1016,7 @@ This lets us compute:
 	and hence $e_n=(-1)^n$.
 \end{proof}
 \begin{lemma}\label{lem:morseFiltr-contributionOfASigleFlowLine}
-	Let $n\coloneq \ind_p\geq 1$, $V_j\subseteq S(q\to)$ an oriented transversal disk arround $x_j$ as in Remark \ref{def:morseFiltr-defiunitionVj}, $x_j\in W(q\to p)$ and denote the flow line through $x_j$ by $\gamma_j\in \mathcal{M}(q\to p)$. Let $l_j:S(q\to)\to V_j/\partial V_j$ be the collaps and $\delta$ be the connecting homomorphism of the pair $(D_q,S(q\to))$. Then 
+	Let $n\coloneq \ind_p\geq 1$, $V_j\subseteq S(q\to)$ an oriented transversal disk arround $x_j$ as in Remark \ref{def:morseFiltr-defiunitionVj}, $x_j\in W(q\to p)$ and denote the flow line through $x_j$ by $\gamma_j\in \mathcal{M}(q\to p)$. Let $l_j:S(q\to)\to V_j/\partial V_j$ be the collapse and $\delta$ be the connecting homomorphism of the pair $(D_q,S(q\to))$. Then 
 	\begin{equation*}
 		b\circ \delta\circ l_j^*(o_{V_j})=e(\gamma_j)o_{D_q}\,,
 	\end{equation*} where $o_{D_q}=(g_q^{-1})^*(\beta_{n+1})$ with $g_q:S^{n+1}\to D_q/ S(q\to)$ as in Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c), and $o_{V_j}=(g_j^{-1})^*(\beta_n)$ as in Remark \ref{def:morseFiltr-defiunitionVj}. Said different, the diagram commutes:
