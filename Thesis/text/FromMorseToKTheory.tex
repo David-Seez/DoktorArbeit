@@ -558,8 +558,8 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 	\begin{align*}
 		\kappa_q\coloneq&  \restr{\diff \psi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u \circ \psi	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\quad \text{and}\\
 		\tilde{\kappa}_q\coloneq & \restr{\diff \tilde{\psi}^{-1}}{0}\circ R_0\circ \tilde{s}\circ \mathrm{pr}_u \circ \tilde{\psi}	\,:\,(\tilde{\psi}^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\tilde{\psi}^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\,,
-	\end{align*} such that $\alpha_q^{(N_q,L_q)}\coloneq \kappa_q^*(\beta_{T^u_qM})$ is a generator of $K^{-\ind(q)}(N_q,L_q)$ and 
-	$\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)}\coloneq \tilde{\kappa}_q^*(\beta_{T^u_qM})$ is a generator of $K^{-\ind(q)}(\tilde{N}_q,\tilde{L}_q)$. Then the induced elements $(\alpha_q^{(N_q,L_q)})_{\#}$ and $(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}$ agree. 
+	\end{align*} such that $\alpha_q^{(N_q,L_q)}\coloneq \kappa_q^*(\beta_{T^u_qM})$ is a generator of $K^{- \ind_q(f) }(N_q,L_q)$ and 
+	${\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)}\coloneq \tilde{\kappa}_q^*(\beta_{T^u_qM})$ is a generator of $K^{- \ind_q(f) }(\tilde{N}_q,\tilde{L}_q)$. Then the induced elements $(\alpha_q^{(N_q,L_q)})_{\#}$ and $({\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}$ agree. 
  \end{remark}
  \begin{proof}
 	We start by assuming $\epsilon$ small enough such that in the box $\psi(N_q)$, the image of the unstable manifold $\psi(W(q\to)\cap N_q)$ is the graph of a $C^1$-function $\eta: D^u_\epsilon\to D^s_\epsilon$.  Now we define $\Sigma \coloneq \psi^{-1}(\{(\eta(v),v)\mid v\in D^u_\epsilon\})$ to be oriented, via $T_q\Sigma=T^u_qM$. Let $\partial \Sigma \coloneq \Sigma \cap L_q$, $h$ denote the homotopy equivalence $h\colon N_q/L_q\to\tilde N_q/\tilde L_q$ from Theorem $thm:morseFiltr-homotopyEquivalenceOfIndexPairs$ and let $j:(\Sigma,\partial \Sigma)\to (N_q,L_q)$ be the inclusion. Then we can apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} to the two maps:
@@ -582,7 +582,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 	\begin{equation*}
 		j^*\circ \kappa_q^*(\beta_{T^u_qM})=(\kappa_q\circ j)^*(\beta_{T^u_qM})=o_\Sigma=(\tilde{\kappa}_q\circ h\circ j)^*(\beta_{T^u_qM})=j^*\circ h^*\circ \tilde{\kappa}_q^*(\beta_{T^u_qM})
 	\end{equation*}
-	Now $j^*$ is an isomorphism, as it sends the generator $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})$ to a generator $o_\Sigma$, letting us apply its inverse to conclude that $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})= h^*\circ \tilde{\kappa}_q^*(\beta_{T^u_qM})=h^*(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})$. Now two induced elements in a canonical isomorphism class agree if for any group, the corresponding element agrees. Hence, $(\alpha_q^{(N_q,L_q)})_{\#}=(\tilde{\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}\,.$
+	Now $j^*$ is an isomorphism, as it sends the generator $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})$ to a generator $o_\Sigma$, letting us apply its inverse to conclude that $\alpha_q^{(N_q,L_q)}=\kappa_q^*(\beta_{T^u_qM})= h^*\circ \tilde{\kappa}_q^*(\beta_{T^u_qM})=h^*({\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})$. Now two induced elements in a canonical isomorphism class agree if for any group, the corresponding element agrees. Hence, $(\alpha_q^{(N_q,L_q)})_{\#}=({\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}\,.$
  \end{proof}
 
 
@@ -595,36 +595,30 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 
 
 
-
-
-\todo{hier der nächste ist schon in claude aber noch nicht bearbeitet}
-
-
-
-
 \begin{remark}\label{rem:morseFiltr-orientDQwithGQ}
-	We can apply the Lemma above to the pair $(D_q,S(q\to))$ together with $g=g_q$, and $U=U_q$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c). 
+	We can apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} to the pair $(D_q,S(q\to))$ together with $g=g_q$, and $U\coloneq g_q^{-1}(W_q)$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c) and de
+	fine $o_{D_q}\coloneq(g_q^{-1})^*(\beta_{\ind_q(f)})\in K^{-\ind_q(f)}(D_q,S(q\to))$, where $D_q\setminus S(q\to)$ is oriented by $\mathfrak o_q$.
 \end{remark}
 
-\begin{definition}\label{def:morseFiltr-defiunitionVj}[Orientation of $V_j$]
-	Let $p$ be a critical point of index $k-1$, and $q$ one of index $k$ (and assume $k\geq 1$). Then their are only finitely many $x_1,\dots,x_r\in W(q\to p)\cap S(q\to)$. At each $x_j$ we have that $T_{x_j}W(q\to)=T_{x_j}S(q\to)\oplus \langle \grad_{x_j}(f)\rangle_{\R}$ (follows by counting the dimension) and the gradient of $f$ in $x_j$ is contained in $T_{x_j}W(\to p)$. Thereby we can envoke the Morse-Smale condition on $f$ to deduce
+\begin{definition}[Orientation of $V_j$]\label{def:morseFiltr-defiunitionVj}
+	Let $p$ be a critical point of index $k-1$, and $q$ one of index $k$ (and assume $k\geq 1$). Then there are only finitely many $x_1,\dots,x_r\in W(q\to p)\cap S(q\to)$. At each $x_j$ we have that $T_{x_j}W(q\to)=T_{x_j}S(q\to)\oplus \langle \grad_{x_j}(f)\rangle_{\R}$ (follows by counting the dimension) and the gradient of $f$ in $x_j$ is contained in $T_{x_j}W(\to p)$. Thereby we can invoke the Morse-Smale condition on $f$ to deduce
 	\begin{equation*}
 		T_{x_j}S(q\to)\oplus T_{x_j}W(\to p)=T_{x_j}M\,.
-	\end{equation*} Thus, the quotient map $T_{x_j}S(q\to)\to Q^p_{x_j}$ is an isomorphism, where $Q^p\coloneq \restr{TM}{W(\to p)}\Big/ TW(\to p)$ is oriented with respect to $T^u_pM$ as in Proposition \ref{prop:morse-orientTheQuotient}. Hence, we get a orientation in each $T_{x_j}S(q\to)$, which lets us orient the open neighbourhood $O_j\subseteq S(q\to)$ of $x_j$. Assume $\chi_j:O_j\to \R^n$ to be a global chart of said neighbourhood that is oriented.\begin{quote}
-		Careful! This chart is oriented with respect to the orientation of $T_{x_j}S(q\to)$ that comes from $Q^p$ which is induced by $T^u_pM$ and NOT oriented as a chart    $S(q\to)$ which can be oriented as a boundary of $D_q$ which gets an orientation from $T^u_pM$. In Fact, this difference will give us the sign that induced the morse boundary operator.  
+	\end{equation*} Thus, the quotient map $T_{x_j}S(q\to)\to Q^p_{x_j}$ is an isomorphism, where $Q^p\coloneq \restr{TM}{W(\to p)}\Big/ TW(\to p)$ is oriented with respect to $T^u_pM$ as in Proposition \ref{prop:morse-orientTheQuotient}. Hence, we get an orientation in each $T_{x_j}S(q\to)$, which lets us orient the open neighbourhood $O_j\subseteq S(q\to)$ of $x_j$. Assume $\chi_j:O_j\to \R^{k-1}$ to be a global chart of said neighbourhood, centered at $x_j$, that is oriented.\begin{quote}
+		Careful! This chart is oriented with respect to the orientation of $T_{x_j}S(q\to)$ that comes from $Q^p$ which is induced by $T^u_pM$ and NOT oriented as a chart of $S(q\to)$ which can be oriented as a boundary of $D_q$ which gets an orientation from $T^u_qM$. In fact, this difference will give us the sign that induces the Morse coboundary operator.  
 	\end{quote}
-	Now assume that $ \delta>0$ is small enough such that the \textbf{closed discs} $V_j\coloneq \chi_j^{-1}(D_\delta)$ are pairwise disjoint and htereby $V_j\cap W(\to p)=\{x_j\}$. Put
+	Now assume that $ \delta>0$ is small enough such that the \textbf{closed discs} $V_j\coloneq \chi_j^{-1}(D_\delta)$ are pairwise disjoint and $V_j\cap W(\to p)=\{x_j\}$. Put
 	\begin{equation*}
 		g_j\coloneq \overline{\chi_j^{-1}}\circ \overline{r_\delta}\circ \overline{\pi_S}:
-		S^n \to V_j/\partial V_j\,.
-	\end{equation*}($\overline{r_\delta}:\overline{R^n}\to D_\delta /\partial D_\delta$ denotes the map that is induced by the schrinking $r_\delta$ of $\R^n$ to the open disc $D_\delta$). Near the north pole $g_j$ is an orientation preserving diffeomorphism, so $o_{V_j}\coloneq (g_j^{-1})^*(\beta_n)$ is defined and by Corollary \ref{cor:morseFiltr-orientationClassOfADisk}, depends only on the orientation of $V_j$.
+		S^{k-1} \to V_j/\partial V_j\,.
+	\end{equation*}($\overline{r_\delta}:\overline{\R^{k-1}}\to D_\delta /\partial D_\delta$ denotes the map that is induced by the shrinking $r_\delta$ of $\R^{k-1}$ to the open disc $D_\delta$). Near the north pole $g_j$ is an orientation preserving diffeomorphism, so $o_{V_j}\coloneq (g_j^{-1})^*(\beta_n)$ is defined and by Corollary \ref{cor:morseFiltr-orientationClassOfADisk}, depends only on the orientation of $V_j$.
 	
-	Now for any oriented vector space $W$ we define 
+	Now for any oriented vector space $V$ we define 
     \begin{equation*}
     h_j:\overline{\kappa_V^{-1}}\circ \overline{\pi_S}\circ g_j^{-1}\;:\;  
-    V_j/\partial V_j  W  \to     
-    \end{equation*}. This map is orientation preserving, as $\overline{\kappa_V^{-1}}$ and $g_j^{-1}$ are and in this setup, we can apply the Lemma \ref{lem:morseFiltr-orientationClassOfADisk} above with $h^{-1}(0)=\{x_j\}$ to conclude that $h^*_j(\beta_V)=o_{V_j}=(g_j^{-1})^*(\beta_n)$.(It is easy to see that $h_j$ is locally a diffeomorphism and $h$ has an invertable differential in the origin.) \todo{ Bildchen?}
-	Just as a reminder i want to emphasis the case $k=1$. Then $S(q\to)$ is a collection of points and hence, the $V_j$ are points. Their orientation is an assignement of a sign, that equals the orientation of $T^u_pM$ (which is just a sign aswell) 
+    V_j/\partial V_j   \to   \overline{V}  \,.
+    \end{equation*} This map is orientation preserving, as $\overline{\kappa_V^{-1}}$ and $g_j^{-1}$ are and in this setup, we can apply the Lemma \ref{lem:morseFiltr-orientationClassOfADisk} above with $h^{-1}(0)=\{x_j\}$ to conclude that $h^*_j(\beta_V)=o_{V_j}=(g_j^{-1})^*(\beta_n)$.(It is easy to see that $h_j$ is locally a diffeomorphism and $h$ has an invertable differential at $x_j$.) 
+	Just as a reminder I want to emphasise the case $k=1$. Then $S(q\to)$ is a collection of points and hence, the $V_j$ are points. Their orientation is an assignment of a sign, that equals the orientation of $T^u_pM$ (which is just a sign as well).
 \end{definition}
 
 
@@ -671,7 +665,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 	\caption{The definition of the transverse $\Sigma$ from Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks}.}
 \end{figure}
 \begin{lemma}\label{lem:morseFilt-canonicalGeneratorsOnTransversalDisks}
-	Let $q\in \Crit(f)$ with $n\coloneq \ind(q)\geq 1$, let $(N,L)$ be an index pair of $\{q\}$ and let $\Sigma \subseteq N$ with $\partial \Sigma \subseteq L$ be as in Lemma \ref{lem:morseFiltr-orientationClassOfADisk}. Assume 
+	Let $q\in \Crit(f)$ with $n\coloneq  \ind_q(f) \geq 1$, let $(N,L)$ be an index pair of $\{q\}$ and let $\Sigma \subseteq N$ with $\partial \Sigma \subseteq L$ be as in Lemma \ref{lem:morseFiltr-orientationClassOfADisk}. Assume 
 	\begin{enumerate}[(i)] 
 		\item $\Sigma \cap W(\to q)=\{x\}$ with $x\in g(U)$ and $T_x\Sigma \oplus T_xW(\to q)=T_xM$, ($\Sigma$ is transversal)
 		\item for every $s\geq 0$ there is a neighbourhood $U_s$ of $x$ in $\Sigma$ with $\phi_{[0,s]}(U_s)\subseteq N\setminus L$.
@@ -694,57 +688,57 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 \end{remark}
 \end{comment}
 \begin{proof}[Proof of Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks}]
-	We prove the Lemma in three steps. First we restriced the statement to the easier case, where $\Sigma\subseteq W(q\to)$. Then we define a new chart such that the stable manifold is not just a graph of a function, but a linear subspace. This makes sure that the projection onto the unstable coordinates collapses the stable part to a point which finally in step 3 generalizes the statement for arbitrary $\Sigma$:
+	We prove the Lemma in three steps. First we restrict the statement to the easier case, where $\Sigma\subseteq W(q\to)$. Then we define a new chart such that the stable manifold is not just a graph of a function, but a linear subspace. This makes sure that the projection onto the unstable coordinates collapses the stable part to a point which finally in step 3 generalises the statement for arbitrary $\Sigma$:
 
 	\textit{Step 1}. Let $\chi=(\chi_s,\chi_u)$ be a chart around $q$ such that 
 	
 	\begin{enumerate}
-		\item $W(q\to)$ is the graph of function over the unstable coordinates,
+		\item $W(q\to)$ is the graph of a function over the unstable coordinates,
 		\item the box $(N_\chi,L_\chi)$ defined as 
 	\begin{equation*}
 		(\chi^{-1}(D^s_{\epsilon}\times D^u_{\epsilon}), \chi^{-1}(D^s_{\epsilon}\times \partial D^u_{\epsilon}))
-	\end{equation*} is a index pair of $\{q\}$.
+	\end{equation*} is an index pair of $\{q\}$.
 		\item $\epsilon$ is small enough such that $W(q\to)\cap N_\chi$ is the graph of the function from above.
 		\item $\diff \chi_q=\diff \psi_q$ where $\psi$ is a refined Morse chart.
 	\end{enumerate}
-	 The existence of such a chart follows from the local unstable manifold theorem \ref{lem:morse-localUnStableManifoldTheorem}.Let  $\kappa_{\chi}$ be the map defined as 
+	 The existence of such a chart follows from the local unstable manifold theorem \ref{lem:morse-localUnStableManifoldTheorem}. Let  $\kappa_{\chi}$ be the map defined as 
 	 \begin{equation*}
 		\kappa_{\chi} \coloneq  \restr{\diff \chi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u\circ \chi
-	 \end{equation*} similar to the construction of $\kappa_q$ in Remark \ref{rem:morseFiltr-morphismToCanonicalIntegers}. Let $\Sigma$ be a disk contained in $W(q\to)$ and hence $\Sigma \cap W(\to q)=q$. Near $q$ and for large $t>0$ the homotopy equivalence $c:(N,L) \to (N_\chi,L_\chi)$ is given by $y\mapsto[\phi_{3t}(y)]$(Compare Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs} and notice that $q$ is in the interior of both $(N\setminus L)$ and $(N_\chi\setminus L_\chi$)). Define $i:(\Sigma,\partial \Sigma) \to (N,L)$ to be the inclusion. 
+	 \end{equation*} similar to the construction of $\kappa_q$ in Remark \ref{rem:morseFiltr-morphismToCanonicalIntegers}. Let $\Sigma$ be a disk contained in $W(q\to)$ with $q\in \Sigma$ and hence $\Sigma \cap W(\to q)=\{q\}$. Near $q$ and for large $t>0$ the homotopy equivalence $c:(N,L) \to (N_\chi,L_\chi)$ is given by $y\mapsto[\phi_{3t}(y)]$(Compare Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs} and notice that $q$ is in the interior of both $(N\setminus L)$ and $(N_\chi\setminus L_\chi)$). Define $i:(\Sigma,\partial \Sigma) \to (N,L)$ to be the inclusion. 
 	 Then consider the function 
 	 \begin{equation*}
 	 h\coloneq \underbrace{\restr{\diff \chi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u\circ \chi}_{\kappa_\chi}\circ c\circ i: (\Sigma /\partial \Sigma)\to (\overline{T^u_qM})\,
-	 \end{equation*} If $h(y)=0$, then $y$ cannot be $[\partial \Sigma]$ as that point end at ionfinity. 
+	 \end{equation*} If $h(y)=0$, then $y$ cannot be $[\partial \Sigma]$ as that point is mapped to infinity. 
 	 By definition of $\kappa_{\chi}$ we know that $\chi\circ c\circ i(y)\in D^s_\epsilon \times \{0\}$. 
-	 And since $y\in \Sigma\subseteq W(q\to)$, and $c$ restricts to a map from $W(q\to)$ to $W(q\to)$ (restrictied to the right domain, and image), we know that $\chi\circ c \circ i(y)\in \chi(W(q\to))\cap D^s_\epsilon \times \{0\}$. 
-	 Finally, we assumed that $W(q\to)$ was the graph of the unstable coordinates in $\chi$ and hence, there is only one $x\in D^s_\epsilon \times \{0\}\cap \chi(W(q\to))$, which is $(0,0)$. Hence $\phi_{3t}(y)=q$ which is a fixpoint of the flow and thereby, $y=q$ and $0$ has a unique preimage under $h$. Furthermore, $\restr{\diff h}{q}$ is an endomorphism on $T^u_qM$. We can calculate its determinant by calculating the jacobean determinants of $c\circ i$ and $\kappa_\chi$ in $q$ (resp. in the origin) in a refined Morse chart seperately: 
+	 And since $y\in \Sigma\subseteq W(q\to)$, and $c$ restricts to a map from $W(q\to)$ to $W(q\to)$ (restricted to the right domain, and image), we know that $\chi\circ c \circ i(y)\in \chi(W(q\to))\cap D^s_\epsilon \times \{0\}$. 
+	 Finally, we assumed that $W(q\to)$ was the graph of the unstable coordinates in $\chi$ and hence, there is only one $x\in D^s_\epsilon \times \{0\}\cap \chi(W(q\to))$, which is $(0,0)$. Hence $\phi_{3t}(y)=q$ which is a fixed point of the flow and thereby, $y=q$ and $0$ has a unique preimage under $h$. Furthermore, $\restr{\diff h}{q}$ is an endomorphism on $T^u_qM$. We can calculate its determinant by calculating the Jacobean determinants of $c\circ i$ and $\kappa_\chi$ in $q$ (resp. in the origin) in a refined Morse chart separately: 
 	 \begin{enumerate}
-		\item The function $\restr{\diff (c\circ i)}{q}$ (restricted in its image to $T^u_qM$) has positive determinant which follows from the flow in a refined morse chart in a critical point restricted to the unstable space has a differential that is diagonal with positive entries. This was calculated in Remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart}.
+		\item The function $\restr{\diff (c\circ i)}{q}$ (restricted in its image to $T^u_qM$) has positive determinant which follows from the flow in a refined Morse chart in a critical point restricted to the unstable space has a differential that is diagonal with positive entries. This was calculated in Remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart}.
 		\item The function $\kappa_\chi$ can be differentiated in $q$:
 		\begin{equation*}
 			\diff \kappa_{\chi}=\diff \Big(\restr{\diff \chi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u\circ \chi \Big)\,
 		\end{equation*}
 		 where $\iota\coloneq\restr{\diff\chi^{-1}}{0}\circ R_0:\{0\}\times\R^{n}\to T^u_qM$ is a linear isomorphism (since $\restr{\diff\chi}{q}$ maps $T^u_qM$ onto the unstable coordinate plane) and $s$ is the radial stretching with $\restr{\diff s}{0}=\lambda \id$, where $\lambda>0$. On $T^u_qM$ the map $\mathrm{pr}_u\circ\restr{\diff\chi}{q}$ is the inverse of $\iota$, so, identifying $T_0T^u_qM$ with $T^u_qM$,
 \begin{equation*}
-	\restr{\diff h}{q}=\lambda\,\restr{\diff\phi_{3t}}{q}\Big|_{T^u_qM}\in\operatorname{End}(T^u_qM)\,.
+	\restr{\diff h}{q}=\lambda\,\restr{\diff\phi_{3t}}{q}\Big|_{T^u_qM}\in\End (T^u_qM)\,.
 \end{equation*}
 Its determinant is again positive, as the flow restricted to the unstable tangent space of a critical point is diagonal with positive entries.
 	 \end{enumerate}
 Hence, $\restr{\diff h}{q}$ has positive determinant and Lemma \ref{lem:morseFiltr-orientationClassOfADisk} gives us the equality
 \begin{equation*}
 	i^*\circ c^*\circ \kappa_{\chi}^*(\beta_{T^u_qM})=h^*(\beta_{T^u_qM})=o_{\Sigma}\,.
-\end{equation*} This concludes the proof for the special case, where $\Sigma$ is contained in $(q\to)$.
+\end{equation*} This concludes the proof for the special case, where $\Sigma$ is contained in $W(q\to)$.
 
-So far we have seen that for any chart $\chi$ that satisfies the properties from Step 1 there is the equality above. If we choose $\chi$ to be a refined morse chart, then $\kappa_{\chi}^*(\beta_{T^u_qM})=\alpha_q^{(N_\chi,L_chi)}$ is a canonical generator and a member of $(\alpha_q)_{\#}$.
+So far we have seen that for any chart $\chi$ that satisfies the properties from Step 1 there is the equality above. If we choose $\chi$ to be a refined Morse chart, then $\kappa_{\chi}^*(\beta_{T^u_qM})=\alpha_q^{(N_\chi,L_\chi)}$ is a canonical generator and a member of $(\alpha_q)_{\#}$.
 
-\textit{Step 2} We know by the local unstable manifold theorem, that for our refined morse chart $\psi$ there exists a smooth $g_s$ such that $\psi \big(W(\to q)\big)$ is the graph of $g_s$ with $g_s(0)=0$ and $\restr{\diff g_s }{0}=0$. The chart $\tilde{\psi}\coloneq (\psi_s,\psi_u-g_s\circ \psi_s)$ satisfies $\restr{\diff \tilde{\psi}}{q}=\restr{\diff \psi}{q}$, $W(\to q)=\tilde{\psi}^{-1}(\R^{m-n}\times \{0\})$ (locally), $W(q\to)$ is still the graph of a function over the unstable coordinates and by Remark \ref{rem:morseFiltr-indexPairForDifferentChart} ,for small $\epsilon$, its box $(N_{\tilde{\psi}},L_{\tilde{\psi}})$ is an index pair. We claim now, that $\kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})$ is a member of the canonical generator $(\alpha_q)_{\#}$.
-Let $E\coloneq W(q\to)\cap N_\psi$, be the unstable disk in the box of $\psi$. In the chart $\psi$, $E$ is the graph of a map 
+\textit{Step 2} We know by the local unstable manifold theorem, that for our refined Morse chart $\psi$ there exists a smooth $g_s$ such that $\psi \big(W(\to q)\big)$ is the graph of $g_s$ with $g_s(0)=0$ and $\restr{\diff g_s }{0}=0$. The chart $\tilde{\psi}\coloneq (\psi_s,\psi_u-g_s\circ \psi_s)$ satisfies $\restr{\diff \tilde{\psi}}{q}=\restr{\diff \psi}{q}$, $W(\to q)=\tilde{\psi}^{-1}(\R^{m-n}\times \{0\})$ (locally), $W(q\to)$ is still the graph of a function over the unstable coordinates and by Remark \ref{rem:morseFiltr-indexPairForDifferentChart}, for small $\epsilon$, its box $(N_{\tilde{\psi}},L_{\tilde{\psi}})$ is an index pair. We claim now that $\kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})$ is a member of the canonical generator $(\alpha_q)_{\#}$.
+Let $E\coloneq W(q\to)\cap N_\psi$ be the unstable disk in the box of $\psi$. In the chart $\psi$, $E$ is the graph of a map 
 \begin{equation*}
 	e:D^u_\epsilon\to D^s_\epsilon 
 \end{equation*} \todo{Bild einfügen}  Now we define the deformation homotopy for $t\in[0,1]$
 \begin{equation*}
 	H_t(l,x)\coloneq \big((1-t)l+te(x),x\big)
-\end{equation*} that shows that $(E,\partial E)$ is a strong deformation retract of $(N_\psi,L_\psi)$ onto and hence induces an isomorphism $K^{-n}(N_\psi,L_\psi)\to K^{-n}(E,\partial E)$.
+\end{equation*} that shows that $(E,\partial E)$ is a strong deformation retract of $(N_\psi,L_\psi)$ and hence induces an isomorphism $K^{-n}(N_\psi,L_\psi)\to K^{-n}(E,\partial E)$.
 Now we apply Step 1 to the two charts $\chi=\psi$ and $\chi=\tilde{\psi}$ with $\Sigma=E$, and $(N,L)=(N_\psi,L_\psi)$. This tells us that pulling back the canonical generator along both paths in the diagram 
 \begin{center}
 \begin{tikzcd}
@@ -757,17 +751,17 @@ Now we apply Step 1 to the two charts $\chi=\psi$ and $\chi=\tilde{\psi}$ with $
 	c_1^*\circ \kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})=\kappa_q^*(\beta_{T^u_qM})=\alpha_q^{(N_\psi,L_\psi)}\,.
 \end{equation*}
 
-But the canonical generators are compatible with the maps $c$ and $c_1^*$ is an isomorphism, we know that $\tilde{\alpha}_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}$ is the unique element with $c_1^*(\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})})=\alpha_q^{(N_{{\psi}},L_{{\psi}})}$. Thereby 
+Since the canonical generators are compatible with the maps $c$ and $c_1^*$ is an isomorphism, we know that ${\alpha}_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}$ is the unique element with $c_1^*(\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})})=\alpha_q^{(N_{{\psi}},L_{{\psi}})}$. Thereby 
 \begin{equation*}
 	\kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})=\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}\,.
 \end{equation*}
 
-\textit{Step 3} Now we assume $\Sigma$ to just satisfy the Lemmas conditions, use again $\tilde{\psi}$ and define the map on the quotients
+\textit{Step 3} Now we assume $\Sigma$ to just satisfy the Lemma's conditions, use again $\tilde{\psi}$ and define the map on the quotients
  \begin{equation*}
 	h\coloneq \underbrace{\restr{\diff \tilde{\psi}^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u\circ \tilde{\psi}}_{\kappa_{\tilde{\psi}}}\circ c\circ i
- \end{equation*} with $c:(N,L)\to (N_{\tilde{\psi}},L_{\tilde{\psi}})$ being the canonical homotopy equivalence as in Step 1. If $h(y)=0$, then similar to before, we argue, that $h(y)=0$ means that $\tilde{\psi}\circ c\circ i(y)\in D^s_\epsilon\times \{0\}$ which in turn means that $c(y)=\phi_{3t}(y)\in \tilde{\psi}^{-1}(D^s_\epsilon\times\{0\})$. By definition of $\tilde{\psi}$ we made sure that $W(\to q)\supseteq \tilde{\psi}^{-1}(D^s_\epsilon\times\{0\})$. 
+ \end{equation*} with $c:(N,L)\to (N_{\tilde{\psi}},L_{\tilde{\psi}})$ being the canonical homotopy equivalence as in Step 1. If $h(y)=0$, then similar to before, we argue that $h(y)=0$ means that $\tilde{\psi}\circ c\circ i(y)\in D^s_\epsilon\times \{0\}$ which in turn means that $c(y)=\phi_{3t}(y)\in \tilde{\psi}^{-1}(D^s_\epsilon\times\{0\})$. By definition of $\tilde{\psi}$ we made sure that $W(\to q)\supseteq \tilde{\psi}^{-1}(D^s_\epsilon\times\{0\})$. 
  Thereby, our $y\in \Sigma\cap W(\to q)=\{x\}$ by requirements on $\Sigma$. By (ii) and since $\phi_{[t,3t]}(x)$ are close to $q$ for large $t$ our map $h$ equals $h=\kappa_{\tilde{\psi}}\circ \phi_{3t}$ near $x$. 
- Due to the projection $\mathrm{pr}_u$, $\kappa_{\tilde{\psi}}$ is constant on $W(\to q)$ (for a small enough box), and the flow $\phi_{3t}$ preserves $W(\to q)$. Thereby, the differential factors through the kernel of $\diff( \mathrm{pr}_u \circ \tilde{\psi})_{\phi_{3t}(x)}=T_{\phi_{3t}(x)}W(\to q)$. And since $\Sigma$ intersects $W(\to q)$ transversally  we factor through the composition
+ Due to the projection $\mathrm{pr}_u$, $\kappa_{\tilde{\psi}}$ is constant on $W(\to q)$ (for a small enough box), and the flow $\phi_{3t}$ preserves $W(\to q)$. Thereby, the differential factors through the quotient by the kernel of $\diff( \mathrm{pr}_u \circ \tilde{\psi})_{\phi_{3t}(x)}=T_{\phi_{3t}(x)}W(\to q)$, i.e. through $Q^q_{\phi_{3t}(x)}$. And since $\Sigma$ intersects $W(\to q)$ transversally  we factor through the composition
 
  \begin{center}
 	\begin{tikzcd}
@@ -786,7 +780,7 @@ T_x\Sigma \arrow[r, "\restr{\diff h}{x}"] \arrow[d, "\cong"'] & T^u_qM{}        
  
  Now the first isomorphism is orientation preserving, by the choice of orientation on $\Sigma$. 
 
- Since $\phi_s$ preserves $W(\to q)$, its differential induces a bundle morphism $[\diff\phi_s]:Q^q\to Q^q$ over $\restr{\phi_s}{W(\to q)}$ which is an isomorphism on every fibre. As $W(\to q)$ is connected, by Proposition \ref{def:orient-orientedMorphismOfBundlesEquivalentDef} it suffices to check that $[\diff\phi_s]$ is orientation preserving at a single point. We take $q$: since $\phi_s(q)=q$, the map $[\diff\phi_s]_q$ is an endomorphism of $Q^q_q$, and with respect to the basis $([\partial_i(q)])_i$ given by the unstable coordinate vectors of the refined Morse chart it is diagonal with entries $e^{2\mu_is}>0$ by Remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart}. Hence it has positive determinant, and $[\diff\phi_{3t}]$ is orientation preserving (note $3t>0$).
+ Since $\phi_s$ preserves $W(\to q)$, its differential induces a bundle morphism $[\diff\phi_s]:Q^q\to Q^q$ over $\restr{\phi_s}{W(\to q)}$ which is an isomorphism on every fibre. As $W(\to q)$ is connected, by Proposition \ref{def:orient-orientedMorphismOfBundlesEquivalentDef} it suffices to check that $[\diff\phi_s]$ is orientation preserving at a single point. We take $q$: since $\phi_s(q)=q$, the map $[\diff\phi_s]_q$ is an endomorphism of $Q^q_q$, and with respect to the basis $([\partial_i(q)])_i$ given by the unstable coordinate vectors of the refined Morse chart it is diagonal with entries $e^{2\mu_i^{-1}s}>0$ by Remark \ref{rem:morse-jacobianOfTheFlowInRefinedMorsechart}. Hence it has positive determinant, and $[\diff\phi_{3t}]$ is orientation preserving (note $3t>0$).
 
  Similarly, $\kappa_{\tilde\psi}$ is constant $0$ on the local stable disk $W(\to q)\cap N_{\tilde\psi}$, and its differential induces a bundle morphism $[\diff\kappa_{\tilde\psi}]$ from $\restr{Q^q}{W(\to q)\cap N_{\tilde\psi}}$ to the oriented vector space $T^u_qM$ (a bundle over the point $0$). It is an isomorphism on every fibre, since $\mathrm{pr}_u\circ\restr{\diff\tilde\psi}{y}$ is surjective with kernel $T_yW(\to q)$ and $\tilde\psi_u(y)=0$. The local stable disk is connected, and at $y=q$, under the identification $Q^q_q=T_qM/T^s_qM\cong T^u_qM$ by which $Q^q$ is oriented (Proposition \ref{prop:morse-orientTheQuotient}), $[\diff\kappa_{\tilde\psi}]_q$ is the endomorphism $\lambda\id$ of $T^u_qM$ with $\lambda>0$. Hence $[\diff\kappa_{\tilde\psi}]$ is orientation preserving, and so is the composition $\restr{\diff h}{x}$. 
 
@@ -796,6 +790,20 @@ T_x\Sigma \arrow[r, "\restr{\diff h}{x}"] \arrow[d, "\cong"'] & T^u_qM{}        
  \end{equation*}
  Then, Step 2 gives us that $\kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})=\alpha_q^{(N_{\tilde{\psi}},L_{\tilde{\psi}})}\in (\alpha_q)_{\#}$. Thereby $c^* \circ \kappa_{\tilde{\psi}}^*(\beta_{T^u_qM})=\alpha_q^{(N,L)}$ by definition. This finally concludes the proof.
 \end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -821,15 +829,15 @@ T_x\Sigma \arrow[r, "\restr{\diff h}{x}"] \arrow[d, "\cong"'] & T^u_qM{}        
 \end{corollary}
 \begin{proof}
 	This follows directly from the definitions. Remember that $\Sigma(f):S^1\wedge Y\to S^1\wedge Y'$ is given by $\id_{S^1}\wedge f$, and \begin{equation*}
-		\Sigma(f)^*:\tilde{K}^{-n+1}(\Sigma Y')=\tilde{K}(S^{-n+1}\wedge \Sigma Y')\xrightarrow{(\id_{S^{n-1}}\wedge \id_{S^1} \wedge f)^*} \tilde{K}(S^{-n+1}\wedge \Sigma Y)=\tilde{K}^{-n+1}(\Sigma Y)
+		\Sigma(f)^*:\tilde{K}^{-n+1}(\Sigma Y')=\tilde{K}(S^{n-1}\wedge \Sigma Y')\xrightarrow{(\id_{S^{n-1}}\wedge \id_{S^1} \wedge f)^*} \tilde{K}(S^{n-1}\wedge \Sigma Y)=\tilde{K}^{-n+1}(\Sigma Y)
 	\end{equation*}
 	Now there is the obvious equality 
 	\begin{equation*}
-		(\phi_{n-1,1})\circ (\id_{S^{n-1}}\wedge S^1)=(\id_{S^n})\circ \phi_{n-1,1}
-	\end{equation*} That follows from the definition of $\phi_{l,r}=\pi_S^{l+r}\circ \Xi^{-1}\circ (\pi_S^l\wedge \pi_S^r)$ together with the naturality of $\Xi$.
+		(\phi_{n-1,1}\wedge\id_{Y'})\circ(\id_{S^{n-1}}\wedge\id_{S^1}\wedge f)=(\id_{S^n}\wedge f)\circ(\phi_{n-1,1}\wedge\id_Y)\,,
+	\end{equation*} which is easiest to check in coordinates, as both sides send $[s,l,y]\mapsto[\phi_{n-1,1}([s,l]),f(y)]$.
 But then we can just calculate
 	\begin{align*}
-		\Sigma(f)^*\circ \sigma_n=\big((\phi_{n-1,1}\wedge \id_Y)\circ (\id_{S^{n-1}}\wedge \id_{S^1}\wedge f)\big)^*=\big((\id_{S^n}\wedge f)\circ \phi_{n-1,1}\wedge \id_Y\big)^*=\sigma_n\circ f^*
+		\Sigma(f)^*\circ \sigma_n=\big((\phi_{n-1,1}\wedge \id_{Y'})\circ (\id_{S^{n-1}}\wedge \id_{S^1}\wedge f)\big)^*=\big((\id_{S^n}\wedge f)\circ (\phi_{n-1,1}\wedge \id_Y)\big)^*=\sigma_n\circ f^*
 	\end{align*}
 \end{proof}
 
@@ -852,25 +860,25 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 
 \begin{equation*}
 	\delta=(-1)^n\cdot \overline{k}^*\circ \sigma_n\,,
-\end{equation*} where $\sigma_n\coloneq (\phi_{n-1,1} \wedge \id_Y)^*:\tilde{K}^{-n}(Y)= \tilde{K}(S^n\wedge Y)\to \tilde{K}(S^{n-1}\wedge S^1\wedge Y) \cong \tilde{K}^{-(n-1)}(\Sigma Y)$ is the identification via the map $\phi_{l,r}:S^l\wedge S^r\to S^{l+r}$ from Definition \ref{def:ktheo-wedgeOfShoperesIsSphere} together with the associativity of the wedge product and $\overline{k}^*$ denotes $(\id_{S^{n-1}}\wedge \overline{k})^*$.
+\end{equation*} where $\sigma_n\coloneq (\phi_{n-1,1} \wedge \id_Y)^*:\tilde{K}^{-n}(Y)= \tilde{K}(S^n\wedge Y)\to \tilde{K}(S^{n-1}\wedge S^1\wedge Y) \cong \tilde{K}^{-(n-1)}(\Sigma Y)$ is the identification via the map $\phi_{l,r}:S^l\wedge S^r\to S^{l+r}$ from Definition \ref{def:ktheo-wedgeOfShoperesIsSphere} together with the associativity of the smash product and $\overline{k}^*$ denotes $(\id_{S^{n-1}}\wedge \overline{k})^*$.
 \end{lemma}
 \begin{proof}
 	Let $n=1$. With the notation of Definition \ref{def:kTheo-connectingHomomorphism} let 
 	\begin{enumerate}[(i)]
 		\item $\overline{m}:X\cup CY \to (X \cup CY )/X\cong CY \big/ Y$
 		\item $l:CY \big/ Y\to \Sigma Y\,, $ given by $[y,t]\mapsto [t,y]$ as in Proposition \ref{prop:kTheo-coneIsFunctorAndCYoverYIsRedSuspension}.
-		\item $\delta=(\pi^*)^{-1}\circ \overline{m}^* \circ l^*\circ \sigma_1$. This is the same map as in Definition \ref{def:kTheo-connectingHomomorphism}. We split $\theta$ into two parts and moved one part to our definition of $\overline{m}$ (The part that used to be the map $T:(X \cup CY )/(X)\cong CY \big/ Y$) and the second part is our map $l$.
+		\item $\delta=(\pi^*)^{-1}\circ \overline{m}^* \circ l^*\circ \sigma_1$. This is the same map as in Definition \ref{def:kTheo-connectingHomomorphism}. We split $\theta$ into two parts and move one part to our definition of $\overline{m}$ (The part that used to be the map $T:(X \cup CY )/(X)\cong CY \big/ Y$) and the second part is our map $l$.
 	\end{enumerate} 
 	Now for $\mu\in [0,1]$ we define the map $H_\mu:X\cup CY \to \Sigma Y$ by
 	\begin{equation*}
 		H_\mu([y,t])\coloneq [(1-\mu)t,y] \,\text{ on }CY\,, \quad 
 		H_\mu(z)\coloneq [(1-\mu)+\mu s(z),r(z)]\, \text{ on }X
-	\end{equation*} (and $*$ if $s(z)=1$). The map $H_\mu$ is well-defined as both formulas agree on $Y$, continuous (for all, and in $\mu$) as $s(z)\to 1, H_\mu(z)\to [\partial I]$ and pointed. Furthermore, $H_0=l\circ \overline{m}$:
+	\end{equation*} (and $*$ if $s(z)=1$). The map $H_\mu$ is well-defined as both formulas agree on $Y$, continuous (in $z$ and $\mu$) as $s(z)\to 1, H_\mu(z)\to [\partial I]$ and pointed. Furthermore, $H_0=l\circ \overline{m}$:
 	\begin{itemize}
 		\item On $X$: $l\circ \overline{m}(x)=*$ and $H_0(x)=[1,r(x)]=*$
 		\item On $CY$: $l\circ \overline{m}([y,t])=[t,y]$ and $H_0([y,t])=[t,y]\,,$
 	\end{itemize} and 
-	$H_1=(R\wedge 1)\circ \overline{k}\circ \pi$ with the Reflection $R(t)=(1-t)$ and the quotient map $\pi: X\cup CY\to X /Y$:
+	$H_1=(R\wedge 1)\circ \overline{k}\circ \pi$ with the reflection $R(t)=(1-t)$ and the quotient map $\pi: X\cup CY\to X /Y$:
 	\begin{itemize}
 		\item On $CY$: $(R\wedge 1)\circ \overline{k}\circ \pi ([y,t])=(R\wedge 1)\circ \overline{k}([\underbrace{Y}_{=s^{-1}(0)}])=(R\wedge 1)([1,\underbrace{y'}_{y'\in Y}])=[0,y']=[0,y]=H_1([y,t])$
 		\item On $X$: $(R\wedge 1)\circ \overline{k}\circ \pi (x)=(R\wedge 1)[1-s(x),r(x)]=[s(x),r(x)]=H_1(x)\,.$
@@ -888,7 +896,7 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 			*&\text{ if }s(x)=1\,.
 		\end{cases*}
 	\end{equation*}
-	Similar to $H_\mu$, the map $H'$ is a pointed homotopy from $l\circ \overline{m}$ to $(R\wedge 1)\circ \overline{k_n}\circ \pi$ where 
+	Similar to $H_\mu$, the map $H'_\mu$ is a pointed homotopy from $l\circ \overline{m}$ to $(R\wedge 1)\circ \overline{k_n}\circ \pi$ where 
 	\begin{equation*}
 		\overline{k_n}:S^{n-1}\wedge (X/Y)\to S^1\wedge S^{n-1}\wedge Y\,,
 		[v,x]\mapsto [1-s(x),v,r(x)]\,,
@@ -902,11 +910,11 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 			\overline{\R^n}\wedge Y\arrow[r,"\overline{A}\wedge \id_Y"]& \overline{\R^n} \wedge Y
 		\end{tikzcd}
 	\end{center} The middle arrow $B\coloneq (\phi_{1,n-1}\circ P\circ (\phi_{n-1,1})^{-1})\wedge \id_Y$ is given by going around the top and commutes by definition. 
-	The bottom square commutes by definition of $A$ together with the naturality of the map $\Xi$ that builds up the $\phi_{l,r}=(\overline{\pi_S^{l+r}})^{-1}\circ \Xi^{-1}\circ (\overline{\pi_S^l}\wedge \overline{\pi_S^r})=(\overline{\pi_S^{l+r}})^{-1}\circ\overline{ (\pi_S^l\times \pi_S^r)}\circ \Xi^{-1}$. (The notation and definition is from Definition \ref{def:ktheo-wedgeOfShoperesIsSphere}) (We omittet the identification of $\R^l\times \R^r=\R^{l+r}$). Now $B=B'\wedge \id_Y$ with 
+	The bottom square commutes by definition of $A$ together with the naturality of the map $\Xi$ that builds up the $\phi_{l,r}=(\overline{\pi_S^{l+r}})^{-1}\circ \Xi^{-1}\circ (\overline{\pi_S^l}\wedge \overline{\pi_S^r})=(\overline{\pi_S^{l+r}})^{-1}\circ\overline{ (\pi_S^l\times \pi_S^r)}\circ \Xi^{-1}$. (The notation and definition are from Definition \ref{def:ktheo-wedgeOfShoperesIsSphere}) (We omitted the identification of $\R^l\times \R^r=\R^{l+r}$). Now $B=B'\wedge \id_Y$ with 
 	\begin{equation*}
-		B'\,=\,(\overline{\pi_S^{n}})^{-1}\circ\underbrace{\overline{ (\pi_S^{n-1}\times \pi_S^1)}\circ \Xi^{-1}\circ P \circ \Xi\circ \overline{ (\pi_S^1\times \pi_S^{n-1})}^{-1}}_{A:~~\overline{\R^n}\,\to \, \overline{\R^n}}\circ   (\overline{\pi_S^n})
+		B'\,=\,(\overline{\pi_S^{n}})^{-1}\circ\underbrace{\overline{ (\pi_S^{1}\times \pi_S^{n-1})}\circ \Xi^{-1}\circ P \circ \Xi\circ \overline{ (\pi_S^{n-1}\times \pi_S^{1})}^{-1}}_{A:~~\overline{\R^n}\,\to \, \overline{\R^n}}\circ   (\overline{\pi_S^n})
 	\end{equation*}
-	 Finally the linear map $A$ is given by moving the last coordinate to the front and hence has determinant $(-1)^{n-1}$.  Hence, by Lemma \ref{lem:orient-linearMapsOnSmashProducts} we conclude that $(\overline{A}\wedge \id_Y)^*=(-1)^{n-1}\cdot \id$. Hence $B^*=(\overline{\pi_S}\wedge \id_Y)^*\circ (-1)^{n-1}\cdot \id\circ {(\overline{\pi_S}\wedge \id_Y)^*}^{-1}=(-1)^{n-1}\cdot \id$, as it is the conjugation of $(\overline{A}\wedge \id_Y)^*$ via an isomorphism (Alternativly one could say that $\pm \id$ commutes with grop homomorphisms). As the top square commutes we have
+	 Finally the linear map $A$ is given by moving the last coordinate to the front and hence has determinant $(-1)^{n-1}$.  Hence, by Lemma \ref{lem:orient-linearMapsOnSmashProducts} we conclude that $(\overline{A}\wedge \id_Y)^*=(-1)^{n-1}\cdot \id$. Hence $B^*=(\overline{\pi_S}\wedge \id_Y)^*\circ (-1)^{n-1}\cdot \id\circ {(\overline{\pi_S}\wedge \id_Y)^*}^{-1}=(-1)^{n-1}\cdot \id$, as it is the conjugation of $(\overline{A}\wedge \id_Y)^*$ via an isomorphism (Alternatively one could say that $\pm \id$ commutes with group homomorphisms). As the top square commutes we have
 	\begin{equation*}
 		 (P\wedge \id_Y)^*\circ (\phi_{1,n-1}\wedge \id_Y)^*=(-1)^{n-1}(\phi_{n-1,1}\wedge \id_Y)^*\,.
 	\end{equation*} 
@@ -921,6 +929,21 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 	\end{align*}
 
 \end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \begin{lemma}\label{lem:morseFiltr-bottMapOnOrientedSuspension}
 	Let $V$ be an oriented real vector space of dimension $n\geq 1$, let $g:(0,1)\to \R$ be an orientation preserving diffeomorphism where $(0,1)$ is oriented as a subspace of $\R$ (e.g. $g(t)\coloneq \tan(\pi(t-\frac{1}{2}))$) and 
@@ -943,7 +966,7 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 		b(\sigma_n(\beta_V))=e(V) G_V^*(\beta_{\R\oplus V})\quad \in \tilde{K}^{-(n+1)}(\Sigma \overline{V})
 	\end{equation*}
 
-	In the notation of Lemma \ref{lem:orient-compactificationOfProduct}, the map $G_V$ is given by $ \Xi^{-1}\circ (\overline{g}\wedge \id_{\overline{V}})$, where $\overline{g}$ is the extension $I/\partial I\to \overline{\R}$ of $g$ with $\overline{g}(\infty)=\infty$.
+	In the notation of Lemma \ref{lem:orient-compactificationOfProduct}, the map $G_V$ is given by $ \Xi^{-1}\circ (\overline{g}\wedge \id_{\overline{V}})$, where $\overline{g}$ is the extension $I/\partial I=\overline{(0,1)}\to \overline{\R}$ of $g$ with $\overline{g}(\infty)=\infty$.
 	Let $A$ be an isomorphism $V\to W$. Then using the naturality of $\Xi$ (we omit its indices) we can conclude that:
 	\begin{align*}
 		G_W\circ (\id \wedge \overline{A})
@@ -956,7 +979,7 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 
 	Now by Corollary \ref{cor:orient-mapsbetweenabstractVectorSpacesOnKOrientations} we know that 
 	$\overline{A}^*\beta_W=\sign(\det(A))\beta_V$ and $\overline{\id\oplus A}^*(\beta_{\R\oplus W})=\sign\det(A)\beta _{\R\oplus V}$.
-	Now $b$ and $\sigma_n$ are natural, hence commute with topological induced maps:
+	Now $b$ and $\sigma_n$ are natural, hence commute with topologically induced maps:
 	\begin{align*}
 		(\id\wedge \overline{A})^* \circ b\circ \sigma_n (\beta_W)
 		&=b\circ \sigma_n\circ (\overline{A}^*\beta_W)=\sign \det(A) \cdot b\circ \sigma_n (\beta_V)\\
@@ -965,7 +988,7 @@ Then for all $n\geq 1$ the connecting homomorphism $\delta :\tilde{K}^{-n}(Y)\to
 		=G_V^*\circ\overline{ (\id \oplus {A})}^*\beta_{\R\oplus W}\\
 		&=\sign(\det(A))\cdot G_V^*\beta_{\R\oplus V}
 	\end{align*}
-	We now claim that for fixed $n$ the signs $e(V)$ and $e(W)$ defined above agree (and are thereby independent of the chosen vector space). For this we consider the diagram below, that commutes by the considerations above (naturality of $b$ and $\sigma_n$ and $\Xi$):
+	We now claim that for fixed $n$ the signs $e(V)$ and $e(W)$ defined above agree (and are thereby independent of the chosen vector space). For this we consider the diagram below, which commutes by the considerations above (naturality of $b$ and $\sigma_n$ and $\Xi$):
 \begin{center}
 	\begin{tikzcd}
 	\rK^{-n}(\overline W) \arrow[r,"b\circ\sigma_n"] \arrow[d,"\overline A^*"'] & \rK^{-(n+1)}(\Sigma\overline W) \arrow[d,"(\id\wedge\overline A)^*"] & \rK^{-(n+1)}(\overline{\R\oplus W}) \arrow[l,"G_W^*"'] \arrow[d,"\overline{\id\oplus A}^*"] \\
@@ -1003,23 +1026,23 @@ This lets us compute:
 		(d_1,\dots d_{n+1},s_1,y)&\mapsto(\underbrace{d_1}_{S^1},\underbrace{d_2}_{S^1},\underbrace{d_3,\dots,d_{n+1},s_1}_{S^{n}},\underbrace{y}_{Y})
 	\end{align*} where $d_1$ and $d_2$ correspond to $\beta$. 
 	
-	The right side is defined in Definition \ref{def:kTheo-lowerExternalProduct} as the reduced external product pulled back along a switch of coordinates that swiches the sphere $S^n$ coming from $x\in \rK(S^n\wedge Y)$ with the sphere $S^1$ corresponding to $\beta_1$, or in our notation:
+	The right side is defined in Definition \ref{def:kTheo-lowerExternalProduct} as the reduced external product pulled back along a switch of coordinates that switches the sphere $S^n$ coming from $x\in \rK(S^n\wedge Y)$ with the sphere $S^1$ corresponding to $\beta_1$, or in our notation:
 		\begin{align*}
 		S^{n+1}\wedge S^1\wedge Y &\to S^1\wedge S^1\wedge S^n\wedge Y \\
-		(d_1,\dots d_{n+1},s_1,y)&\mapsto (\underbrace{d_1}_{S^1},\underbrace{s_1}_{S^1},\underbrace{d_2,d_{n+1}}_{S^n},\underbrace{y}_{Y})
+		(d_1,\dots d_{n+1},s_1,y)&\mapsto (\underbrace{d_1}_{S^1},\underbrace{s_1}_{S^1},\underbrace{d_2,\dots,d_{n+1}}_{S^n},\underbrace{y}_{Y})
 	\end{align*}
 
-	Hence, we can translate $\beta_1 \boxtimes \sigma_n(x)$ into $\beta \boxtimes_{1,n} x$ by pulling back along $P\wedge \id_Y$ , whilst $P$ as a linear map between vector spaces has determinant $(-1)^n$ ( we need to move $s_1$ past $n$ basis vectors corresponding to $d_2,\dots d_{n+1}$), letting us apply Lemma \ref{lem:orient-linearMapsOnSmashProducts} to conclude its pullback is the identity times $(-1)^n$. With $x=\beta_V$ we have that
+	Hence, we can translate $\beta \boxtimes \sigma_n(x)$ into $\beta_1 \boxtimes_{1,n} x$ by pulling back along $P\wedge \id_Y$ , where $P$ ednotes the coordinate permutation and hence is a linear map between vector spaces whith determinant $(-1)^n$ (we need to move $s_1$ past $n$ basis vectors corresponding to $d_2,\dots d_{n+1}$). This lets us apply Lemma \ref{lem:orient-linearMapsOnSmashProducts} to conclude its pullback is the identity times $(-1)^n$. With $x=\beta_V$ we have that
 	\begin{equation*}
 		b\circ \sigma_n(\beta_V)=(-1)^n\beta_1\boxtimes \beta_V=(-1)^nG_V^*\beta_{\R\oplus V}
 	\end{equation*}
 	and hence $e_n=(-1)^n$.
 \end{proof}
 \begin{lemma}\label{lem:morseFiltr-contributionOfASigleFlowLine}
-	Let $n\coloneq \ind_p\geq 1$, $V_j\subseteq S(q\to)$ an oriented transversal disk arround $x_j$ as in Remark \ref{def:morseFiltr-defiunitionVj}, $x_j\in W(q\to p)$ and denote the flow line through $x_j$ by $\gamma_j\in \mathcal{M}(q\to p)$. Let $l_j:S(q\to)\to V_j/\partial V_j$ be the collapse and $\delta$ be the connecting homomorphism of the pair $(D_q,S(q\to))$. Then 
+	Let $n\coloneq  \inf_p(f)\geq 1$, $V_j\subseteq S(q\to)$ an oriented transversal disk around $x_j$ as in Definition \ref{def:morseFiltr-defiunitionVj}, $x_j\in W(q\to p)$ and denote the flow line through $x_j$ by $\gamma_j\in \mathcal{M}(q\to p)$. Let $l_j:S(q\to)\to V_j/\partial V_j$ be the collapse and $\delta$ be the connecting homomorphism of the pair $(D_q,S(q\to))$. Then 
 	\begin{equation*}
 		b\circ \delta\circ l_j^*(o_{V_j})=e(\gamma_j)o_{D_q}\,,
-	\end{equation*} where $o_{D_q}=(g_q^{-1})^*(\beta_{n+1})$ with $g_q:S^{n+1}\to D_q/ S(q\to)$ as in Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c), and $o_{V_j}=(g_j^{-1})^*(\beta_n)$ as in Remark \ref{def:morseFiltr-defiunitionVj}. Said different, the diagram commutes:
+	\end{equation*} where $o_{D_q}=(g_q^{-1})^*(\beta_{n+1})$ with $g_q:S^{n+1}\to D_q/ S(q\to)$ as in Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c), and $o_{V_j}=(g_j^{-1})^*(\beta_n)$ as in Definition \ref{def:morseFiltr-defiunitionVj}. In other words, the diagram commutes:
 	\begin{center}
 		\begin{tikzcd}
 \tilde{K}^{-n}(V_j/\partial V_j) \arrow[r,"l_j^*"] \arrow[rrd, "o_{V_j}\mapsto e(\gamma_j)(o_{D_q})"', sloped, pos=0.5] & \tilde{K}^{-n}(S(q\to)) \arrow[r, "\delta"] & {{K}^{-n+1}(D_q,S(q\to))} \arrow[d, "b"] \\
@@ -1027,6 +1050,37 @@ This lets us compute:
 \end{tikzcd}
 	\end{center}
 \end{lemma}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \begin{proof}By Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} we know that the map $g_q$ restricts to an orientation preserving diffeomorphism over the set $\{x\in D_q \mid \tau(x)>T_q\}$ for some $T_q\geq 0$. Let $T_0>2T_q$ and define the maps 
 	\begin{equation*}
@@ -1047,14 +1101,14 @@ that
 \end{align}
 Now we can calculate $F: D_q\big/S(q\to )\to \overline{R\oplus Q^p_{x_j}}$ explicitly:
 \begin{equation*}
-	F(z)\mapsto \begin{cases}
-		[g(1-s(z)),h_j\circ l_j\circ r(z)]&
+	F(z)\,= \,\begin{cases}
+		(g(1-s(z)),h_j\circ l_j\circ r(z))&
         \text{ if }
         \underbrace{s(z)<1}_{\text{condition on } r} 
         \text{ and }\underbrace{s(z)\neq 0}_{\text{condition on } g} \Leftrightarrow 0<\tau(z)<T_0\,,\\
 		[R\oplus Q^p_{x_j}]& \text{ else}\,,
 	\end{cases}
-\end{equation*} where $g$ denotes a orientation preserving diffeomorphism $(0,1)\to \R$. We may assume that $g(0)=\sfrac{1}{2}$. (By assuming $g=tan(\pi(t-\splitfrac{1}{2}))$. 
+\end{equation*} where $g$ denotes a orientation preserving diffeomorphism $(0,1)\to \R$. We may assume that $g(\sfrac{1}{2})=0$. (By assuming $g=\tan(\pi(t-\splitfrac{1}{2}))$). 
 Gemoetrically, the map $g(1-s(z))$ increases, as we move towards $S(q\to)$. This is the place, where we make sure to point the first basis vector downward, and builds the geometric bridge to the morse co-boundary map. 
 But now $F(z)=0$, if and only if $s(z)=\sfrac{1}{2}$ meaning that $2\tau(z)=T_0$ and $\rho(z)=x_j$ meaning that $F^{-1}(0)=\{\phi_{-\frac{1}{2}T_0}(x_j)\}=\{\hat{x}_j\}$.
  Let $(w_1,\dots ,w_n)$ be a positive basis of $T_{x_j}V_j=T_{x_j}S(q\to)$. By Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (a) and (b) we have that $\diff(\tau)(-\grad(f))=-1$ and $s(\hat{x_j})=\frac{1}{2}$. 
@@ -1100,6 +1154,15 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 \end{equation*}
 
 \end{proof}
+
+
+
+
+
+
+
+
+
 \todo{local frames are oriented with respect to the subspace orientation, iff in any fiber, the base is oriented}
 
 
@@ -1145,7 +1208,7 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 			\end{tikzcd} 
 			\label{diag:morseFiltr-boundaryMapsummonds}
 		\end{fdiagram}
-		(for the case $k-1=\ind(p)=0$ we have the same argument, where we interchange the order $b\circ (-)\to (-)\circ b$ such that the triple boundary maps are all defined). 
+		(for the case $k-1= \ind_p(f) =0$ we have the same argument, where we interchange the order $b\circ (-)\to (-)\circ b$ such that the triple boundary maps are all defined). 
 		Now $i^*_{C^{qp},B^{qp}}$ is an isomorphism: First we notice that the inclusion $i_{C^{qp},B^{qp}}$ factors over $(N_q,L_q)$: 
 		$(W(q\to)\cap N_q,S(q\to))=(D_q,S(q\to))$ is contained in $(N_q,L_q)$, as $N_q=N^k\cap U_q$ where $U_q$ was a neighbourhood of $D_q$ and $N^k$ containes $D_q$ by definition. Furthermore  $(N_q,L_q)$ is contained in $(C^{qp},B^{qp})=(N_q\cup N_p,L_q \cup N_p)$ by definition again. 
 		Let $i: (D_q,S(q\to)) \to (N_q,L_q)$ and $j:  (N_q,L_q) \to (C^{qp},B^{qp})$ demote the inclusions. Then obviously, $j^*$ is an isomorphism (the pairs viewed as pointed spaces where the second is qoutiend out are homeomorphic). Hence, $ i^*_{C^{qp},B^{qp}}$ is an isomorphism if $i^*:K^{-k}(N_q,L_q)\to K^{-k}(D_q,S(q\to))$ is an isomorphism. Notice how the image and domain of $i^*$ are infinit cyclic. The first is generated by $\alpha_q$ and the second by $o_{D_q}$ (The element $o_{D_q}$ is defined in Remark \ref{rem:morseFiltr-orientDQwithGQ}). Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks} gives us now that 
@@ -1159,7 +1222,7 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 			S(q\to)\Big/S(q\to)\setminus \bigcup\limits_j \inti(V_j)\cong \bigvee_j \big(V_j/\partial V_j\big)\,
 		\end{equation*}being a pointed sum, the map $\delta^2_{triple}$ is a sum of the functions $f^j\circ i_j^*$ where the $f^j:K^{-\lambda_p}\left[ V_j,\partial V_j \right]\to K^{-\lambda_q}\left[W(q\to)\cap N_q,S(q\to) \right]$ are defined to be $\delta^2_{triple}\circ c_j^*$.
 		
-		Now we will inspect said composition more closely, for which we need to dive into the definition of the triple connecting homomorphism, which was given by the composition of the connecting homomophism of the pair after the pullback alng the inclusion. Now assume $k-1=\ind(p)\geq 1$. 
+		Now we will inspect said composition more closely, for which we need to dive into the definition of the triple connecting homomorphism, which was given by the composition of the connecting homomophism of the pair after the pullback alng the inclusion. Now assume $k-1= \ind_p(f) \geq 1$. 
 \begin{fdiagram}
 \begin{adjustbox}{max width=\textwidth}
 
@@ -1212,7 +1275,7 @@ The Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks} gives us the
 By the earlyer considerations we are done for the case where $k\geq 2$. 
 
 
-Now back to the case $k=1$, that is $\ind(p)=0$ and $\ind(q)=1$. This proof follows the same steps as the general $k\geq2$ Case. So wulist it looks long it shouldnt be to hard to follow. Here $T^u_pM=0$ and $\det(T^u_pM)=\R$, so the chosen orientation of $T^u_pM$ is a sign $s_p\in\{\pm 1\}$. The definitions that were made extend to this case as follows:
+Now back to the case $k=1$, that is $ \ind_p(f) =0$ and $ \ind_q(f) =1$. This proof follows the same steps as the general $k\geq2$ Case. So wulist it looks long it shouldnt be to hard to follow. Here $T^u_pM=0$ and $\det(T^u_pM)=\R$, so the chosen orientation of $T^u_pM$ is a sign $s_p\in\{\pm 1\}$. The definitions that were made extend to this case as follows:
 \begin{enumerate}[(i)]
 	\item A pair $(X,\emptyset)$ is read as the pointed space $X^+=X\sqcup\{+\}$. In particular $K^{-n}(X)=\tilde{K}^{-n}(X^+)$ and $K^{-n}(X,Y)=K^{-n}(X^+,Y^+)$.
 	\item $\overline{T^u_pM}=S^0$, where $0\in T^u_pM$ is the point that is not the base point, and $\beta_{T^u_pM}\coloneq s_p\cdot \beta_0\in \tilde{K}^0(S^0)$.
