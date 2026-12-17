@@ -70,10 +70,10 @@ be a short exact sequence of vector spaces and $\mathfrak{a}$ be a basis of $A$,
 \end{proof}
 
 \begin{definition}
-    Let $\pi: E\to X$ and $\pi':E'\to X'$ be two oriented vector bundles, $f:X\to X'$ continouos, and $\Phi:E\to E'$ a morphism of vector bundles over $f$ such that for all $x$, $\Phi_x$ is an isomorphism of vector bundles. Then we call $\Phi$ orientation preserving, if and only if $\Phi_x:E_x\to E'_{f(x)}$ is an orientation preserving map between oriented vector spaces, that inherit their orientation from the bundles via Lemma \ref{def:orient-orientedVectorBundle} for all $x\in X$. 
+    Let $\pi: E\to X$ and $\pi':E'\to X'$ be two oriented vector bundles, $f:X\to X'$ continuous, and $\Phi:E\to E'$ a morphism of vector bundles over $f$ such that for all $x$, $\Phi_x$ is an isomorphism of vector bundles. Then we call $\Phi$ orientation preserving, if and only if $\Phi_x:E_x\to E'_{f(x)}$ is an orientation preserving map between oriented vector spaces, that inherit their orientation from the bundles via Lemma \ref{def:orient-orientedVectorBundle} for all $x\in X$. 
 \end{definition}
 \begin{proposition}[Equivalent Definition]\label{def:orient-orientedMorphismOfBundlesEquivalentDef}
-    Let $s$ and $t$ be non-vanishing sections into the determinant bundle that represent orientations of the oriented vector bundles $\pi: E\to X$ and $\pi':E'\to X'$, $f:X\to Y$ be continuous and $\Phi: E\to E'$ be a bundle morphism over $f$. Then for all $x\in X$ there exists a $\lambda(x)\in \R\setminus \{0\}$ such that $\Lambda^{\rank(E)}(\Phi)(s(x))=\lambda(x)t(f(x))$. The map $x\mapsto \lambda(x)$ is continouos, as $\lambda=\frac{\Lambda^{\rank(E)}(\Phi)\circ s}{t\circ f}$ is continouos (one can check this in a local frame of $\det(E')$) and non-vanishing. Thereby its sign is locally constand. Hence, if $X$ is connected, then $\Phi$ is oriented, if for \textbf{any} $x\in X$ $\Phi_x$ is an orientation preserving map between oriented vector spaces, that inherit their orientation from the bundles via Lemma \ref{def:orient-orientedVectorBundle}
+    Let $s$ and $t$ be non-vanishing sections into the determinant bundle that represent orientations of the oriented vector bundles $\pi: E\to X$ and $\pi':E'\to X'$, $f:X\to X'$ be continuous and $\Phi: E\to E'$ be a bundle morphism over $f$ that is an isomorphism in every fiber. Then for all $x\in X$ there exists a $\lambda(x)\in \R\setminus \{0\}$ such that $\Lambda^{\rank(E)}(\Phi)(s(x))=\lambda(x)t(f(x))$. The map $x\mapsto \lambda(x)$ is continuous, as $\lambda=\frac{\Lambda^{\rank(E)}(\Phi)\circ s}{t\circ f}$ is continuous (one can check this in a local frame of $\det(E')$) and non-vanishing. Thereby its sign is locally constant. Hence, if $X$ is connected, then $\Phi$ is oriented, if for \textbf{one} $x\in X$ $\Phi_x$ is an orientation preserving map between oriented vector spaces, that inherit their orientation from the bundles via Lemma \ref{def:orient-orientedVectorBundle}
 \end{proposition}
 \begin{proposition}
 	Let 
@@ -285,7 +285,7 @@ Hence,if we define $\Theta \coloneq AS\circ \Xi\wedge \id_Z$ we get
 An orientation of $V$ induces a K-theoretic orientation.
 \end{remark}
 \begin{proof}
-Let $v$ and $v'$ be two equivalent orientations over $V$. Then $M^v_{v'}\simeq \id_V$, since $\GL_{\R}(V)$ has exactly two connected components seperated by the sign of the determinant. (This is a standart theorem for the isomorphic $\GL_m(\R)$). Let $H$ be a homotopy from $M^v_{v'}\simeq \id_V$ given by a continouos path $A:I\to \GL(V)$ with $A(0)=\id$ and $A(1)=M^v_{v'}$.I.e.\ $H:V\times I \to V$ is of the form $H(x,t)=A(t)(x)$. Now extend this homotopy to the following:
+Let $v$ and $v'$ be two equivalent orientations over $V$. Then $M^v_{v'}\simeq \id_V$, since $\GL_{\R}(V)$ has exactly two connected components seperated by the sign of the determinant. (This is a standart theorem for the isomorphic $\GL_m(\R)$). Let $H$ be a homotopy from $M^v_{v'}\simeq \id_V$ given by a continuous path $A:I\to \GL(V)$ with $A(0)=\id$ and $A(1)=M^v_{v'}$.I.e.\ $H:V\times I \to V$ is of the form $H(x,t)=A(t)(x)$. Now extend this homotopy to the following:
 \begin{equation*}
 	\overline{H}:\overline{V}\times I \to \overline{V}\,,\quad (\infty,t)\mapsto \infty\,.
 \end{equation*} Now $H$ is a proper homomorphism into a locally compact space and hence the extension $\tilde{H}:\overline{V\times I}\to \overline{V}$ is continuous. Let $q:\overline{V}\times I\to \overline{V\times I}$ be the collaps of $\{\infty\}\times I$ to $\infty$. Then we have that $\overline{H}=\tilde{H}\circ q$ and hence $\overline{H}$ is continuous. Now let $\kappa_v$ be the coordinate map $V \to \R^m$ that maps each vector to its coordinate representation. Then we have the up to homotopy commutative diagram:
@@ -495,7 +495,7 @@ By definition of the infimum there exists a $s_0\in ( \mu(v),s]$ with $s_0^{-1}v
         \norm{\iota(v)}
         =\frac{\norm{v}}{\mu(v)^2} \xrightarrow[ \norm{v}\to \infty ]{ ~} 0\,.
     \end{equation*} 
-    The same argument gives us continuouty of our inverse function. Alternitively we can argue that $\iota$ is a continouos bijection from a compact space to a Hausdorr space and thereby a homeomorphism. Finally, $\overline{U}$ is convex and compact and thereby contractible.
+    The same argument gives us continuouty of our inverse function. Alternitively we can argue that $\iota$ is a continuous bijection from a compact space to a Hausdorr space and thereby a homeomorphism. Finally, $\overline{U}$ is convex and compact and thereby contractible.
 \end{proof}
 
 \begin{definition}[Admissible Neighbourhoods]
