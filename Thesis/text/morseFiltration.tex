@@ -256,19 +256,19 @@ This index pair is in fact a compact pair, since $(N_q,L_q)\cong  (D^{ s}_\epsil
 Furthermore, the index pair $(N_q,L_q)$ is homotopically equivalent to $\overline{T^u_qM}$, which is clear, as $(D^{u}_{\epsilon},\partial D^{u}_{\epsilon} ) \simeq \overline{T^u_qM}$ by mapping $\R^{ \ind_{q}(f) }\to T^u_qM$ via $\restr{\diff \phi^{-1}}{0}\circ R_0$, where $R_0:\R^m\to T_0\R^m$ is the linear identification from Definition \ref{def:vb-linearIdentification}. Finally, we just need to stretch the ball to infinity. 
 
 
-We know the K-group of such a pair for any $l\in \N$ to be:
+We know the K-group of such a pair for any $l\in \Z$ to be:
 	\begin{align} \label{eq: homology of index pair of critical point}
-		K^{-l}(N_q,L_q)\cong \rK^{-l}(\overline{T^u_qM})\cong \begin{cases}
+		K^{l}(N_q,L_q)\cong \rK^{l}(\overline{T^u_qM})\cong \begin{cases}
 			\Z & \text{if } l-k\in 2\Z,\\
 			0& \text{else. }
 		\end{cases}
 	\end{align}
 	Notice that for $k=0$ we need to consider $\partial D^k=\emptyset$ to get an index pair. That's why we let $\partial$ denote the manifold boundary instead of the topological boundary. However, now we can identify for all $k$: \begin{equation} \label{ kritical points as direct sum of homology groups}
-		C^{k}(M,\mathfrak{A},\K^{-l}(pt))=\bigoplus_{ \Crit_k(f)} \Z \cong \bigoplus_{q\in \Crit_k(f)} K^{-k}(N_q,L_q).
+		C^{k}(M,\mathfrak{A},K^{l}(pt))=\bigoplus_{ \Crit_k(f)} \Z \cong \bigoplus_{q\in \Crit_k(f)} K^{k}(N_q,L_q).
 	\end{equation}
 	Or using the language of connected simple systems, we have the identification 
 	\begin{equation} 
-		C^{k}(M,\mathfrak{A},K^{-l}(pt))\cong \bigoplus_{q\in \Crit_k(f)} K_{\#}^{-k}(\mathcal{IP}_q)\,,
+	C^{k}(M,\mathfrak{A},K^{l}(pt))\cong \bigoplus_{q\in \Crit_k(f)} K_{\#}^{k}(\mathcal{IP}_q)\,,
 	\end{equation}where the isomorphism can be read as an isomorphism of canonical isomorphism classes with the left-hand side viewed as an object of $\CIAB$ consists of only one group. 
 \end{remark}
 \begin{remark}\label{rem:morseFiltr-indexPairForDifferentChart}
@@ -289,23 +289,23 @@ We know the K-group of such a pair for any $l\in \N$ to be:
 	\end{equation*} a generator of $\pcomp{a}$. If all $s_i$ together generate $a$, then all $\pcomp{(s_i)}$ together build up $\pcomp{S}$. 
 \end{definition}
 \begin{remark} \label{rem:MorseFiltr-ProductStruktureOfKIPk}
-	In Remark \ref{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets} we established an isomorphism for any $l\in \N$
+	In Remark \ref{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets} we established an isomorphism for any $l\in \Z$
 	\begin{equation*}
-		C^k(M,\mathfrak{A},\rK^{-l}(pt))\to \bigoplus_{q\in \Crit_k(f)}K^{-k}_{\#}(\mathcal{IP}_q)\,.
+		C^k(M,\mathfrak{A},K^{l}(pt))\to \bigoplus_{q\in \Crit_k(f)}K^{k}_{\#}(\mathcal{IP}_q)\,.
 	\end{equation*} Now notice, that the disjoint union of all index pairs $\sqcup_{q\in \Crit_k(f)} (N_q,L_q)$ is an index pair for $\Crit_k(f)$. 
 	Hence the group isomorphism given by the additivity of K-theory by Theorem \ref{thm:kTheo-pointedAdditivity} gives us a natural isomorphism 
 	\begin{equation*}
-		\bigoplus_{q\in \Crit_k(f)} \rK^{-k}(N_q/L_q) \to \rK^{-k}(\bigvee_{q\in \Crit_k(f)} (N_q/L_q))
+		\bigoplus_{q\in \Crit_k(f)} \rK^{k}(N_q/L_q) \to \rK^{k}(\bigvee_{q\in \Crit_k(f)} (N_q/L_q))
 	\end{equation*} which in turn defines a natural isomorphism of isomorphism classes of groups
 	\begin{equation*}
-		\bigoplus_{q\in \Crit_k(f)}K^{-k}_{\#}(\mathcal{IP}_q) \to K^{-k}_{\#}(\mathcal{IP}_k)
-	\end{equation*} Hence, the class $K^{-k}_{\#}(\mathcal{IP}_k)$ satisfies the property of a coproduct with the maps
+		\bigoplus_{q\in \Crit_k(f)}K^{k}_{\#}(\mathcal{IP}_q) \to K^{k}_{\#}(\mathcal{IP}_k)
+	\end{equation*} Hence, the class $K^{k}_{\#}(\mathcal{IP}_k)$ satisfies the property of a coproduct with the maps
 	\begin{align*}
-		\pcomp{i_q}\coloneq \pcomp{(c_q^*)}:\rK^{-k}_{\#}(\mathcal{IP}_{q})&\to K^{-k}_{\#}(\mathcal{IP}_k) \quad\text{ where }\\
+		\pcomp{i_q}\coloneq \pcomp{(c_q^*)}:K^{k}_{\#}(\mathcal{IP}_{q})&\to K^{k}_{\#}(\mathcal{IP}_k) \quad\text{ where }\\
 		c: \bigvee_{r\in \Crit_k}(N_r/L_r)& \to N_q/L_q\quad \text{ is the collapse,}
 	\end{align*}and the properties of the product with the maps
 	\begin{align*}
-		\pcomp{pr_q}\coloneq \pcomp{(i_q)^*}:K^{-k}_{\#}(\mathcal{IP}_k) &\to \rK^{-k}_{\#}(\mathcal{IP}_{q})\quad\text{ where }\\
+		\pcomp{pr_q}\coloneq \pcomp{(i_q)^*}:K^{k}_{\#}(\mathcal{IP}_k) &\to K^{k}_{\#}(\mathcal{IP}_{q})\quad\text{ where }\\
 		i_q: N_q/L_q & \to \bigvee_{r\in \Crit_k}(N_r/L_r)\text{ is the inclusion.}
 	\end{align*}
 \end{remark}
@@ -328,20 +328,20 @@ We know the K-group of such a pair for any $l\in \N$ to be:
 \begin{remark}[Generators for Canonical Isomorphism Classes]\label{rem:MorseFiltr-canonicalIdentificationOfMorseChainGrou}
 	Hence, there is an isomorphism 
 	\begin{equation*}
-		C^k(M,\mathfrak{A},K^{-l}(pt))\to K^{-(k+l)}_{\#}(\mathcal{IP}_k)\,.
-	\end{equation*} This isomorphism can be made natural. For this we need to establish a natural generating set of $K^{-k}_{\#}(\mathcal{IP}_k)$, which is done by defining a generating set for any (and thereby for all) groups in $K^{-k}_{\#}(\mathcal{IP}_k)$. We pick the group $\rK^{-k}(\bigvee_{q\in \Crit_k(f)} (N_q/L_q))$. Additivity tells us that a generating set is given by including generators of the summands $\rK^{-k}(N_q/L_q)$. Now for each summand we have the isomorphism $\tilde{K}^{- \ind_{q}(f) }(N_q/L_q)\cong \tilde{K}^{- \ind_{q}(f) }(\overline{T^u_qM})$, which is natural and described in Remark \ref{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets}. Hence, if $T^u_qM$ is oriented, Corollary \ref{cor:orient-vectorspaceOrientationInducesKtheoreticOrientation} gives us just what we need, making the map canonical. The generator is then given by pulling back the generator of $K^{-\ind_q}(\overline{T^u_qM})$ along the map of pairs:
+		C^k(M,\mathfrak{A},K^{l}(pt))\to K^{k+l}_{\#}(\mathcal{IP}_k)\,.
+	\end{equation*} This isomorphism can be made natural. For this we need to establish a natural generating set of $K^{k}_{\#}(\mathcal{IP}_k)$, which is done by defining a generating set for any (and thereby for all) groups in $K^{k}_{\#}(\mathcal{IP}_k)$. We pick the group $\rK^{k}(\bigvee_{q\in \Crit_k(f)} (N_q/L_q))$. Additivity tells us that a generating set is given by including generators of the summands $\rK^{k}(N_q/L_q)$. Now for each summand we have the isomorphism $\tilde{K}^{\ind_{q}(f) }(N_q/L_q)\cong \tilde{K}^{\ind_{q}(f) }(\overline{T^u_qM})$, which is natural and described in Remark \ref{rem:morseFiltr-criticalPointsAsIsolatedCompactInvariantSubsets}. Hence, if $T^u_qM$ is oriented, Corollary \ref{cor:orient-vectorspaceOrientationInducesKtheoreticOrientation} gives us just what we need, making the map canonical. The generator is then given by pulling back the generator of $K^{\ind_q(f)}(\overline{T^u_qM})$ along the map of pairs:
 	\begin{align*}
 	 \kappa_q\coloneq  \restr{\diff \psi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u \circ \psi	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})
-	\end{align*} where $\mathrm{pr}_u$ is the projection onto the unstable coordinates and $s$ is the stretching $x\mapsto  (\frac{x}{\epsilon-\norm{x}})$ with $\restr{\diff s}{0}=\frac{1}{\epsilon}\Idm$. So for every critical point $q\in \Crit_k(f)$ we get a generator of $\alpha_q\in \tilde{K}^{- \ind_{q}(f) }(N_q/L_q)$ which pulls back along the collapsing map $c_q^*(\alpha_q)\in \rK^{-k}(\bigvee_{r\in \Crit_k}(N_r/L_r))$and then induces an element in $K^{-k}_{\#}(\mathcal{IP}_k)$. 	
+	\end{align*} where $\mathrm{pr}_u$ is the projection onto the unstable coordinates and $s$ is the stretching $x\mapsto  (\frac{x}{\epsilon-\norm{x}})$ with $\restr{\diff s}{0}=\frac{1}{\epsilon}\Idm$. So for every critical point $q\in \Crit_k(f)$ we get a generator of $\alpha_q\in \tilde{K}^{\ind_{q}(f) }(N_q/L_q)$ which pulls back along the collapsing map $c_q^*(\alpha_q)\in \rK^{k}(\bigvee_{r\in \Crit_k}(N_r/L_r))$and then induces an element in $K^{k}_{\#}(\mathcal{IP}_k)$. 	
 	We denote said element as $(\alpha_q^{(N_q,L_q)})_{\#}$ and call it the \textbf{canonical generator corresponding} to $q$. 
 	
-	Notice the abuse of notation here, where $(\alpha_q^{(N_q,L_q)})_{\#}$ can either be an element of $K^{-k}_{\#}(\mathcal{IP}_k)$, or a generator of $K^{-k}_{\#}(\mathcal{IP}_{\{q\}})$. Those two meanings are related in the following sense: 
+	Notice the abuse of notation here, where $(\alpha_q^{(N_q,L_q)})_{\#}$ can either be an element of $K^{k}_{\#}(\mathcal{IP}_k)$, or a generator of $K^{k}_{\#}(\mathcal{IP}_{\{q\}})$. Those two meanings are related in the following sense: 
 	\begin{align*}
-		\pcomp{(c_q^*)}((\alpha_q^{(N_q,L_q)})_{\#})=(\alpha_q^{(N_q,L_q)})_{\#}\in K^{-k}_{\#}(\mathcal{IP}_k)\\
-		\pcomp{(i_q^*)}((\alpha_q^{(N_q,L_q)})_{\#})=(\alpha_q^{(N_q,L_q)})_{\#}\in K^{-k}_{\#}(\mathcal{IP}_{\{q\}})
+		\pcomp{(c_q^*)}((\alpha_q^{(N_q,L_q)})_{\#})=(\alpha_q^{(N_q,L_q)})_{\#}\in K^{k}_{\#}(\mathcal{IP}_k)\\
+		\pcomp{(i_q^*)}((\alpha_q^{(N_q,L_q)})_{\#})=(\alpha_q^{(N_q,L_q)})_{\#}\in K^{k}_{\#}(\mathcal{IP}_{\{q\}})
 	\end{align*}
 \end{remark}
-	We could have picked another refined Morse chart, or another $\epsilon$ and hence another index pair $(N_q',L_q')$ of $q$. This would give another generator $\alpha_q'^{(N_q',L_q')}\in \tilde{K}^{- \ind_{q}(f) }(N_q'/L_q')$. However, as canonical generators, they would agree: For this we need to check the following: let $h:N_q/L_q\to N_q'/L_q'$ be the homotopy equivalence from Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}. In their summands, $\alpha_q'^{(N_q',L_q')}$ and $\alpha_q^{(N_q,L_q)}$ are generators, and as $h^*$ induces an isomorphism we have $h^*(\alpha_q'^{(N_q',L_q')})=\pm \alpha_q^{(N_q,L_q)}$. So we need to show that the sign here is $+$. Whilst we could brute force a calculation here using the single preimage Lemma \ref{lem:orient-singleRegularPreimage} we will later in Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} prove said statement a bit more elegant.
+	We could have picked another refined Morse chart, or another $\epsilon$ and hence another index pair $(N_q',L_q')$ of $q$. This would give another generator $\alpha_q'^{(N_q',L_q')}\in \tilde{K}^{\ind_{q}(f) }(N_q'/L_q')$. However, as canonical generators, they would agree: For this we need to check the following: let $h:N_q/L_q\to N_q'/L_q'$ be the homotopy equivalence from Theorem \ref{thm:morseFiltr-homotopyEquivalenceOfIndexPairs}. In their summands, $\alpha_q'^{(N_q',L_q')}$ and $\alpha_q^{(N_q,L_q)}$ are generators, and as $h^*$ induces an isomorphism we have $h^*(\alpha_q'^{(N_q',L_q')})=\pm \alpha_q^{(N_q,L_q)}$. So we need to show that the sign here is $+$. Whilst we could brute force a calculation here using the single preimage Lemma \ref{lem:orient-singleRegularPreimage} we will later in Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} prove said statement a bit more elegant.
 \begin{remark}
 The independence of the chosen Morse chart was the main motivation for introducing the language of canonical isomorphism classes. 
 The book \cite{banyaga2004lectures} proves the homotopy equivalence of all index pairs and proceeds much as we do to show that singular homology and Morse homology are isomorphic, albeit in singular homology rather than complex K-theory. This is a written out version of Salamon's proof of said statement in \cite{Salamon1990}. 
@@ -353,17 +353,17 @@ Similar to us, they also introduce a generator for an index pair by orientation 
 \begin{definition}[From Morse to K-Theory] \label{def:MorseFiltr:TheIdentificationChi}
 	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$ and denote the one-point space by $pt$. On the generators $\Crit_k(f)$ we define the morphism of canonical isomorphism classes, where the left side consists of only one group:
 	\begin{equation*}
-		\Chi_0: C^k(M,\mathfrak{A}, K^{0}(pt))\,\to\, K_{\#}^{-k}(\mathcal{IP}_k)\,, \quad 
+		\Chi_0: C^k(M,\mathfrak{A}, K^{0}(pt))\,\to\, K_{\#}^{k}(\mathcal{IP}_k)\,, \quad 
 		q \mapsto 	
 			(\alpha_q^{(N_q,L_q)})_{\#}\,.
-	\end{equation*} For any $l\in \N$ this we define 
+	\end{equation*} For any $l\in \Z$ this we define 
 	\begin{align*}
-		\Chi: C^k(M,\mathfrak{A}, K^{-l}(pt))\,&\to\, K_{\#}^{-k-l}(\mathcal{IP}_k)\\
+		\Chi: C^k(M,\mathfrak{A}, K^{l}(pt))\,&\to\, K_{\#}^{k+l}(\mathcal{IP}_k)\\
 			&\begin{cases}
 				0&\text{ if $l$ is odd,}\\
-				b^{\frac{l}{2}}\circ \Chi_0 &\text{ if $l$ is even.}
+				P^{-\frac{l}{2}}\circ \Chi_0 &\text{ if $l$ is even.}
 			\end{cases}
-	\end{align*} Here we identified $C^k(M,\mathfrak{A}, K^{-l}(pt))$ with $C^k(M,\mathfrak{A}, K^{0}(pt))$ by $b^{\frac{l}{2}}$ in the coefficients.
+	\end{align*} Here we identified $C^k(M,\mathfrak{A}, K^{l}(pt))$ with $C^k(M,\mathfrak{A}, K^{0}(pt))$ by $P^{\frac{l}{2}}$ in the coefficients, where $P$ is the periodicity isomorphism from Proposition \ref{prop:kTheo-periodicityAllDegrees}.
 	Remark \ref{rem:morseFiltr-canonicalGeneratorsIndependOfChartAndEpsilon} ensures independence of the chosen $\epsilon$ and refined Morse chart that made up $(\alpha_q^{(N_q,L_q)})_{\#}$.
 \end{definition}
 
@@ -384,7 +384,7 @@ Similar to us, they also introduce a generator for an index pair by orientation 
 	\begin{enumerate}[(a)]
 		\item The critical points of $F$ are the critical points of $X$ (and thereby, in our case of $f$) and $F$ coincides with $f+c$ for $c\in \R$ in small neighbourhoods of those critical points,
 		\item $X$ is transversal to $F$ at level sets outside of critical points.
-		\item $F(r)=\ind_f(r)$ for all $r\in \Crit(F)=\Crit(f)$.
+		\item $F(r)=\ind_r(f)$ for all $r\in \Crit(F)=\Crit(f)$.
 	\end{enumerate} By (a), $\diff F(\grad(f))=\diff f (\grad(f))=\norm{\grad(f)}^2$ near critical points. Outside of critical points we have that $\diff F (-\grad(f))\neq 0$ and we conclude that $\diff F (-\grad(f))<0$ in each connected component that contains a point close to a critical point. Since $M$ is assumed to be compact, every connected component containes a point close to a critical one and thereby, all properties of an adapted Lyapunov function are satisfied by $\ell\coloneq F$.
 \end{proof}
 
@@ -556,25 +556,16 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 
 
 \begin{definition}[A Map of K-Groups]\label{def:morseFiltr-aMapOfKGroups}
-	For an index triple $(X,Y,Z)$ for $S_k$ we have $(Y,Z)\in \mathcal{IP}_{k-1}$ and $(X,Y)\in \mathcal{IP}_k$, and we define for $k\geq 2$ and $l\in \N$
-	\begin{align*}
-		\Delta^{k-1}_l: \pcomp{K^{-(k-1)-l}}(\mathcal{IP}_{k-1}) &\to  \pcomp{K^{-k-l}}(\mathcal{IP}_k) \\
-		\pcomp{\alpha }&\mapsto 
-			\begin{cases}
-				0 &\text{ if }l\in 2\N+1\,,	\\
-				\big(b\circ \delta_{triple}\big)_{\#}(\pcomp{\alpha})&\text{ else }
-			\end{cases}
-	\end{align*} where $\delta_{triple}:K^{-k+1-l}(Y,Z)\to K^{-k+2-l}(X,Y)$ is the triple connecting homomorphism and $b=\bottmap[]$. (From now on we omit the index $l$, as the even cases are all naturally isomorphic via applying the Bott map and in the odd case, both domain and codomain are trivial)
-	For $k=1$ we just rearrange the order to get 
+	For an index triple $(X,Y,Z)$ for $S_k$ we have $(Y,Z)\in \mathcal{IP}_{k-1}$ and $(X,Y)\in \mathcal{IP}_k$, 
+	and we define for $k\geq 1$ and $l\in \Z$
 	\begin{equation*}
-		\Delta^{0}\coloneq \big( \delta_{triple}\circ b\big)_{\#}:
-		\pcomp{K^{-l}}(\mathcal{IP}_{k-1})\to  \pcomp{K^{-1-l}}(\mathcal{IP}_k)\,,
-	\end{equation*} (notice by naturality, the order here does not matter. We just need to make sure that the triple connecting homomorphism is defined.)
+		\Delta^{k-1}_l\coloneq \big(\delta_{triple}\big)_{\#}: \pcomp{K^{k-1+l}}(\mathcal{IP}_{k-1}) \to  \pcomp{K^{k+l}}(\mathcal{IP}_k)\,,
+	\end{equation*} where $\delta_{triple}:K^{k-1+l}(Y,Z)\to K^{k+l}(X,Y)$ is the triple connecting homomorphism from Corollary \ref{cor:kTheo-tripleSequenceAllDegrees}. (From now on we omit the index $l$.)
 	This map is invariant under the chosen index triple (compare Remark \ref{rem:morseFiltr-invarianceOfTriple}). Index triples exist by Lemma \ref{morseFiltr-sublevelTripoleGivePairs}, together with the existence of index pairs of $S_k$ by Remark \ref{rem:morseFiltr-existenceOfIndexPairs}.
 
 	For $p\in \Crit_{k-1}(f)$ and $q\in \Crit_k(f)$ we call
 	\begin{equation*}
-		\pcomp{(\Delta^{k-1})^{q}_p}\coloneq \pcomp{(pr_q)}\circ \Delta^{k-1}\circ \pcomp{(i_p)}:\pcomp{K^{-(k-1)-l}}(\mathcal{IP}_{p})\to \pcomp{K^{-k-l}}(\mathcal{IP}_q)
+		\pcomp{(\Delta^{k-1})^{q}_p}\coloneq \pcomp{(pr_q)}\circ \Delta^{k-1}\circ \pcomp{(i_p)}:\pcomp{K^{k-1+l}}(\mathcal{IP}_{p})\to \pcomp{K^{k+l}}(\mathcal{IP}_q)
 	\end{equation*} the \textbf{components} of $\Delta^{k-1}$ (summand and factor functions with respect to Corollary \ref{cor:morseFilt-summandsAndFactorsOfMorphisms}). Careful, $pr_q$ and $i_p$ are the group theoretic inclusion/projections, and $i_p= \pcomp{(c_p^*)}\neq \pcomp{(i_p^*)}$ by Remark \ref{rem:MorseFiltr-ProductStruktureOfKIPk}. 
 \end{definition}
 
@@ -586,10 +577,10 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 \begin{center}\begin{adjustbox}{width=\textwidth}
 % https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAGkA9YAWgZ4CMAXwAUAHTF4GsYAE0hpCVJkAtIQEoQC9Jlz5CKMgGYqtRizZde-YSNmkVm7SAzY8BIgNIDT9Zq0QObj5BUSUsaRg5IQB6cMjgNVIAKidSHTd9T1IAJl9zAKDrULsYlRS0jL0PFBzvfP9LYIYwyQiZAA1Y+NUFHqj5OLaEtUqXXXcDZDq86j8LQKs+UQ6y0lkysddqqaN6uYKm61blKK6h0+iKrXTxzJrkPdmzRsXmlZj7VJuqyaIAFnIDQWRWW4mGnT6EIGGh+dx2ANIJgOr1BLREHXWTlMMCgAHN4ERQAAzABOEAAtkgyCAcBAkHUQAwsGBClAIEwAEYMVjUAAWMDoUCQYCYDAY1BwdAibEgrLhZMpDMl9MQexeIJEfIA+jhuABrULqTjJEDUBh0TkwBgABQmWUCpKweL5OAV5KpiBpdKQwluis9jJ9iEBGsKElgDCl2uAOCdaB5QndSrVKqQAFYUSCI9bo7H44mzUzLda7fcDCAnS63c4A0hQ8GAGzmllsjnc3kgAVCkViiW06UMWUEVi1j0ZtOIADsLflgXZXJ5Re7wsCcs7Upla5Hyc9zdpqpnYbYWt1Bo0Jt3SAAHJPQ8y5yAFx3l4LV6LxZLB8P5WOU97VVvY9AhzKM6BjOMsATGAhG4cFLi6RRoSufpEg0JM-09LwDyQABOLNwzESM80g6DYOADF1gcdQk3NEtbXtGpK2dV0r0QfCcMQTMmVbNhnyXfk317T8By3cAd0w31J3VB820XTsV2E-tNyHbdf39cdECA4NcKECghCAA
 \begin{tikzcd}
-{K^{-l-1}(\tilde{Y},\tilde{Z})} \arrow[rd, Rightarrow] \arrow[ddd] \arrow[rrrr, "{\delta_{triple}^{(\tilde{X},\tilde{Y},\tilde{Z})}}"] &                                                                                            &                                                                         &                                                          & {K^{-l}(\tilde{X},\tilde{Y})} \arrow[lld, Rightarrow] \arrow[ddd] \\
-                                                                                                                                       & {K^{-l-1}(\tilde{Y}/\tilde{Z},*)} \arrow[d, "(h_t^{k-1})^*"'] \arrow[r, "\delta_{triple}"] & {K^{-l}(\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z})} \arrow[r, Rightarrow] & {K^{-l}(\tilde{X}/\tilde{Y},*)} \arrow[d, "(h_t^{k})^*"] &                                                                   \\
-                                                                                                                                       & {K^{-l-1}(Y/Z,*)} \arrow[r, "\delta_{triple}"']                                            & {K^{-l}(X/Z,Y/Z)} \arrow[r, no head, Rightarrow]                        & {K^{-l}(X/Y,*)}                                          &                                                                   \\
-{K^{-l-1}(Y,Z)} \arrow[rrrr, "{\delta_{triple}^{(X,Y,Z)}}"'] \arrow[ru, Rightarrow]                                                    &                                                                                            &                                                                         &                                                          & {K^{-l}(X,Y)} \arrow[llu, Rightarrow]                            
+{K^{l-1}(\tilde{Y},\tilde{Z})} \arrow[rd, Rightarrow] \arrow[ddd] \arrow[rrrr, "{\delta_{triple}^{(\tilde{X},\tilde{Y},\tilde{Z})}}"] &                                                                                            &                                                                         &                                                          & {K^{l}(\tilde{X},\tilde{Y})} \arrow[lld, Rightarrow] \arrow[ddd] \\
+                                                                                                                                       & {K^{l-1}(\tilde{Y}/\tilde{Z},*)} \arrow[d, "(h_t^{k-1})^*"'] \arrow[r, "\delta_{triple}"] & {K^{l}(\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z})} \arrow[r, Rightarrow] & {K^{l}(\tilde{X}/\tilde{Y},*)} \arrow[d, "(h_t^{k})^*"] &                                                                   \\
+                                                                                                                                       & {K^{l-1}(Y/Z,*)} \arrow[r, "\delta_{triple}"']                                            & {K^{l}(X/Z,Y/Z)} \arrow[r, no head, Rightarrow]                        & {K^{l}(X/Y,*)}                                          &                                                                   \\
+{K^{l-1}(Y,Z)} \arrow[rrrr, "{\delta_{triple}^{(X,Y,Z)}}"'] \arrow[ru, Rightarrow]                                                    &                                                                                            &                                                                         &                                                          & {K^{l}(X,Y)} \arrow[llu, Rightarrow]                            
 \end{tikzcd}	\end{adjustbox}
 			\end{center} where
 		\begin{equation*}
@@ -600,18 +591,18 @@ S_k\coloneq W(k-1,k)= \Crit_k(f)\cup\Crit_{k-1}(f)\cup\bigcup_{q\in\Crit_k,\,p\i
 			\begin{center}
 				% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZABgBpiBdUkANwEMAbAVxiRAGkA9YAWgZ4CMAXwAUAHTF4GsYAE0hAeglSZALSGkAVAEoQG9Jlz5CKMgKq1GLNl179hI2QtVbd+kBmx4CRAeQv0zKyIHNx8ospY0jDAABqKkdHA6qSJMvJKklFqQm6kBl7GvqTm1IHWIbZ8gqKxzqROqtp5BUY+KABM-mVWwaF2EVlJ8ZkqMfKuevkeht4myF2llkE2Yfa1CrKubhYwUADm8ESgAGYAThAAtkhkIDgQSH7LFSAiABYA+jjcANY12pxNCBqAw6AAjGAMAAKsyKITOWH2bxwwJAELAUCQPAAbMR3OcrjdqPckF1nn0JLAGDg6B9gDgEWgGDAhFNThdrogniTEABmHorEKUyE0ukMrBMlmo0EQ6Gw9ogBFIlH4jmk4kPRAAFhBWDAfSgECYYOZqLeMDomMQYCYDAYxLoUTYkH1bJABM5-LumoArLrXSFDcbTdRzZbnQRWA6nSEXaxVYTtRqkH7yWx3l9frlAW6PUTvY9qOirbzbuU+p9vkCE5yyTyveW2JWc0IKEIgA
 \begin{tikzcd}
-{K^{-l-1}(\tilde{Y}/\tilde{Z},*)} \arrow[d, "(h_t^{k-1})^*"', bend right=60] \arrow[r, "\delta_{triple}"] \arrow[d, "h_t^*", bend left] & {K^{-l}(\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z})} \arrow[r, Rightarrow] \arrow[d, "h_t^*"] & {K^{-l}(\tilde{X}/\tilde{Y},*)} \arrow[d, "(h_t^{k})^*"] \\
-{K^{-l-1}(Y/Z,*)} \arrow[r, "\delta_{triple}"']                                                                                         & {K^{-l}(X/Z,Y/Z)} \arrow[r, no head, Rightarrow]                                        & {K^{-l}(X/Y,*)}                                      
+{K^{l-1}(\tilde{Y}/\tilde{Z},*)} \arrow[d, "(h_t^{k-1})^*"', bend right=60] \arrow[r, "\delta_{triple}"] \arrow[d, "h_t^*", bend left] & {K^{l}(\tilde{X}/\tilde{Z},\tilde{Y}/\tilde{Z})} \arrow[r, Rightarrow] \arrow[d, "h_t^*"] & {K^{l}(\tilde{X}/\tilde{Y},*)} \arrow[d, "(h_t^{k})^*"] \\
+{K^{l-1}(Y/Z,*)} \arrow[r, "\delta_{triple}"']                                                                                         & {K^{l}(X/Z,Y/Z)} \arrow[r, no head, Rightarrow]                                        & {K^{l}(X/Y,*)}                                      
 \end{tikzcd}
-			\end{center}where the outside commutes by Lemma \ref{lem:morseFiltr-flowMapOfTriples} and the inside square commutes, as $h_t$ is a map of triples. Let $x_\#\in K^{-l-1}_\#(\mathcal{IP}_{k-1})$ with representatives
-	$\tilde x\in K^{-l-1}(\tilde Y,\tilde Z)$ and $x\in K^{-l-1}(Y,Z)$, i.e.
-	$x=(h^{k-1}_t)^*\tilde x$. If we denote the map $\Delta^{k-1}$ coming from any index triple $(A,B,C)$ by $\Delta_{(A,B,C)}$ we can calculate using the established commutativity, the naturality of the Bott isomorphism $b$ and identifying $h_t^*$ and $(h_t^k)^*$:
+			\end{center}where the outside commutes by Lemma \ref{lem:morseFiltr-flowMapOfTriples} and the inside square commutes, as $h_t$ is a map of triples. Let $x_\#\in K^{l-1}_\#(\mathcal{IP}_{k-1})$ with representatives
+	$\tilde x\in K^{l-1}(\tilde Y,\tilde Z)$ and $x\in K^{l-1}(Y,Z)$, i.e.
+	$x=(h^{k-1}_t)^*\tilde x$. If we denote the map $\Delta^{k-1}$ coming from any index triple $(A,B,C)$ by $\Delta_{(A,B,C)}$ we can calculate using the established commutativity and identifying $h_t^*$ and $(h_t^k)^*$:
 	\begin{align*}
 		\Delta^{k-1}_{(X,Y,Z)}(\pcomp{x})
-			&=\pcomp{\Big(b\circ \delta_{triple}(x)\Big)}\\
-			&=\pcomp{\Big(b\circ \delta_{triple}\circ (h^{k-1}_t)^*(\tilde x)\Big)} \\
-			&=\pcomp{\Big(b\circ (h_t)^*\circ \delta_{triple}(\tilde x)\Big)} \\
-			&=\pcomp{\Big((h_t^k)^* \circ  b\circ \delta_{triple}(\tilde x)\Big)} \\
+			&=\pcomp{\Big(\delta_{triple}(x)\Big)}\\
+			&=\pcomp{\Big(\delta_{triple}\circ (h^{k-1}_t)^*(\tilde x)\Big)} \\
+			&=\pcomp{\Big((h_t)^*\circ \delta_{triple}(\tilde x)\Big)} \\
+			&=\pcomp{\Big((h_t^k)^* \circ  \delta_{triple}(\tilde x)\Big)} \\
 			&=\Delta^{k-1}_{(\tilde{X},\tilde{Y},\tilde{Z})}(\pcomp{x})\,.
 	\end{align*}
 For two arbitrary index triples $(X_i,Y_i,Z_i)$, $i=1,2$ we can now choose a sublevel triple (existence is assured by Lemma \ref{morseFiltr-sublevelTripoleGivePairs}) and apply the argument to both triples to deduce: $\Delta^{k-1}_{(X_1,Y_1,Z_1)}=\Delta^{k-1}_{(X_2,Y_2,Z_2)}$.

@@ -3,14 +3,14 @@
 \todo{hier kam ich noch nicht weit}
 \subsection{Commuting Boundary Maps}
 \begin{theorem}\label{thm:morseFilt-commutingMorsecoboundary}
-	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$, denote the one-point space by $pt$ and let $\Chi$ be the map from Definition \ref{def:MorseFiltr:TheIdentificationChi}. Then, for any $l\in \N$ the following diagram comutes:
+	Let $M$ be a smooth manifold with the Morse datum $\mathfrak{A}$, denote the one-point space by $pt$ and let $\Chi$ be the map from Definition \ref{def:MorseFiltr:TheIdentificationChi}. Then, for any $l\in \Z$ the following diagram comutes:
 	\begin{equation}
 		\begin{tikzcd}\label{eq:morseFilt-commutingDiagramTheorem}
-			C^{k-1}(M,\mathfrak{A},K^{-l}(pt)) \arrow[r,"\partial^{k-1}"] \arrow[d,"\Chi"'] 
+			C^{k-1}(M,\mathfrak{A},K^{l}(pt)) \arrow[r,"\partial^{k-1}"] \arrow[d,"\Chi"'] 
 			& 
-			C^{k}(M,\mathfrak{A},K^{-l}(pt)) \arrow[d,"\Chi"]
+			C^{k}(M,\mathfrak{A},K^{l}(pt)) \arrow[d,"\Chi"]
 			\\
-			K^{-(k-1)-l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]& K^{-k-l}_{\#}(\mathcal{IP}_{k})
+			K^{k-1+l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]& K^{k+l}_{\#}(\mathcal{IP}_{k})
 		\end{tikzcd}
 	\end{equation}
 \end{theorem}
@@ -151,9 +151,9 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 		i_q^* \circ \delta_{triple}^{(C_k,B_k,A_k)}\circ c_p^*\;=\; \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\,.
 	\end{equation*}
 	In particular,
-		$\pcomp{(\Delta^{k-1})^{q}_p} = \pcomp{\big(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})} \big)}$, or globally:
+		$\pcomp{(\Delta^{k-1})^{q}_p} = \pcomp{\big(\delta_{triple}^{(C^{qp},B^{qp},A^{qp})} \big)}$, or globally:
 		\begin{equation*}
-			 \Delta^{k-1}=
+			 \Delta^{k-1}=\sum_p \sum_q \pcomp{ \left(c^*_q\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})} \circ i^*_p\right)}\,.
 		\end{equation*}
 \end{lemma}
 \begin{figure}
@@ -187,18 +187,18 @@ From now on, the notations from Definition \ref{def:morseFilt-globalSetup} and L
 	\begin{align*}
 		(\Delta^{k-1})^{q}_p
 		&=\pcomp{pr_q}\circ \Delta^{k-1}\circ \pcomp{i_p}\\
-		&= \pcomp{i_q^*}\circ \pcomp{\left(b\circ \delta^{(C_k,B_k,A_k)}_{triple}\right)} \circ \pcomp{c^*_p}\\
-		&=\pcomp{b}\circ \pcomp{i_q^*}\circ \pcomp{ \delta^{(C_k,B_k,A_k)}_{triple}} \circ \pcomp{c^*_p}\\
-		&=\pcomp{b}\circ \pcomp{\delta_{triple}^{T_q}} \circ \pcomp{c^*_p}\\
-		&=\pcomp{b}\circ \pcomp{\delta_{triple}^{W}}\\
-		&=\pcomp{\left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right)}
+		&= \pcomp{i_q^*}\circ \pcomp{\delta^{(C_k,B_k,A_k)}_{triple}} \circ \pcomp{c^*_p}\\
+		%&=\pcomp{b}\circ \pcomp{i_q^*}\circ \pcomp{ \delta^{(C_k,B_k,A_k)}_{triple}} \circ \pcomp{c^*_p}\\
+		&=\pcomp{\delta_{triple}^{T_q}} \circ \pcomp{c^*_p}\\
+		&=\pcomp{\delta_{triple}^{W}}\\
+		&=\pcomp{\delta_{triple}^{(C^{qp},B^{qp},A^{qp})}}
 	\end{align*}
 	The global statement is just the calculation (again with Corollary \ref{cor:morseFilt-summandsAndFactorsOfMorphisms} and  Remark \ref{rem:MorseFiltr-ProductStruktureOfKIPk}): 
 	\begin{align*}
 			 \Delta^{k-1}
 			 &=\sum_p\left(\sum_q \left(\pcomp{i_q} \circ \pcomp{(\Delta^{k-1})^{q}_p}\right)\circ\pcomp{pr_p}\right)\\
 			 &=\sum_p\left(\sum_q \left(\pcomp{c^*_q} \circ \pcomp{(\Delta^{k-1})^{q}_p}\right)\circ\pcomp{i^*_p}\right)\\
-			 &=\sum_p \sum_q \pcomp{ \left(c^*_q\circ \left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right) \circ i^*_p\right)}
+			 &=\sum_p \sum_q \pcomp{ \left(c^*_q\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})} \circ i^*_p\right)}
 	\end{align*}
 \end{proof}
 
@@ -508,7 +508,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 \begin{lemma}\label{lem:morseFiltr-orientationClassOfADisk}
 	Let $n\geq 1$ and let $(\Sigma,\partial \Sigma)$ be a compact pair ($\partial \Sigma$ denotes a closed subspace of $\Sigma$, and not some kind of boundary. In applications of the Lemma, it will be a boundary) such that $(\Sigma \setminus \partial \Sigma)$ is an oriented $C^1$-manifold of dimension $n$. Let $g:S^n\to \Sigma \big/ \partial \Sigma$ be a homeomorphism with $g(S)=[\partial \Sigma]$ (where $S$ denotes the south pole), and let $U\subseteq S^n\setminus S$ be open such that $\restr{g}{U}$ is an orientation preserving $C^1$-diffeomorphism onto an open subset of $\Sigma \setminus \partial \Sigma$. Define
 	\begin{equation*}
-		o_{\Sigma}\coloneq (g^{-1})^*(\beta_n)\in\tilde{K}^{-n}(\Sigma /\partial \Sigma)= K^{-n}(\Sigma , \partial \Sigma)\,,
+		o_{\Sigma}\coloneq (g^{-1})^*(\beta_n)\in\tilde{K}^{n}(\Sigma /\partial \Sigma)= K^{n}(\Sigma , \partial \Sigma)\,,
 	\end{equation*} with $\beta_n$ being the canonical generator defined in Definition \ref{def:ktheo-higherBottGenerators}. Let $V$ be an oriented $n$-dimensional vector space with K-theoretic orientation $\beta_V$ and $h:\Sigma / \partial \Sigma \to \overline{V}$ be a pointed map such that for some $z\in V$ we have that $h^{-1}(z)=\{y\}$ with $y\in g(U)$, $h$ is $C^1$ near $y$ and $\restr{\diff h}{y}$ is invertible. Then
 	\begin{equation*}
 		h^*(\beta_V)=\sign\det\left(\restr{\diff h}{y}\right)\cdot o_{\Sigma}
@@ -558,8 +558,8 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 	\begin{align*}
 		\kappa_q\coloneq&  \restr{\diff \psi^{-1}}{0}\circ R_0\circ s\circ \mathrm{pr}_u \circ \psi	\,:\,(\psi^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\psi^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\quad \text{and}\\
 		\tilde{\kappa}_q\coloneq & \restr{\diff \tilde{\psi}^{-1}}{0}\circ R_0\circ \tilde{s}\circ \mathrm{pr}_u \circ \tilde{\psi}	\,:\,(\tilde{\psi}^{-1}( D^{s }_\epsilon\times  D^{u }_\epsilon),\tilde{\psi}^{-1}( D^{ s}_\epsilon\times \partial D^{u}_\epsilon))  \to (\overline{T^u_qM},\{\infty\})\,,
-	\end{align*} such that $\alpha_q^{(N_q,L_q)}\coloneq \kappa_q^*(\beta_{T^u_qM})$ is a generator of $K^{- \ind_q(f) }(N_q,L_q)$ and 
-	${\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)}\coloneq \tilde{\kappa}_q^*(\beta_{T^u_qM})$ is a generator of $K^{- \ind_q(f) }(\tilde{N}_q,\tilde{L}_q)$. Then the induced elements $(\alpha_q^{(N_q,L_q)})_{\#}$ and $({\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}$ agree. 
+	\end{align*} such that $\alpha_q^{(N_q,L_q)}\coloneq \kappa_q^*(\beta_{T^u_qM})$ is a generator of $K^{\ind_q(f) }(N_q,L_q)$ and 
+	${\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)}\coloneq \tilde{\kappa}_q^*(\beta_{T^u_qM})$ is a generator of $K^{\ind_q(f) }(\tilde{N}_q,\tilde{L}_q)$. Then the induced elements $(\alpha_q^{(N_q,L_q)})_{\#}$ and $({\alpha}_q^{(\tilde{N}_q,\tilde{L}_q)})_{\#}$ agree. 
  \end{remark}
  \begin{proof}
 	We start by assuming $\epsilon$ small enough such that in the box $\psi(N_q)$, the image of the unstable manifold $\psi(W(q\to)\cap N_q)$ is the graph of a $C^1$-function $\eta: D^u_\epsilon\to D^s_\epsilon$.  Now we define $\Sigma \coloneq \psi^{-1}(\{(\eta(v),v)\mid v\in D^u_\epsilon\})$ to be oriented, via $T_q\Sigma=T^u_qM$. Let $\partial \Sigma \coloneq \Sigma \cap L_q$, $h$ denote the homotopy equivalence $h\colon N_q/L_q\to\tilde N_q/\tilde L_q$ from Theorem $thm:morseFiltr-homotopyEquivalenceOfIndexPairs$ and let $j:(\Sigma,\partial \Sigma)\to (N_q,L_q)$ be the inclusion. Then we can apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} to the two maps:
@@ -597,7 +597,7 @@ Now only the statement about the orientation preservation of $g_q$ at a neighbou
 
 \begin{remark}\label{rem:morseFiltr-orientDQwithGQ}
 	We can apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} to the pair $(D_q,S(q\to))$ together with $g=g_q$, and $U\coloneq g_q^{-1}(W_q)$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c) and de
-	fine $o_{D_q}\coloneq(g_q^{-1})^*(\beta_{\ind_q(f)})\in K^{-\ind_q(f)}(D_q,S(q\to))$, where $D_q\setminus S(q\to)$ is oriented by $\mathfrak o_q$.
+	fine $o_{D_q}\coloneq(g_q^{-1})^*(\beta_{\ind_q(f)})\in K^{\ind_q(f)}(D_q,S(q\to))$, where $D_q\setminus S(q\to)$ is oriented by $\mathfrak o_q$.
 \end{remark}
 
 \begin{definition}[Orientation of $V_j$]\label{def:morseFiltr-defiunitionVj}
@@ -738,7 +738,7 @@ Let $E\coloneq W(q\to)\cap N_\psi$ be the unstable disk in the box of $\psi$. In
 \end{equation*} \todo{Bild einfügen}  Now we define the deformation homotopy for $t\in[0,1]$
 \begin{equation*}
 	H_t(l,x)\coloneq \big((1-t)l+te(x),x\big)
-\end{equation*} that shows that $(E,\partial E)$ is a strong deformation retract of $(N_\psi,L_\psi)$ and hence induces an isomorphism $K^{-n}(N_\psi,L_\psi)\to K^{-n}(E,\partial E)$.
+\end{equation*} that shows that $(E,\partial E)$ is a strong deformation retract of $(N_\psi,L_\psi)$ and hence induces an isomorphism $K^{n}(N_\psi,L_\psi)\to K^{n}(E,\partial E)$.
 Now we apply Step 1 to the two charts $\chi=\psi$ and $\chi=\tilde{\psi}$ with $\Sigma=E$, and $(N,L)=(N_\psi,L_\psi)$. This tells us that pulling back the canonical generator along both paths in the diagram 
 \begin{center}
 \begin{tikzcd}
@@ -1039,15 +1039,14 @@ This lets us compute:
 	and hence $e_n=(-1)^n$.
 \end{proof}
 \begin{lemma}\label{lem:morseFiltr-contributionOfASigleFlowLine}
-	Let $n\coloneq  \inf_p(f)\geq 1$, $V_j\subseteq S(q\to)$ an oriented transversal disk around $x_j$ as in Definition \ref{def:morseFiltr-defiunitionVj}, $x_j\in W(q\to p)$ and denote the flow line through $x_j$ by $\gamma_j\in \mathcal{M}(q\to p)$. Let $l_j:S(q\to)\to V_j/\partial V_j$ be the collapse and $\delta$ be the connecting homomorphism of the pair $(D_q,S(q\to))$. Then 
+	Let $n\coloneq  \ind_p(f)\geq 1$, $V_j\subseteq S(q\to)$ an oriented transversal disk around $x_j$ as in Definition \ref{def:morseFiltr-defiunitionVj}, $x_j\in W(q\to p)$ and denote the flow line through $x_j$ by $\gamma_j\in \mathcal{M}(q\to p)$. Let $l_j:S(q\to)\to V_j/\partial V_j$ be the collapse and $\delta$ be the connecting homomorphism of the pair $(D_q,S(q\to))$. Then 
 	\begin{equation*}
-		b\circ \delta\circ l_j^*(o_{V_j})=e(\gamma_j)o_{D_q}\,,
+		\delta\circ l_j^*(o_{V_j})=e(\gamma_j)o_{D_q}\,,
 	\end{equation*} where $o_{D_q}=(g_q^{-1})^*(\beta_{n+1})$ with $g_q:S^{n+1}\to D_q/ S(q\to)$ as in Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (c), and $o_{V_j}=(g_j^{-1})^*(\beta_n)$ as in Definition \ref{def:morseFiltr-defiunitionVj}. In other words, the diagram commutes:
 	\begin{center}
 		\begin{tikzcd}
-\tilde{K}^{-n}(V_j/\partial V_j) \arrow[r,"l_j^*"] \arrow[rrd, "o_{V_j}\mapsto e(\gamma_j)(o_{D_q})"', sloped, pos=0.5] & \tilde{K}^{-n}(S(q\to)) \arrow[r, "\delta"] & {{K}^{-n+1}(D_q,S(q\to))} \arrow[d, "b"] \\
-                                                                                        &                                             & {{K}^{-(n+1)}(D_q,S(q\to))}             
-\end{tikzcd}
+			\tilde{K}^{n}(V_j/\partial V_j) \arrow[r,"l_j^*"] \arrow[rr, "o_{V_j}\mapsto e(\gamma_j)(o_{D_q})"', bend right=20] & \tilde{K}^{n}(S(q\to)) \arrow[r, "\delta"] & {{K}^{n+1}(D_q,S(q\to))}
+		\end{tikzcd}
 	\end{center}
 \end{lemma}
 
@@ -1082,7 +1081,8 @@ This lets us compute:
 
 
 
-\begin{proof}By Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} we know that the map $g_q$ restricts to an orientation preserving diffeomorphism over the set $\{x\in D_q \mid \tau(x)>T_q\}$ for some $T_q\geq 0$. Let $T_0>2T_q$ and define the maps 
+\begin{proof}
+	In the positive degree $n\geq 1$, the connecting homomorphism is given by the composition $\delta\circ b=b\circ \delta$, where the latter $\delta$ is the classical one (for negative degrees) from Definition \ref{def:kTheo-connectingHomomorphism}. In this case we have to show $b\circ\delta\circ l_j^*(o_{V_j})=e(\gamma_j)o_{D_q}$. By Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} we know that the map $g_q$ restricts to an orientation preserving diffeomorphism over the set $\{x\in D_q \mid \tau(x)>T_q\}$ for some $T_q\geq 0$. Let $T_0>2T_q$ and define the maps 
 	\begin{equation*}
 		s:D_q\to [0,1]\,,\quad x\mapsto \min\{\frac{\tau(x)}{T_0},1\}
 	\end{equation*}
@@ -1167,11 +1167,11 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 
 
 \begin{proof}[Proof of Theorem \ref{thm:morseFilt-commutingMorsecoboundary}]
-	For all $l\in \N$ we get the commuting square 
+For all $l\in \Z$ we get the commuting square (Proposition \ref{prop:kTheo-periodicityAllDegrees})
 	\begin{center}
 		\begin{tikzcd}
-			K^{-(k-1)-l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]\arrow[d,"b"]& K^{-k-l}_{\#}(\mathcal{IP}_{k})\arrow[d,"b"]\\
-			K^{-(k-1)-l-2}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]& K^{-k-l-2}_{\#}(\mathcal{IP}_{k})
+			K^{k-1+l}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]\arrow[d,"P"]& K^{k+l}_{\#}(\mathcal{IP}_{k})\arrow[d,"P"]\\
+			K^{k-1+l-2}_{\#}(\mathcal{IP}_{k-1}) \arrow[r,"\Delta^{k-1}"]& K^{k+l-2}_{\#}(\mathcal{IP}_{k})
 		\end{tikzcd}
 	\end{center}
 	Hence, we only need to prove the original statement for $l=0,1$.
@@ -1180,17 +1180,17 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
     By Lemma \ref{lem:morseFiltr-restrictingToSummand}, we have that the composition $ \Chi^{-1}\circ \Delta^{k-1} \circ \Chi$ yields 
     \begin{align*}
         \Chi^{-1}\circ \Delta^{k-1} \circ \Chi
-        &=\sum_p \sum_q  \Chi^{-1}\circ \pcomp{ \left(c^*_q\circ \left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right) \circ i^*_p\right)}\circ \Chi
+        &=\sum_p \sum_q  \Chi^{-1}\circ \pcomp{ \left(c^*_q\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})} \circ i^*_p\right)}\circ \Chi
     \end{align*} If we give this map a generator $p$, this calculates to
 	\begin{equation*}
 		\Chi^{-1}\circ \Delta^{k-1} \circ \Chi (p) 
-        =\sum_q  \Chi^{-1}\circ \pcomp{ \left(c^*_q\circ \left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right) \underbrace{(\alpha_p)}_{\in K^{-(k-1)}(B^{qp},A^{qp})}\right)}
+        =\sum_q  \Chi^{-1}\circ \pcomp{ \left(c^*_q\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})} \underbrace{(\alpha_p)}_{\in K^{k-1}(B^{qp},A^{qp})}\right)}
 	\end{equation*}
 	On the other hand, by the definition of the Morse coboundary operator (after identifying the form $\eta_q$ with $q$) we get $\partial^{k-1}(p)=\sum_{q\in\Crit_k(f)}n(q,p)q$. So the goal is to show for all $q\in \Crit_k(f)$:
 	\begin{equation*} 
-		\Chi^{-1} \circ c^*_q\circ \underbrace{\left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right)(\alpha_p)}_{\in K^{-k}(C^{qp},B^{qp})=\langle \alpha_q\rangle}\overunderset{to}{show}{=}n(q,p)q\,.
+		\Chi^{-1} \circ c^*_q\circ \underbrace{\delta_{triple}^{(C^{qp},B^{qp},A^{qp})}(\alpha_p)}_{\in K^{k}(C^{qp},B^{qp})=\langle \alpha_q\rangle}\overunderset{to}{show}{=}n(q,p)q\,.
 	\end{equation*}
-	Obviously, $\Chi^{-1} \circ c^*_q(\alpha_q)=q$. Thereby, if $\left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right)(\alpha_p)=m \alpha_q$, we have that $\Chi^{-1} \circ c^*_q\circ \underbrace{\left(b\circ \delta_{triple}^{(C^{qp},B^{qp},A^{qp})}\right)(\alpha_p)}_{\in K^{-k}(C^{qp},B^{qp})=\langle \alpha_q\rangle}=m\cdot q$. So we need to show that the coefficient $m$ equals $n(q,p)$.
+	Obviously, $\Chi^{-1} \circ c^*_q(\alpha_q)=q$. Thereby, if $\delta_{triple}^{(C^{qp},B^{qp},A^{qp})}(\alpha_p)=m \alpha_q$, we have that $\Chi^{-1} \circ c^*_q\circ \underbrace{\delta_{triple}^{(C^{qp},B^{qp},A^{qp})}(\alpha_p)}_{\in K^{k}(C^{qp},B^{qp})=\langle \alpha_q\rangle}=m\cdot q$. So we need to show that the coefficient $m$ equals $n(q,p)$.
 
 
 	Let $V_j$ be the transversal discs of Definition \ref{def:morseFiltr-defiunitionVj}. By Lemma \ref{lem:morseFilt-globalTriple}(v) we may choose $T$ big enough such that $N_p\cap S(q\to)\subseteq \bigcup_j \inti(V_j)$. \todo{ fehlt hier ein Argument?}
@@ -1202,16 +1202,16 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 		\end{align*} giving us a commuting diagram (the square brackets for the input of the K-funktors $K[-]$ are chosen for readability and have no deeper meaning)
 		\begin{fdiagram}
 			\begin{tikzcd}
-				{K^{-\ind_p(f)}\left[ B^{qp},A^{qp} \right]} \arrow[r, "b\circ \delta_{triple}^1"] \arrow[d, "{i_{B^{qp},A^{qp}}^*}"]                                                            & {K^{-\lambda_q}\left[C^{qp}, B^{qp} \right]} \arrow[d, "{i_{C^{qp},B^{qp}}^*}"] \\
-				{K^{-\ind_p(f)}\left[ S(q\to),S(q\to)\setminus \bigcup\limits_j \inti(V_j) \right]} \arrow[r, "b \circ \delta_{triple}^2"] \arrow[d, "i_j^*"', shift right=2] & {K^{-\lambda_q}\left[W(q\to)\cap N_q,S(q\to) \right]}       \\
-				{K^{-\ind_p(f)}\left[ V_j,\partial V_j \right]} \arrow[ru, "b\circ f^j"'] \arrow[u, "c_j^*"']                                                  &                                                            
+				{K^{\ind_p(f)}\left[ B^{qp},A^{qp} \right]} \arrow[r, "\delta_{triple}^1"] \arrow[d, "{i_{B^{qp},A^{qp}}^*}"]                                                            & {K^{\ind_q(f)}\left[C^{qp}, B^{qp} \right]} \arrow[d, "{i_{C^{qp},B^{qp}}^*}"] \\
+				{K^{\ind_p(f)}\left[ S(q\to),S(q\to)\setminus \bigcup\limits_j \inti(V_j) \right]} \arrow[r, "\delta_{triple}^2"] \arrow[d, "i_j^*"', shift right=2] & {K^{\ind_q(f)}\left[W(q\to)\cap N_q,S(q\to) \right]}       \\
+				{K^{\ind_p(f)}\left[ V_j,\partial V_j \right]} \arrow[ru, "f^j"'] \arrow[u, "c_j^*"']                                                  &                                                            
 			\end{tikzcd} 
 			\label{diag:morseFiltr-boundaryMapsummonds}
 		\end{fdiagram}
-		(for the case $k-1= \ind_p(f) =0$ we have the same argument, where we interchange the order $b\circ (-)\to (-)\circ b$ such that the triple boundary maps are all defined). 
+	%	(for the case $k-1= \ind_p(f) =0$ we have the same argument, where we interchange the order $b\circ (-)\to (-)\circ b$ such that the triple boundary maps are all defined). 
 		Now $i^*_{C^{qp},B^{qp}}$ is an isomorphism: First we notice that the inclusion $i_{C^{qp},B^{qp}}$ factors over $(N_q,L_q)$: 
 		$(W(q\to)\cap N_q,S(q\to))=(D_q,S(q\to))$ is contained in $(N_q,L_q)$, as $N_q=N^k\cap U_q$ where $U_q$ was a neighbourhood of $D_q$ and $N^k$ contains $D_q$ by definition. Furthermore  $(N_q,L_q)$ is contained in $(C^{qp},B^{qp})=(N_q\cup N_p,L_q \cup N_p)$ by definition again. 
-		Let $i: (D_q,S(q\to)) \to (N_q,L_q)$ and $j:  (N_q,L_q) \to (C^{qp},B^{qp})$ denote the inclusions. Then obviously, $j^*$ is an isomorphism (the pairs viewed as pointed spaces where the second is quotiented out are homeomorphic). Hence, $ i^*_{C^{qp},B^{qp}}$ is an isomorphism if $i^*:K^{-k}(N_q,L_q)\to K^{-k}(D_q,S(q\to))$ is an isomorphism. Notice how the domain and codomain of $i^*$ are infinite cyclic. The first is generated by $\alpha_q$ and the second by $o_{D_q}$ (The element $o_{D_q}$ is defined in Remark \ref{rem:morseFiltr-orientDQwithGQ}). Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks} gives us now that 
+		Let $i: (D_q,S(q\to)) \to (N_q,L_q)$ and $j:  (N_q,L_q) \to (C^{qp},B^{qp})$ denote the inclusions. Then obviously, $j^*$ is an isomorphism (the pairs viewed as pointed spaces where the second is quotiented out are homeomorphic). Hence, $ i^*_{C^{qp},B^{qp}}$ is an isomorphism if $i^*:K^{k}(N_q,L_q)\to K^{k}(D_q,S(q\to))$ is an isomorphism. Notice how the domain and codomain of $i^*$ are infinite cyclic. The first is generated by $\alpha_q$ and the second by $o_{D_q}$ (The element $o_{D_q}$ is defined in Remark \ref{rem:morseFiltr-orientDQwithGQ}). Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks} gives us now that 
 		\begin{equation}\label{eq:morseFiltr-Proofreferenz}
 			i^*(\alpha_q)=o_{D_q}
 		\end{equation}
@@ -1220,16 +1220,16 @@ We can now continue our calculation in equation (\ref{eq:morseFiltr-boundaryMorp
 		Due to the quotient
 		\begin{equation*}
 			S(q\to)\Big/S(q\to)\setminus \bigcup\limits_j \inti(V_j)\cong \bigvee_j \big(V_j/\partial V_j\big)\,
-		\end{equation*}being a pointed sum, the map $\delta^2_{triple}$ is a sum of the functions $f^j\circ i_j^*$ where the $f^j:K^{-\ind_p(f)}\left[ V_j,\partial V_j \right]\to K^{-\lambda_q}\left[W(q\to)\cap N_q,S(q\to) \right]$ are defined to be $\delta^2_{triple}\circ c_j^*$.
+		\end{equation*}being a pointed sum, the map $\delta^2_{triple}$ is a sum of the functions $f^j\circ i_j^*$ where the $f^j:K^{\ind_p(f)}\left[ V_j,\partial V_j \right]\to K^{\ind_q(f)}\left[W(q\to)\cap N_q,S(q\to) \right]$ are defined to be $\delta^2_{triple}\circ c_j^*$.
 		
-		Now we will inspect said composition more closely, for which we need to dive into the definition of the triple connecting homomorphism, which was given by the composition of the connecting homomorphism of the pair after the pullback along the inclusion. Now assume $k-1= \\ind_p(f)ind_p(f) \geq 1$. 
+		Now we will inspect said composition more closely, for which we need to dive into the definition of the triple connecting homomorphism, which was given by the composition of the connecting homomorphism of the pair after the pullback along the inclusion. Now assume $k-1= \ind_p(f) \geq 1$. 
 \begin{fdiagram}
 \begin{adjustbox}{max width=\textwidth}
 
 \begin{tikzcd}
-{K^{-\ind_p(f)}\left[ V_j,\partial V_j \right]} \arrow[d, "c_j^*"] \arrow[rd, "f^j", bend left]                                                                 &                                                        \\
-{K^{-\ind_p(f)}\left[ S(q\to),S(q\to)\setminus \bigcup\limits_j \inti(V_j) \right]} \arrow[d, "i_1^*"] \arrow[r, "\delta_{triple}"]                             & {K^{-\ind_p(f)+1}\left[W(q\to)\cap N_q,S(q\to)\right]} \\
-{K^{-\ind_p(f)}\left[ S(q\to) \right]=K^{-\ind_p(f)+1}\left[S^1\wedge\big( S(q\to)\big) \right]} \arrow[ru, "\delta_{pair}", bend right] &                                              &                                                       
+{K^{\ind_p(f)}\left[ V_j,\partial V_j \right]} \arrow[d, "c_j^*"] \arrow[rd, "f^j", bend left]                                                                 &                                                        \\
+{K^{\ind_p(f)}\left[ S(q\to),S(q\to)\setminus \bigcup\limits_j \inti(V_j) \right]} \arrow[d, "i_1^*"] \arrow[r, "\delta_{triple}"]                             & {K^{\ind_p(f)+1}\left[W(q\to)\cap N_q,S(q\to)\right]} \\
+{K^{\ind_p(f)}\left[ S(q\to) \right]=K^{\ind_p(f)-1}\left[S^1\wedge\big( S(q\to)\big) \right]} \arrow[ru, "\delta_{pair}", bend right] &                                              &                                                       
 \end{tikzcd}
 
 \end{adjustbox}
@@ -1239,22 +1239,18 @@ Now notice that the composition $i_1^*\circ c_j^*$ is induced by the collapsing 
 	l_j:(S(q\to)) \to (V_j\big/ \partial V_j)\,.
 \end{equation*} 
 Hence, $f^j=\delta\circ l_j^*$. (for all $k\geq 2$). 
-In the case $k=1$, the $f^j$ were defined after $b$ and hence had the domain and codomain 
-\begin{equation*}
-	f^j:K^{-\ind_p(f)-2}\left[ V_j,\partial V_j \right] \to K^{-\ind_p(f)+1}\left[W(q\to)\cap N_q,S(q\to)\right]
-\end{equation*} where the argument works again letting us conclude that 
-even for $k=1$, $f^j=\delta\circ l_j^*$.
+In the case $k=1$ the same argument shows $f^j=\delta\circ l_j^*$, where now $\delta\colon K^{0}(S(q\to))\to K^{1}(D_q,S(q\to))$ is the connecting homomorphism in degree $0$.
 
 Again, we assume $k\geq2 $: By diagram \ref{diag:morseFiltr-boundaryMapsummonds} together with Theorem \ref{thm:kTheo-pointedAdditivity} we know that 
 		 \begin{equation*}
-			b \circ \delta^1_{triple}=(i^*_{C,B})^{-1} \sum_j b\circ  f^j\circ i_j^*\circ i_{B,A}^*=(i^*_{C,B})^{-1} \sum_j b\circ \delta\circ l_j^*\big(i_j^*\circ i_{B,A}^*\big)\,.
+			\delta^1_{triple}=(i^*_{C,B})^{-1} \sum_j f^j\circ i_j^*\circ i_{B,A}^*=(i^*_{C,B})^{-1} \sum_j \delta\circ l_j^*\big(i_j^*\circ i_{B,A}^*\big)\,.
 		 \end{equation*}
 
-Let $\alpha_p^{(B^{qp},A^{qp})}\in (\alpha_p)_{\#}$ be a representative of a generator. Then $\Delta^{k-1}$ is induced by the sum of maps where each summand is a map given by $b\circ \delta_{triple}$. 
+Let $\alpha_p^{(B^{qp},A^{qp})}\in (\alpha_p)_{\#}$ be a representative of a generator. Then $\Delta^{k-1}$ is induced by the sum of maps where each summand is a map given by $\delta_{triple}$. 
  Hence, we want to calculate:
  \begin{equation*}
-	b\circ \delta_{triple}(\alpha_p^{(B^{qp},A^{qp})})=(i^*_{C^{qp},B^{qp}})^{-1} \sum_j b\circ \delta\circ l_j^*\big(i_j^*\circ i_{B^{qp},A^{qp}}^*\alpha_p^{(B^{qp},A^{qp})}\big)\,.
- \end{equation*}Here we used that $b$ commutes with pullbacks.
+	\delta_{triple}(\alpha_p^{(B^{qp},A^{qp})})=(i^*_{C^{qp},B^{qp}})^{-1} \sum_j \delta\circ l_j^*\big(i_j^*\circ i_{B^{qp},A^{qp}}^*\alpha_p^{(B^{qp},A^{qp})}\big)\,.
+ \end{equation*}
 Now we have the two data that are adapted to Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks}:
 \begin{enumerate}
 	\item $(V_j,\partial V_j)\subseteq (B^{qp},A^{qp})$: We have that $V_j \subseteq S(q\to)\subseteq L_q \subseteq B^{qp}$ and for big enough of $T$, $\partial V_j \subseteq L_q\setminus N_p\subseteq A^{qp}$. Condition (i) from Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks} holds by Definition \ref{def:morseFiltr-defiunitionVj}. There $V_j\cap W(\to p)=\{x_j\}$ which is contained in the image of the neighbourhood of the north pole  where $g_j$ is diffeomorphic and $T_{x_j}V_j\oplus T_{x_j}W(\to p)=T_{x_j}S(q\to)\oplus T_{x_j}W(\to p)=T_{x_j}M$. Furthermore, $V_j$ is oriented cuh that $T_{x_j}V_j\to Q^p_{x_j}$ is orientation preserving. The second condition follows from continuity of the flow: $\ell(\phi_{T+s}(x_j))>k-1>k-1-\epsilon$ for all $s\geq 0$. Hence by continuity, for every $s$ there is a small neighbourhood $U_s$ such that $\phi_{[0,s]}(U_s)\subseteq N_p\setminus L_p$.
@@ -1266,8 +1262,8 @@ The Lemma \ref{lem:morseFilt-canonicalGeneratorsOnTransversalDisks} gives us the
 	\item $i^*_{C^{qp},B^{qp}}\alpha_q^{(C^{qp},B^{qp})}=o_{D_q}$.
 \end{enumerate} Now, we can apply Lemma \ref{lem:morseFiltr-contributionOfASigleFlowLine} to calculate
 \begin{align*}
-	b\circ \delta_{triple}(\alpha_p^{(B^{qp},A^{qp})})
-	&=(i^*_{C^{qp},B^{qp}})^{-1} \sum_j b\circ \delta\circ l_j^*\big(o_{V_j}\big)\\
+	\delta_{triple}(\alpha_p^{(B^{qp},A^{qp})})
+	&=(i^*_{C^{qp},B^{qp}})^{-1} \sum_j \delta\circ l_j^*\big(o_{V_j}\big)\\
 	&=(i^*_{C^{qp},B^{qp}})^{-1} \sum_j e(\gamma_j)o_{D_q}\\
 	&=\sum_j e(\gamma_j) \alpha_q^{(C^{qp},B^{qp})}\\
 	&=n(q,p) \alpha_q^{(C^{qp},B^{qp})}
@@ -1277,16 +1273,16 @@ By the earlier considerations we are done for the case where $k\geq 2$.
 
 Now back to the case $k=1$, that is $ \ind_p(f) =0$ and $ \ind_q(f) =1$. This proof follows the same steps as the general $k\geq2$ case. So whilst it looks long, it should not be too hard to follow. Here $T^u_pM=0$ and $\det(T^u_pM)=\R$, so the chosen orientation of $T^u_pM$ is a sign $s_p\in\{\pm 1\}$. The definitions that were made extend to this case as follows:
 \begin{enumerate}[(i)]
-	\item A pair $(X,\emptyset)$ is read as the pointed space $X^+=X\sqcup\{+\}$. In particular $K^{-n}(X)=\tilde{K}^{-n}(X^+)$ and $K^{-n}(X,Y)=K^{-n}(X^+,Y^+)$.
+	\item A pair $(X,\emptyset)$ is read as the pointed space $X^+=X\sqcup\{+\}$. In particular $K^{n}(X)=\tilde{K}^{n}(X^+)$ and $K^{n}(X,Y)=K^{n}(X^+,Y^+)$.
 	\item $\overline{T^u_pM}=S^0$, where $0\in T^u_pM$ is the point that is not the base point, and $\beta_{T^u_pM}\coloneq s_p\cdot \beta_0\in \tilde{K}^0(S^0)$.
 	\item $V_j=\{x_j\}$, $\partial V_j=\emptyset$ and $V_j/\partial V_j=V_j^+$. Let $u_j:S^0\to V_j^+$ be the pointed bijection. As $T_{x_j}V_j=0=Q^p_{x_j}$ carries the orientation $s_p$, we put $o_{V_j}\coloneq s_p\cdot (u_j^{-1})^*(\beta_0)$.
 	\item $W(q\to)$ is one dimensional and $-\grad(f)$ is a nowhere vanishing vector field on $\gamma_j\subseteq W(q\to)$. The comparison of the orientation of $W(q\to)$ with $-\grad(f)\wedge s_p$ reads: $e(\gamma_j)=s_p$ if $-\grad_x(f)$ is a positive basis of $T_xW(q\to)$ for $x\in \gamma_j$, and $e(\gamma_j)=-s_p$ otherwise.
 \end{enumerate}
-By the first part of the proof (with $b$ applied first) we have to calculate
+By the first part of the proof we have to calculate $\delta_{triple}(\alpha_p^{(B^{qp},A^{qp})})$ for the triple connecting homomorphism in degree $0$, which by Corollary \ref{cor:kTheo-tripleSequenceAllDegrees} is the triple connecting homomorphism of Corollary \ref{ktheo:cor-tripleSequence} composed with the Bott map $b$. Hence we have to calculate
 \begin{equation*}
 	\delta_{triple}\circ b\,(\alpha_p^{(B^{qp},A^{qp})})=(i^*_{C^{qp},B^{qp}})^{-1} \sum_j \delta\circ l_j^*\circ b\big(i_j^*\circ i_{B^{qp},A^{qp}}^*\alpha_p^{(B^{qp},A^{qp})}\big)\,,
 \end{equation*}
-where $\delta:K^{-2}(S(q\to))\to K^{-1}(D_q,S(q\to))$ is the connecting homomorphism of the pair and $l_j:S(q\to)^+\to V_j^+$ is the collapse, which is the identity on $x_j$ and maps everything else to the base point. We proceed in three steps.
+where $\delta:K^{-2}(S(q\to))\to K^{-1}(D_q,S(q\to))$ is the connecting homomorphism of the pair of Definition \ref{def:kTheo-connectingHomomorphism} and $l_j:S(q\to)^+\to V_j^+$ is the collapse, which is the identity on $x_j$ and maps everything else to the base point. We proceed in three steps.
  
 \emph{Step 1: $i_j^*\circ i_{B^{qp},A^{qp}}^*\alpha_p^{(B^{qp},A^{qp})}=o_{V_j}$.}
 The composition $i_{B^{qp},A^{qp}}\circ i_j$ is the inclusion $\iota_{x_j}:(\{x_j\},\emptyset)\to (B^{qp},A^{qp})$. Since $x_j\in W(\to p)$, the map
@@ -1336,11 +1332,11 @@ and the calculation above reads
 \end{equation*}
  
 \emph{Step 3: $F_j^*(\beta_\R)=s_p\cdot e(\gamma_j)\cdot o_{D_q}$.}
-We apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} with $n=1$ to $(\Sigma,\partial\Sigma)=(D_q,S(q\to))$, $g=g_q$ and $U=U_q$ as in Remark \ref{rem:morseFiltr-orientDQwithGQ}, the oriented vector space $V=\R$ and $h=F_j$. Let $\hat{x}_j\coloneq\phi_{-\frac{1}{2}T_0}(x_j)$. Since $g$ is injective, $F_j([z])=g(\sfrac{1}{2})$ holds if and only if $\tau(z)=\sfrac{T_0}{2}$ and $\rho(z)=x_j$, so
+We apply Lemma \ref{lem:morseFiltr-orientationClassOfADisk} with $n=1$ to $(\Sigma,\partial\Sigma)=(D_q,S(q\to))$, $g=g_q$ and $U\coloneq g_q^{-1}(W_q)$ as in Remark \ref{rem:morseFiltr-orientDQwithGQ}, the oriented vector space $V=\R$ and $h=F_j$. Let $\hat{x}_j\coloneq\phi_{-\frac{1}{2}T_0}(x_j)$. Since $g$ is injective, $F_j([z])=g(\sfrac{1}{2})$ holds if and only if $\tau(z)=\sfrac{T_0}{2}$ and $\rho(z)=x_j$, so
 \begin{equation*}
 	F_j^{-1}\big(g(\sfrac{1}{2})\big)=\{\hat{x}_j\}\,,
 \end{equation*}
-and $\tau(\hat{x}_j)=\sfrac{T_0}{2}>T_q$ shows $\hat{x}_j\in W_q=g_q(U_q)$. Near $\hat{x}_j$ the map $F_j$ is given by $z\mapsto g(1-\sfrac{\tau(z)}{T_0})$, which is smooth, and with $\diff\tau(-\grad(f))=-1$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (a) we get
+and $\tau(\hat{x}_j)=\sfrac{T_0}{2}>T_q$ shows $\hat{x}_j\in W_q$. Near $\hat{x}_j$ the map $F_j$ is given by $z\mapsto g(1-\sfrac{\tau(z)}{T_0})$, which is smooth, and with $\diff\tau(-\grad(f))=-1$ from Lemma \ref{lem:morseFilt-flowTimeAndProjectionToLevelSets} (a) we get
 \begin{equation*}
 	\restr{\diff F_j}{\hat{x}_j}\big(-\grad_{\hat{x}_j}(f)\big)=g'(\sfrac{1}{2})\cdot\frac{1}{T_0}>0\,.
 \end{equation*}

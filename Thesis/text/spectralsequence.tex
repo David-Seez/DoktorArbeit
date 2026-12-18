@@ -143,6 +143,15 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 \begin{corollary}
 	We can define the categorie of spectral sequences $\SpS$ where the objects consist of families of pairs $(E_r,d_r)_r\in \Z$ where $E_r$ are groups (or objects in an abelian categorie) and $d_r$ are endomorphisms in $E_r$, such that $E_{r+1}\cong \frac{\ker{d_r}}{\im d_r}$. Morphisms between two spectral sequences $(E_r,d_r)_{r\in \N}\to (\widetilde{E_r},\widetilde{d_r})_{r\in \N}$ are families of morphisms $(f_r:E_r\to \widetilde{E_r})$ such that for all $r$ we have that $f_r\circ d_r=\widetilde{d_r}\circ f_r$.
 \end{corollary}
+
+
+
+
+
+
+
+
+
 \begin{corollary}
 	We have a functor from $\ExCoup$ to $\SpS$ given as follows: Let $(E,D,\alpha,\beta,\gamma)$ be an exact couple. Let $(E_r,d_r,\alpha_r,\beta_r,\gamma_r)=Der^r((E,D,\alpha,\beta,\gamma))$ where $Der^r$ denotes the r-th derivation of the exact couple. Then $(E_r,d_r\coloneq \beta_r\circ \gamma_r)_r$ is an exact sequence as described above. Assume that we have the two exact couples $(D,E,\alpha,\beta,\gamma)$ and $(\widetilde{D},\widetilde{E},\widetilde{\alpha},\widetilde{\beta},\widetilde{\gamma})$ with the morphisms $(f:D\to \widetilde{D},g:E\to \widetilde{E})$. Then the famliy $(Der^r(f))_r$ is a morphism of spectral sequences.
 \end{corollary}
@@ -463,7 +472,7 @@ ntsAsIsolatedCompactInvariantSubsets}:
 \begin{theorem}[Summary of the Specrtal Sequence]
 	For each Morse datum $(M,f,g,\mathfrak{A})$ together with a filtration $N_{-1}\subseteq N_0 \subseteq \cdots \subseteq N_{m-1} \subseteq N_m=M$ from (\ref{def:morseFiltr-aFiltrationOfSublevelsets}) there esists a Spectralsequence $(EM^p_r,dM^p_r)$ where each page is graded in $p$ such that
 	\begin{itemize}
-		\item The first page is the morse complex, hence the second page is the Morse homology
+		\item The first page is the Morse complex, hence the second page is the Morse homology
 		\item The spectral sequence becomes stationary and the infinity page is isomorphic to the associeted graded group of the K-groups meaning:
 		\begin{align*}
 			\bigoplus_{p\in 2\N\phantom{+1}} E_\infty ^p \text{ is a associated graded group to }K^0(M) \\

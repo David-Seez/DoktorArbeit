@@ -876,7 +876,7 @@ This concludes the calculation of $\pi_S^{-1}\circ \pi_s=\id$ and $\pi_s\circ\pi
 	With those methods we can now define the homeomorphism 
 	\begin{equation*}
 		\Upsilon_{n,m}\, \coloneq \,(\pi_s^{n+m})^{-1}\circ \Xi^{-1}\circ (\pi_s^n)\wedge (\pi_s^m) :S^n\wedge S^m \to S^{n+m}\,.
-	\end{equation*} Often we will identify smash product of spheres and for those identification we will always use this homeomophism. For the composition to make sence we identify $\R^n\times \R^m$ with $\R^{n+m}$ (also for $n$ or $m$ equal zero.)
+	\end{equation*} Often we will identify smash product of spheres and for those identification we will always use this homeomophism. For the composition to make sense we identify $\R^n\times \R^m$ with $\R^{n+m}$ (also for $n$ or $m$ equal zero.)
 \end{definition}
 \begin{remark}[Assoziativity of $\Upsilon$]\label{rem:kTheo-AssoziativityOfUspilon}
 	Let $\Upsilon$ be the map from Definition \ref{def:ktheo-wedgeOfShoperesIsSphere}, and 
@@ -1475,7 +1475,17 @@ Let $(X,Y)$ be a topological pair of compact spaces and $Y$ be pointed. Define t
 	We define the connecting homomorphism 
 	\begin{equation*}
 		\delta\coloneq (\pi^*)^{-1}\circ m^*\circ \theta^{-1}:\tilde{K}^{-1}(Y)\to K(X,Y)
-	\end{equation*} This map defines also the higher degrees connecting homomorphisms by replacing the spaces with their suspensions.
+	\end{equation*} 
+
+\begin{fdiagram}
+		\begin{tikzcd}
+			\K(X,Y)\arrow[r,"\pi^*"]
+			&K((X\cup CY,\emptyset))
+			&K((X\cup CY,X))\arrow[l,"m^*"] 
+			&\rK(SY)=\rK^{-1}(Y) \arrow[lll,bend left, "\delta"]\arrow[l,"\theta^{-1}"]
+		\end{tikzcd}\label{eq:kTheo-topological constructionOFConnectingHom}
+\end{fdiagram}
+	This map defines also the higher degrees connecting homomorphisms by replacing the spaces with their suspensions.
 \end{definition}
 \begin{remark}
 	The map $\delta: K^{-n}(A)\to K^{-n+1}(X,A)$ is a natural transformation between the functors 
@@ -1774,7 +1784,6 @@ Hier hätte ich gerne die Puppe Sequence, und i.A. puppe seuqence + halb exacter
 
 
 
-Before we start constructing a cohomology theory, we extend the K groups to be defined not only over the negatives, but over the whole $\Z$ which is done via an extension. The extension relies on periodic behaviour. So-called Bott periodicity.
 \begin{definition}[External Product]
 	The \textbf{external product } $\mu:K(X)\otimes K(Y)\to K(X\times Y)$ is defined via the two projections $\pi_X:X\times Y\to X$ and $\pi_Y:X\times Y\to Y$ by:
 	\begin{align*}
@@ -2165,3 +2174,176 @@ Finally, the naturality is shorter and follows from the naturality of $\boxtimes
     \end{array}
 \end{equation*}
 \end{proof}
+\subsection{K-Groups in All Integer Degrees}
+So far we have a family of functors that gives a cohomology theory in only negative degrees. In some sense, whilst the long exact sequence from Theorem \ref{thm:kTheo-longExactSequence} points upwards, it still points to the end of information similar to a non-negative homology theory. So whilst the reflection in the degree gives us formally a cohomology theory, we still need to expand the definitions such that the long exact sequence doesn't point to the end. For this we will make use of the Bott periodicity and need three Lemmas: 
+\begin{lemma}[Reflection in one variable]\label{lem:reflection-is-minus-one}
+	Let $R_1:\R\to\R,\ x\mapsto -x$, and let $Z$ be a pointed compact Hausdorff
+	space. Then
+	\begin{equation*}
+		\left(\overline{R_1}\wedge \id_Z\right)^*=-\id \quad\text{ on } \tilde{K}\left(\overline{\R}\wedge Z\right)\,.
+	\end{equation*}
+\end{lemma}
+\begin{proof}
+	Realise $S^1$ as $\R\big/\Z$ with base point $[0]$, so that the map $T$ of
+	Corollary \ref{lem:kTheo-inversesInKGivenByHomotopicallyMethods} is
+	$T([t])=[-t]$. Define
+	\begin{equation*}
+		h:\overline{\R}\to \R\big/\Z\,,\quad h(x)=\left[\tfrac{1}{2}+\tfrac{1}{\pi}\arctan(x)\right]\,,\quad h(\infty)=[0]\,.
+	\end{equation*}
+	Since $x\mapsto \tfrac12+\tfrac1\pi\arctan(x)$ is a strictly increasing bijection
+	onto $(0,1)$, the map $h$ is bijective; it is continuous on $\R$ and also at
+	$\infty$, because $\arctan(x)\to\pm\tfrac{\pi}{2}$ gives $h(x)\to[1]=[0]$ resp.\
+	$h(x)\to[0]$. Being a continuous bijection from a compact space to a Hausdorff
+	space, $h$ is a pointed homeomorphism. It intertwines the two reflections:
+	\begin{equation*}
+		h(-x)=\left[\tfrac12-\tfrac{1}{\pi}\arctan(x)\right]=\left[-\tfrac12-\tfrac{1}{\pi}\arctan(x)\right]=T(h(x))\,,
+	\end{equation*}
+	using $[-\tfrac12]=[\tfrac12]$, and $h(\overline{R_1}(\infty))=[0]=T(h(\infty))$.
+	Hence $h\wedge \id_Z$ is a pointed homeomorphism with
+	\begin{equation*}
+		(h\wedge\id_Z)\circ\left(\overline{R_1}\wedge\id_Z\right)=(T\wedge 1)\circ (h\wedge \id_Z)\,.
+	\end{equation*}
+	Applying $\tilde{K}$ and Corollary
+	\ref{lem:kTheo-inversesInKGivenByHomotopicallyMethods} gives
+	\begin{equation*}
+		\left(\overline{R_1}\wedge\id_Z\right)^*=(h\wedge\id_Z)^*\circ (T\wedge1)^*\circ\left((h\wedge\id_Z)^*\right)^{-1}=-\id\,,
+	\end{equation*}
+	as all maps are ring homomorphisms and thereby commute with multiplicatino by minus one.
+\end{proof}
+
+
+
+\begin{lemma}[Linear Maps on Smash Products]\label{lem:orient-linearMapsOnSmashProducts}
+	Let $A\in \GL(V)$ and let $Z$ be a pointed compact space. Then
+\begin{equation*}
+	(\overline{A}\wedge \id_Z)^*=\sign \det(A)\cdot \id \quad \text{on }\tilde{K}(\overline{V}\wedge Z)\,.
+\end{equation*}
+In particular, if $\overline{\R^{m_1}}\wedge \cdots \wedge\overline{\R^{m_r}}$ is identified with $\overline{R^m}$ by Lemma \ref{lem:orient-compactificationOfProduct}, a permutation od the smash factors acts on $\tilde{K}(\overline{\R^{m_1}}\wedge \cdots \wedge\overline{\R^{m_r}}\wedge Z)$ by the sign of the induced permutation of the $m=m_1+\cdots m_r$ coordinates.
+\end{lemma}
+\begin{proof}
+ Since the determinant of an endomorphism is invariant under conjugation we can choose a basis and assume that $V=\R^m$. The group $\GL_n(\R)$ as exactly two path components, seperated by the sign of the determinant. Hence, there is a contiuous path $A_{\bullet}:[0,1]\to \GL_m(\R)$  with $A_0=A$ and $A_1=\id$ if $\det(A)>0$ and $R$ if $\det(A)<0$ with $R$ being the reflection $(x_1,\dots,x_m)\mapsto (-x_1,x_2\dots,x_m)$. The map 
+    \begin{equation*}
+        H:\R^m\times[0,1]\to \R^m\,,\quad H(v,t)\coloneq A_tv
+    \end{equation*} is a proper homomorphism into a locally compact space: If $K\subseteq \R^m$ is compact and $A_tv\in K$, then by definition of the operator norm we have that $\norm{v}\leq (\sup_t\norm{A^{-1}_t})\cdot \max_{k\in K}\norm{k}$. Hence $H^{-1}(K)$ is bounded and closed by continuity. Thereby the the extension $\tilde{H}:\overline{V\times I}\to \overline{V}$ is continuous. Let $q:\overline{V}\times I\to \overline{V\times I}$ be the collaps of $\{\infty\}\times I$ to $\infty$. Then we have that $\overline{H}=\tilde{H}\circ q$ and hence $\overline{H}$ is continuous. If $\det(A)>0$, we are done. Let $\overline{R}$ denote the extension of $R$ to the compactifications. What is left to show is that $(\overline{R}\wedge \id_Z)^*$ is given by multiplication with minus one.
+
+
+    For this we write $R=R_1\times \id_{\R^{n-1}}$ where $R_1$ denotes the reflection $x\mapsto -x$ on $\R$. Let $\Xi:\overline{\R^n}\to \overline{\R}\wedge \overline{\R^{n-1}}$ be the natural homeomorphism from Lemma \ref{lem:orient-compactificationOfProduct}. By the naturality for proper maps we have that $  \Xi\circ (\overline{R})=(\overline{R_1}\wedge \overline{\id_{\R^{n-1}}})\circ \Xi$, giving us:
+    \begin{equation*}
+     (\Xi\wedge \id_Z)(\overline{R}\wedge \id_Z)=(\Xi\circ \overline{R})\wedge \id_Z=\big((\overline{R_1}\wedge \overline{\id_{\R^{n-1}}})\circ \Xi \big)\wedge \id_Z 
+    \end{equation*}
+    If we now define $L\coloneq \overline{R^{m-1}}\wedge Z$ and let $AS:(\overline{\R^1}\wedge \overline{\R^{m-1}})\wedge Z\to \overline{\R^1}\wedge (L)$ be the assozoiativity of the wedge product. Then we have 
+    \begin{equation*}
+       AS\circ (\Xi\wedge \id_Z)(\overline{R}\wedge \id_Z)=(\overline{R_1}\wedge \id_L)\circ AS\circ \Xi\wedge \id_Z
+    \end{equation*}
+Hence,if we define $\Theta \coloneq AS\circ \Xi\wedge \id_Z$ we get
+\begin{equation*}
+    \overline{R}\wedge \id_Z=\Theta^{-1}\circ (\overline{R_1}\wedge \id_L)\circ \Theta
+\end{equation*} or as maps of K-groups:
+\begin{equation*}   ( \overline{R}\wedge \id_Z)^*=\Theta^*\circ \underbrace{(\overline{R_1}\wedge \id_L)^*}_{=-\id\text{ by Lemma \ref{lem:reflection-is-minus-one}}}\circ (\Theta^{-1})^*
+   =-\id\,.
+\end{equation*}
+\end{proof}
+
+
+\begin{lemma}[The Bott Map and Connecting Homomorphism Commute]\label{lem:kTheo-bottCommutesWithConnectingHom}
+	Let $(X,Y)$ be a compact pair, $n\geq 1$ and let $b=\bottmap[]$ be the Bott map of Theorem \ref{thm:Ktheo-BottPeriodicity}. Then the square 
+	\begin{center}
+		\begin{tikzcd}
+			K^{-n}(Y) \arrow[r,"\delta"] \arrow[d,"b"'] & K^{-n+1}(X,Y) \arrow[d,"b"]\\
+			K^{-n-2}(Y) \arrow[r,"\delta"]              & K^{-n-1}(X,Y)
+		\end{tikzcd}
+	\end{center}
+	commutes, where $\delta$ is the connecting homomorphism of Definition \ref{def:kTheo-connectingHomomorphism}.
+\end{lemma}
+\begin{proof}
+By definition, the connecting homomorphism in lower degrees $-n$, $K^{-n}(Y)\to K^{-n+1}(X,Y)$, is the connecting homomorphism $\rK^{-1}(S^{n-1}\wedge Y_+)\to K(S^{n-1}\wedge X_+,S^{n-1}\wedge Y_+)$, where $A_+$ denotes pointing of an unpointed space $A$. Hence we assume $n=1$ and that $X$ and $Y$ are pointed by a common base point $y_0\in Y$. Here, the connecting homomorphism is defined to be the composition $\delta=(\pi^*)^{-1}\circ m^* \circ \theta^{-1}$, where all appearing maps are either pullbacks of topological maps, or their inverses. Now applying the functor $S^2\wedge (-)$ to spaces and maps in the first row of the diagram gives us the second row: 
+	\begin{fdiagram}
+		\begin{adjustbox}{max width=\textwidth}
+		\begin{tikzcd}
+				K(X,Y)\arrow[r,"\pi^*"] \arrow[d,"{\bottmap[]}"]
+			& \rK(X\cup CY)\arrow[d,"{\bottmap[]}"]
+			& K(X\cup CY,X)\arrow[l,"m^*"'] \arrow[d,"{\bottmap[]}"]
+			& \rK(\Sigma Y)=\rK^{-1}(Y)\arrow[d,"{\bottmap[]}"] \arrow[l,"\theta^{-1}=t^*"'] \\			
+				\rK(S^2\wedge (X/Y))\arrow[r,"(\id_{S^2}\wedge \pi)^*"]\arrow[d,"\iota^*"]
+			&\rK(S^2\wedge (X\cup CY))\arrow[d,"r"]
+			&\rK(S^2\wedge((X\cup CY)/X))\arrow[l,"(\id_{S^2}\wedge m)^*"'] \arrow[d,"s"]
+			&\rK(S^2\wedge \Sigma Y)\arrow[d,"l"] \arrow[l,"(\id_{S^2}\wedge t)^*"'] \\
+				K(S^2\wedge X,S^2\wedge Y)\arrow[r,"\pi^*"]
+			&\rK((S^2\wedge X)\cup C(S^2\wedge Y))
+			&K((S^2\wedge X)\cup C( S^2\wedge Y),S^2\wedge X)\arrow[l,"m^*"'] 
+			&\rK(\Sigma(S^2\wedge Y)) =\rK^{-1}(S^2\wedge Y) \arrow[l,"\theta^{-1}=t^*"'] \arrow[lll,"\delta",bend left=15]
+		\end{tikzcd}
+		\end{adjustbox}
+	\end{fdiagram}	Here $\iota\colon (S^2\wedge X)/(S^2\wedge Y)\to S^2\wedge (X/Y)$ denotes the natural homeomorphism. Now the naturality of the Bott map gives us for any $f$: 
+	$\bottmap[f^*(z)]=(\id_{S^2}\wedge f)^*(\beta \boxtimes z)$, making the top ladder commute.
+	The bottom ladder commutes: The maps $r$ and $s$ are isomorphisms of the form $q_2^*\circ (q_1^*)^{-1}$, where $q_1$ collapses $S^2\wedge(\{y_0\}\times I)$ and $q_2$ collapses $\{*\}\times I$ onto the same quotient (both subspaces are closed and contractible, so Lemma \ref{lem:kTheo-collapsingOfContractibleSubspace} applies), and $\pi$, $m$ and $t$ are compatible with these collapses. The map $l$ is the pullback along the swap $\Sigma(S^2\wedge Y)\to S^2\wedge \Sigma Y$, which moves one coordinate past two and hence acts as the identity by Lemma \ref{lem:orient-linearMapsOnSmashProducts}. Hence, for $z\in \rK^{-1}(Y)$ we get $\iota^*\big(\bottmap[\delta(z)]\big)=\delta\big(\bottmap[z]\big)$, where the right $\delta$ is the connecting homomorphism of $(S^2\wedge X,S^2\wedge Y)$ on $\rK^{-1}(S^2\wedge Y)=\rK^{-3}(Y)$, i.e.\ the connecting homomorphism in degree $-3$. As $\iota^*$ is the identification used in the definition of the connecting homomorphism in lower degrees, this is the claim.
+\end{proof}
+
+	\begin{definition}[K-Groups in Positive Degrees] \label{def:kTheo-positiveKGroups}
+		For $n>0$, a compact pair $(X,Y)$ and a pointed space $(Z,z_0)$ we define
+		\begin{equation*}
+			K^n(X,Y)\coloneq K^{-n}(X,Y)\,,\qquad \rK^{n}(Z)\coloneq \rK^{-n}(Z)\,,\qquad K^{n}(Z)\coloneq K^{-n}(Z)
+		\end{equation*}
+		together with the same induced maps. Hence $K^n$ and $\rK^n$ are contravariant homotopy invariant functors for all $n\in \Z$. In particular $\rK^n(Z)=\rK(\Sigma^{\abs{n}}Z)$ for all $n\in \Z$. 
+	\end{definition}
+	The groups $K^n$ and $K^{-n}$ are equal by definition. Their difference is given in the connecting homomorphism, which we define below:
+	\begin{definition}[Connecting Homomorphism in All Degrees]\label{def:kTheo-connectingHomomorphismAllDegrees}
+		Let $(X,Y)$ be a compact pair and $n\in \Z$. We define the \textbf{connecting homomorphism}
+		\begin{equation*}
+			\delta:K^n(Y)\to K^{n+1}(X,Y)
+		\end{equation*} as follows:
+		\begin{itemize}
+			\item For $n\leq -1$, $\delta$ is the connecting homomorphism of Definition  \ref{def:kTheo-connectingHomomorphism}.
+			\item For $n\geq 0$, $\delta$ is the composition
+			\begin{equation*}
+				K^n(Y)=K^{-n}(Y)\xrightarrow[]{b}K^{-n-2}(Y)\xrightarrow[]{\delta}K^{-n-1}(X,Y)=K^{n+1}(X,Y)\,,
+			\end{equation*}where $\delta$ in the composition is the original connecting homomorphism from Definition \ref{def:kTheo-connectingHomomorphism}.
+		\end{itemize}
+		By Lemma \ref{lem:kTheo-bottCommutesWithConnectingHom} we can interchange the order of $\delta$ and $b$. 
+
+		This new connecting homomorphism is natural with respect to maps of compact pairs, as the original connecting homomorphism and the Bott map are. 
+	\end{definition}
+
+	\begin{theorem}[Long exact Sequence in All Degrees]\label{thm:kTheo-longExactSequenceAllDegrees}
+	For a compact pair $(X,Y)$ the sequence
+	\begin{center}
+		\begin{tikzcd}
+			\cdots \arrow[r] & K^{n}(X,Y) \arrow[r,"j^*"] & K^{n}(X) \arrow[r,"i^*"] & K^{n}(Y) \arrow[r,"\delta"] & K^{n+1}(X,Y) \arrow[r] & \cdots
+		\end{tikzcd}
+	\end{center} is exact for all $n\in \Z$, where $i^*$, $j^*$ are induced by the inclusions similar to Theorem \ref{thm:kTheo-longExactSequence} and $\delta$ is the connecting homomorphism.		
+	\end{theorem}
+	\begin{proof}
+		For $n\leq -1$ this is Theorem \ref{thm:kTheo-longExactSequence} which also includes the exactness at $K^0(X,Y)$. Let $n\geq 0$. Then the diagram 
+		\begin{center}
+		\begin{tikzcd}
+			K^{n}(X,Y) \arrow[r,"j^*"] \arrow[d,"b"] & K^{n}(X) \arrow[r,"i^*"] \arrow[d,"b"] & K^{n}(Y) \arrow[r,"\delta"] \arrow[d,"b"] & K^{n+1}(X,Y) \arrow[r,"j^*"] \arrow[d,"\id"] & K^{n+1}(X) \arrow[d,"\id"]\\
+			K^{-n-2}(X,Y) \arrow[r,"j^*"] & K^{-n-2}(X) \arrow[r,"i^*"] & K^{-n-2}(Y) \arrow[r,"\delta"] & K^{-n-1}(X,Y) \arrow[r,"j^*"] & K^{-n-1}(X)
+		\end{tikzcd}
+	\end{center} commutes by naturality of $b$, by definition of the connecting homomorphism in positive degree and the last square commutes trivially. As all vertical maps are isomorphisms and the bottom row is exact by Theorem \ref{thm:kTheo-longExactSequence}, we have shown the statement everywhere.
+	\end{proof}
+	\begin{corollary}[Triple Sequence in All Degrees]\label{cor:kTheo-tripleSequenceAllDegrees}
+		 Let $Z\subseteq Y\subset X$ be compact spaces, each closed in the next. Define for all $n\in \Z$ the \textbf{triple connecting homomorphism} $\delta_{triple}\coloneq \delta \circ j^*:K^n(Y,Z)\to K^n(Y)\to K^{n+1}(X,Y)$. Then the triple sequence \begin{center}
+		\begin{tikzcd}
+			\cdots \arrow[r] & K^{n}(X,Y) \arrow[r,"q^*"] & K^{n}(X,Z) \arrow[r,"s^*"] & K^{n}(Y,Z) \arrow[r,"\delta_{triple}"] & K^{n+1}(X,Y) \arrow[r] & \cdots
+		\end{tikzcd}
+	\end{center} is exact and natural with respect to maps of triples. For $n\leq -1$ this is the triple connecting homomorphism of Corollary \ref{ktheo:cor-tripleSequence} and for $n\geq 0$ it is the triple connecting homomorphism of said Corollary composed with $b$.
+	\end{corollary}
+	\begin{proof}
+		The proof of Corollary \ref{ktheo:cor-tripleSequence} only uses the exactness and naturality of the long exact sequences of the three pairs and hence works verbatim with Theorem \ref{thm:kTheo-longExactSequenceAllDegrees}. The last statement follows from naturality of $b$: $\delta\circ b\circ j^*=\delta\circ j^*\circ b$.
+	\end{proof}
+	\begin{proposition}[Periodicity in All Degrees]\label{prop:kTheo-periodicityAllDegrees}
+	For a compact pair $(X,Y)$ and $n\in \Z$ define $P:K^n(X,Y)\to K^{n-2}(X,Y)$ by 
+	\begin{equation*}
+		P\coloneq \begin{cases}
+			b & \text{ if }n\leq 0\,,\\
+			\id & \text{ if }n=1\,,\\
+			b^{-1} & \text{ if }n\geq 2\,,\\
+		\end{cases}
+	\end{equation*}and analogous on $\rK^n$. Then $P$ is a natural isomorphism and commutes with the connecting homomorphism.	
+\end{proposition}
+\begin{proof}
+	The proof is an application of Lemma \ref{lem:kTheo-bottCommutesWithConnectingHom} in all cases.
+\end{proof}
+	\begin{remark}[Generators in Positive Degrees]\label{rem:kTheo-generatorsInPositiveDegrees}
+		The generators $\beta_n$ from Definition \ref{def:ktheo-higherBottGenerators} are generators of $\rK^{-n}(S^n)=\rK^n(S^n)$. 
+	\end{remark}

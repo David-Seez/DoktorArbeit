@@ -178,93 +178,26 @@ K theoretic orientation relies on bases induced generators of the K group of the
 
 
 
-\begin{lemma}[Reflection in one variable]\label{lem:reflection-is-minus-one}
-	Let $R_1:\R\to\R,\ x\mapsto -x$, and let $Z$ be a pointed compact Hausdorff
-	space. Then
-	\begin{equation*}
-		\left(\overline{R_1}\wedge \id_Z\right)^*=-\id \quad\text{ on } \tilde{K}\left(\overline{\R}\wedge Z\right)\,.
-	\end{equation*}
-\end{lemma}
-\begin{proof}
-	Realise $S^1$ as $\R\big/\Z$ with base point $[0]$, so that the map $T$ of
-	Corollary \ref{lem:kTheo-inversesInKGivenByHomotopicallyMethods} is
-	$T([t])=[-t]$. Define
-	\begin{equation*}
-		h:\overline{\R}\to \R\big/\Z\,,\quad h(x)=\left[\tfrac{1}{2}+\tfrac{1}{\pi}\arctan(x)\right]\,,\quad h(\infty)=[0]\,.
-	\end{equation*}
-	Since $x\mapsto \tfrac12+\tfrac1\pi\arctan(x)$ is a strictly increasing bijection
-	onto $(0,1)$, the map $h$ is bijective; it is continuous on $\R$ and also at
-	$\infty$, because $\arctan(x)\to\pm\tfrac{\pi}{2}$ gives $h(x)\to[1]=[0]$ resp.\
-	$h(x)\to[0]$. Being a continuous bijection from a compact space to a Hausdorff
-	space, $h$ is a pointed homeomorphism. It intertwines the two reflections:
-	\begin{equation*}
-		h(-x)=\left[\tfrac12-\tfrac{1}{\pi}\arctan(x)\right]=\left[-\tfrac12-\tfrac{1}{\pi}\arctan(x)\right]=T(h(x))\,,
-	\end{equation*}
-	using $[-\tfrac12]=[\tfrac12]$, and $h(\overline{R_1}(\infty))=[0]=T(h(\infty))$.
-	Hence $h\wedge \id_Z$ is a pointed homeomorphism with
-	\begin{equation*}
-		(h\wedge\id_Z)\circ\left(\overline{R_1}\wedge\id_Z\right)=(T\wedge 1)\circ (h\wedge \id_Z)\,.
-	\end{equation*}
-	Applying $\tilde{K}$ and Corollary
-	\ref{lem:kTheo-inversesInKGivenByHomotopicallyMethods} gives
-	\begin{equation*}
-		\left(\overline{R_1}\wedge\id_Z\right)^*=(h\wedge\id_Z)^*\circ (T\wedge1)^*\circ\left((h\wedge\id_Z)^*\right)^{-1}=-\id\,,
-	\end{equation*}
-	as all maps are ring homomorphisms and thereby commute with multiplicatino by minus one.
-\end{proof}
-
 
 
 
 \begin{definition}[K-theoretic orientations]
-     We define a \textbf{K-theoretic orientation} of a $m<\infty$ dimensional real vector space $V$ to be a generator of the group $\tilde{K}^{-m}(\overline{V})$. As a sainity check we can confirm: since $\overline{V}\cong S^m$ we are looking at a generator of a group isomorphic to $\tilde{K}(S^{2m})\cong \Z$, which has two possible generators.
+     We define a \textbf{K-theoretic orientation} of a $m<\infty$ dimensional real vector space $V$ to be a generator of the group $\tilde{K}^{m}(\overline{V})$. As a sainity check we can confirm: since $\overline{V}\cong S^m$ we are looking at a generator of a group isomorphic to $\tilde{K}(S^{2m})\cong \Z$, which has two possible generators.
 \end{definition}
 
 
 
-
-\begin{lemma}[Linear Maps on Smash Products]\label{lem:orient-linearMapsOnSmashProducts}
-	Let $A\in \GL(V)$ and let $Z$ be a pointed compact space. Then
-\begin{equation*}
-	(\overline{A}\wedge \id_Z)^*=\sign \det(A)\cdot \id \quad \text{on }\tilde{K}(\overline{V}\wedge Z)\,.
-\end{equation*}
-In particular, if $\overline{\R^{m_1}}\wedge \cdots \wedge\overline{\R^{m_r}}$ is identified with $\overline{R^m}$ by Lemma \ref{lem:orient-compactificationOfProduct}, a permutation od the smash factors acts on $\tilde{K}(\overline{\R^{m_1}}\wedge \cdots \wedge\overline{\R^{m_r}}\wedge Z)$ by the sign of the induced permutation of the $m=m_1+\cdots m_r$ coordinates.
-\end{lemma}
-\begin{proof}
- Since the determinant of an endomorphism is invariant under conjugation we can choose a basis and assume that $V=\R^m$. The group $\GL_n(\R)$ as exactly two path components, seperated by the sign of the determinant. Hence, there is a contiuous path $A_{\bullet}:[0,1]\to \GL_m(\R)$  with $A_0=A$ and $A_1=\id$ if $\det(A)>0$ and $R$ if $\det(A)<0$ with $R$ being the reflection $(x_1,\dots,x_m)\mapsto (-x_1,x_2\dots,x_m)$. The map 
-    \begin{equation*}
-        H:\R^m\times[0,1]\to \R^m\,,\quad H(v,t)\coloneq A_tv
-    \end{equation*} is a proper homomorphism into a locally compact space: If $K\subseteq \R^m$ is compact and $A_tv\in K$, then by definition of the operator norm we have that $\norm{v}\leq (\sup_t\norm{A^{-1}_t})\cdot \max_{k\in K}\norm{k}$. Hence $H^{-1}(K)$ is bounded and closed by continuity. Thereby the the extension $\tilde{H}:\overline{V\times I}\to \overline{V}$ is continuous. Let $q:\overline{V}\times I\to \overline{V\times I}$ be the collaps of $\{\infty\}\times I$ to $\infty$. Then we have that $\overline{H}=\tilde{H}\circ q$ and hence $\overline{H}$ is continuous. If $\det(A)>0$, we are done. Let $\overline{R}$ denote the extension of $R$ to the compactifications. What is left to show is that $(\overline{R}\wedge \id_Z)^*$ is given by multiplication with minus one.
-
-
-    For this we write $R=R_1\times \id_{\R^{n-1}}$ where $R_1$ denotes the reflection $x\mapsto -x$ on $\R$. Let $\Xi:\overline{\R^n}\to \overline{\R}\wedge \overline{\R^{n-1}}$ be the natural homeomorphism from Lemma \ref{lem:orient-compactificationOfProduct}. By the naturality for proper maps we have that $  \Xi\circ (\overline{R})=(\overline{R_1}\wedge \overline{\id_{\R^{n-1}}})\circ \Xi$, giving us:
-    \begin{equation*}
-     (\Xi\wedge \id_Z)(\overline{R}\wedge \id_Z)=(\Xi\circ \overline{R})\wedge \id_Z=\big((\overline{R_1}\wedge \overline{\id_{\R^{n-1}}})\circ \Xi \big)\wedge \id_Z 
-    \end{equation*}
-    If we now define $L\coloneq \overline{R^{m-1}}\wedge Z$ and let $AS:(\overline{\R^1}\wedge \overline{\R^{m-1}})\wedge Z\to \overline{\R^1}\wedge (L)$ be the assozoiativity of the wedge product. Then we have 
-    \begin{equation*}
-       AS\circ (\Xi\wedge \id_Z)(\overline{R}\wedge \id_Z)=(\overline{R_1}\wedge \id_L)\circ AS\circ \Xi\wedge \id_Z
-    \end{equation*}
-Hence,if we define $\Theta \coloneq AS\circ \Xi\wedge \id_Z$ we get
-\begin{equation*}
-    \overline{R}\wedge \id_Z=\Theta^{-1}\circ (\overline{R_1}\wedge \id_L)\circ \Theta
-\end{equation*} or as maps of K-groups:
-\begin{equation*}   ( \overline{R}\wedge \id_Z)^*=\Theta^*\circ \underbrace{(\overline{R_1}\wedge \id_L)^*}_{=-\id\text{ by Lemma \ref{lem:reflection-is-minus-one}}}\circ (\Theta^{-1})^*
-   =-\id\,.
-\end{equation*}
-\end{proof}
-
 \begin{proposition}\label{prop:linearyTheDeterminandDertermines}
     Let $V$ be an $n$-dimensinoal real vector space and $A\in \GL(V)$. Then 
     \begin{equation*}
-        \overline{A}^*=\sign \det(A)\cdot \id \quad \text{ on }\tilde{K}^{-n}(\overline{V})\,.
+        \overline{A}^*=\sign \det(A)\cdot \id \quad \text{ on }\tilde{K}^{n}(\overline{V})\,.
     \end{equation*}
 \end{proposition}
 \begin{proof}
     The statement is almost a corollary of Lemma \ref{lem:orient-linearMapsOnSmashProducts}:
     We care for the map $\overline{A}^*$ which is defined as the map
     \begin{equation*}
-        (\id_{S^n}\wedge A)^*:\tilde{K}^{-n}(V)=\tilde{K}(S^n\wedge V) \to \tilde{K}(S^n\wedge V)=\tilde{K}^{-n}(V)
+        (\id_{S^n}\wedge A)^*:\tilde{K}^{n}(V)=\tilde{K}(S^n\wedge V) \to \tilde{K}(S^n\wedge V)=\tilde{K}^{n}(V)
     \end{equation*}
     Let $\Theta:S^n\wedge V\to V\wedge S^n$ be the reordering from Lemma \ref{lem:kTheo-SmaschIsAssociative}. Then we have that
     \begin{equation*}
@@ -298,8 +231,8 @@ Let $v$ and $v'$ be two equivalent orientations over $V$. Then $M^v_{v'}\simeq \
 Hence, the diagram commutes, 
 \begin{center}
 \begin{tikzcd}
-\tilde{K}^{-m}(S^m) \arrow[r, "(\pi_S^{-1})^*"] & \tilde{K}^{-m}(\overline{\R^m}) \arrow[r, "\kappa_v^*"] \arrow[d, "\id"] & \tilde{K}^{-m}(\overline{V}) \arrow[d, "\id"] \\
-\tilde{K}^{-m}(S^m) \arrow[r, "(\pi_S^{-1})^*"] & \tilde{K}^{-m}(\overline{\R^m}) \arrow[r, "\kappa^*_{v'}"]               & \tilde{K}^{-m}(\overline{V})                 
+\tilde{K}^{m}(S^m) \arrow[r, "(\pi_S^{-1})^*"] & \tilde{K}^{m}(\overline{\R^m}) \arrow[r, "\kappa_v^*"] \arrow[d, "\id"] & \tilde{K}^{m}(\overline{V}) \arrow[d, "\id"] \\
+\tilde{K}^{m}(S^m) \arrow[r, "(\pi_S^{-1})^*"] & \tilde{K}^{m}(\overline{\R^m}) \arrow[r, "\kappa^*_{v'}"]               & \tilde{K}^{m}(\overline{V})                 
 \end{tikzcd}
 \end{center}
 Thereby the induced generators agree.
@@ -343,12 +276,12 @@ S^m \arrow[u, "T"] & \overline{\R^m} \arrow[l, "\pi_s^{-1}"] \arrow[u, "S"] & \o
     This induces the commutative diagramm 
 \begin{equation} \label{eq: Comutativ diagramm -1 is orientation change}
 \begin{tikzcd}
-\tilde{K}^{-m}(S^m) \arrow[d, "T^*"'] \arrow[r, "(\pi_S^{-1})^*"] & \tilde{K}^{-m}(\overline{\R^m}) \arrow[d, "S^*"] \arrow[r, "\kappa_{v'}^*"] & \tilde{K}^{-m}(\overline{V}) \arrow[d, "\id"] \\
-\tilde{K}^{-m}(S^m) \arrow[r, "(\pi_S^{-1})^*"']                  & \tilde{K}^{-m}(\overline{\R^m}) \arrow[r, "\kappa_v^*"']                & \tilde{K}^{-m}(\overline{V})                 
+\tilde{K}^{m}(S^m) \arrow[d, "T^*"'] \arrow[r, "(\pi_S^{-1})^*"] & \tilde{K}^{m}(\overline{\R^m}) \arrow[d, "S^*"] \arrow[r, "\kappa_{v'}^*"] & \tilde{K}^{m}(\overline{V}) \arrow[d, "\id"] \\
+\tilde{K}^{m}(S^m) \arrow[r, "(\pi_S^{-1})^*"']                  & \tilde{K}^{m}(\overline{\R^m}) \arrow[r, "\kappa_v^*"']                & \tilde{K}^{m}(\overline{V})                 
 \end{tikzcd}
     \end{equation}
 Now we want to see that $T^*=-\id$.
-For this, we start by looking at $K^{-m}(S^m)=K(S^{2m})$. In this case we define 
+For this, we start by looking at $K^{m}(S^m)=K(S^{2m})$. In this case we define 
 \begin{align*}
     T': S^m\wedge S^m =S^{2m}       & \to S^{2m}\\
     (x_1,\dots x_m,y_1,\dots, y_m)  & \mapsto (x_1,\dots x_m,-y_1,\dots, y_m)
@@ -370,9 +303,9 @@ Finally, we can compare the induced generators: for this we denote $\beta_v\colo
 Any finite dimensional non trivial real vector space $V$ is homeomoprhic to $\R^n$ via the coordinate map $\kappa_v$ that maps each vector to its coordinate representation. With this we can introduce a K-theoretic orientation from an ordered basis via the composition: 
    \begin{center}
 \begin{tikzcd}
-\tilde{K}^{-n}(S^n) \arrow[r, "\overline{(\pi_S^{-1})}^*"] & \tilde{K}^{-n}(\overline{\R^n}) \arrow[r, " \overline{\kappa}_v^*"] & \tilde{K}^{-n}(\overline{V})
+\tilde{K}^{n}(S^n) \arrow[r, "\overline{(\pi_S^{-1})}^*"] & \tilde{K}^{n}(\overline{\R^n}) \arrow[r, " \overline{\kappa}_v^*"] & \tilde{K}^{n}(\overline{V})
 \end{tikzcd}
-   \end{center} With this we can map the bott generator $\beta$ from Definition \ref{def:kTheo-BottGenerator} to a generator of $\tilde{K}^{-n}(\overline{V})$ and hence induce a K-Theoretic orientation. This orientation only depends on the orientation of $V$ and two different orientations induce different K-theoretic orientations.
+   \end{center} With this we can map the bott generator $\beta$ from Definition \ref{def:kTheo-BottGenerator} to a generator of $\tilde{K}^{n}(\overline{V})$ and hence induce a K-Theoretic orientation. This orientation only depends on the orientation of $V$ and two different orientations induce different K-theoretic orientations.
 \end{corollary}
 \begin{proof}
     The statement follows imidiatly from Proposition \ref{prop:linearyTheDeterminandDertermines}.
@@ -507,30 +440,30 @@ By definition of the infimum there exists a $s_0\in ( \mu(v),s]$ with $s_0^{-1}v
     %Furthermore, $(\overline{V},L(U))$ is an NDR pair. To see this, note that in therms of the gauge $\mu$ of $U$ centered at $x$, the space subspace $L(U)$ consists of the points of "radius" greater than or equal to one, together with $\infty$. A radial push towards $L(U)$, damped across a clolor so as to match the identity on $\{v\in V\,|\, \mu(v)\leq 0.5 \}$ and on $\{\infty\}$, gives the required homotopy. The function $u$ from the definition of an NDR pair is adapted to said damping. Notice, how $\mathcal{U}$ is a directed system with respeect to inclusion.
 \end{definition}
 \begin{definition}[Local K-theoretic orientation] \label{def:orient-localKtheoreticOrientation}
-        For $U\in \mathcal{U}(x)$ we call  $K^{-n}(\overline{V},L(U))$ the local group of $V$ at $x$ of size $U$. A \textbf{local K-theoretic orientation of $V$ at $x$} is a generator of this group.
+        For $U\in \mathcal{U}(x)$ we call  $K^{n}(\overline{V},L(U))$ the local group of $V$ at $x$ of size $U$. A \textbf{local K-theoretic orientation of $V$ at $x$} is a generator of this group.
 \end{definition}
 Next we want to make sure that the naming of said generator is deserved,i.e.\ the generator is induced and detects orientations, and that the size $U$ is irrelevant.
 
 \begin{lemma}[Comparison of Sizes]\label{lem:orient-comparisonOfSizes}
-Let $U\subseteq U'$ in $\mathcal{U}(x)$. Then $\id_{\overline{V}}$ gives a map of pairs $(\overline{V},L(U'))\to (\overline{V},L(U))$ and the induced map $\lambda_{U'\,U}:K^{-n}(\overline{V},L(U)) \to K^{-n}(\overline{V},L(U'))$ is an isomorphis. Furthermore let $j$ and $j'$ denote the inclusion of the pair $(\overline{V},\emptyset)$ into $(\overline{V},L(U))$ and $(\overline{V},L(U'))$. Then, the triangle 
+Let $U\subseteq U'$ in $\mathcal{U}(x)$. Then $\id_{\overline{V}}$ gives a map of pairs $(\overline{V},L(U'))\to (\overline{V},L(U))$ and the induced map $\lambda_{U'\,U}:K^{n}(\overline{V},L(U)) \to K^{n}(\overline{V},L(U'))$ is an isomorphis. Furthermore let $j$ and $j'$ denote the inclusion of the pair $(\overline{V},\emptyset)$ into $(\overline{V},L(U))$ and $(\overline{V},L(U'))$. Then, the triangle 
 \begin{center}
     \begin{tikzcd}
-        K^{-n}(\overline{V},L(U)) \arrow[rd,swap,"j^*"]\arrow[rr,"\lambda_{U'\,U}"]&&K^{-n}(\overline{V},L(U')) \arrow[ld,"j'^*"]\\
-        &\tilde{K}^{-n}(\overline{V})
+        K^{n}(\overline{V},L(U)) \arrow[rd,swap,"j^*"]\arrow[rr,"\lambda_{U'\,U}"]&&K^{n}(\overline{V},L(U')) \arrow[ld,"j'^*"]\\
+        &\tilde{K}^{n}(\overline{V})
     \end{tikzcd}
 \end{center} commutes, and all maps are isomorphisms and all groups are isomorphic to $\Z$.
 \end{lemma}
 \begin{proof}
-    The commutation follows from the topological commutation of the maps that induce the diagram. The maps $j$ and $j^*$ induce isomorphisms by Lemma \ref{lem:kTheo-collapsingOfContractibleSubspace}, as they are induced by collapsing contractible spaces where contractability follows from Lemma \ref{lem:orient-admissableNeighbourhoodsGiveCompactPairs}. Hence $\lambda_{U'\, U}$ is also an isomorphism. Finally $K^{-\dim(V)}(\overline{V})\cong \Z$ gets a generator as a K-theoretic orientation.
+    The commutation follows from the topological commutation of the maps that induce the diagram. The maps $j$ and $j^*$ induce isomorphisms by Lemma \ref{lem:kTheo-collapsingOfContractibleSubspace}, as they are induced by collapsing contractible spaces where contractability follows from Lemma \ref{lem:orient-admissableNeighbourhoodsGiveCompactPairs}. Hence $\lambda_{U'\, U}$ is also an isomorphism. Finally $K^{\dim(V)}(\overline{V})\cong \Z$ gets a generator as a K-theoretic orientation.
 \end{proof}
 \begin{definition}
     For $x\in V$ and $U\in \mathcal{U}(x)$ define the isomorphism
     \begin{equation*}
-        \Theta_{x,U}:\tilde{K}^{-n}(\overline{V}) \to K^{-n}(\overline{V},L(U))
+        \Theta_{x,U}:\tilde{K}^{n}(\overline{V}) \to K^{n}(\overline{V},L(U))
     \end{equation*} to be the inverse of the map induced by the pair inclusion $(\overline{V},\emptyset)\to (\overline{V},L(U))$.
 \end{definition}
 \begin{proposition}[A K-theoretic Orientation Induces a Local Orientation]
-    Let $\beta$ be a K-theoretic orientation ov $V$, i.e.\ a generator of $\tilde{K}^{-n}(\overline{V})$. Then for every $x\in V$ and every $U\in \mathcal{U}(x)$ the element $\Theta_{x,U}(\beta)$ is a local K-theoretic orientation of $V$ at $X$ and these are compatible: $\lambda_{U'\,U}\Theta_{x,U}(\beta)=\Theta_{x,U'}(\beta)$ for $U'\subseteq U$.  
+    Let $\beta$ be a K-theoretic orientation ov $V$, i.e.\ a generator of $\tilde{K}^{n}(\overline{V})$. Then for every $x\in V$ and every $U\in \mathcal{U}(x)$ the element $\Theta_{x,U}(\beta)$ is a local K-theoretic orientation of $V$ at $X$ and these are compatible: $\lambda_{U'\,U}\Theta_{x,U}(\beta)=\Theta_{x,U'}(\beta)$ for $U'\subseteq U$.  
 \end{proposition}
 \begin{proof}
     All statements follow from Lemme \ref{lem:orient-comparisonOfSizes}, as $\Theta_{x,U}$ is an isomorphism and thereby maps generators to generators and the compatibility statement follows from the commutatuve triangle.
@@ -543,10 +476,10 @@ Let $U\subseteq U'$ in $\mathcal{U}(x)$. Then $\id_{\overline{V}}$ gives a map o
     Let $A:V\to W$ be an isomorphism of $n$-dimenisonal real vector spaces, $x\in V$ and $U\in \mathcal{U}(x)$. Then $A(U)\in \mathcal{U}(Ax)$, the extension $\overline{A}:\overline{V} \to \overline{W}$ is a homeomorphism with $\overline{A}(LU)=L(AU)$, and the square
     \begin{center}
        \begin{tikzcd}
-           \tilde{K}^{-n}(\overline{W})  \arrow[r,"\overline{A}^*"]   \arrow[d,"\Theta_{Ax,AU}"] 
-         & \tilde{K}^{-n}(\overline{V})  \arrow[d,"\Theta_{x,U}"]                                \\
-           K^{-n}(\overline{W},L(AU))    \arrow[r,"\overline{A}^*"]
-         & K^{-n}(\overline{V},L(U))
+           \tilde{K}^{n}(\overline{W})  \arrow[r,"\overline{A}^*"]   \arrow[d,"\Theta_{Ax,AU}"] 
+         & \tilde{K}^{n}(\overline{V})  \arrow[d,"\Theta_{x,U}"]                                \\
+           K^{n}(\overline{W},L(AU))    \arrow[r,"\overline{A}^*"]
+         & K^{n}(\overline{V},L(U))
        \end{tikzcd}
     \end{center} commutes. The same holds for affine isomorphisms.
 \end{proposition}
@@ -555,7 +488,7 @@ Let $U\subseteq U'$ in $\mathcal{U}(x)$. Then $\id_{\overline{V}}$ gives a map o
 \end{proof}
 
 \begin{corollary}
-    For $A\in \GL(V)$, $x\in V$ and $U\in \mathcal{U}(x)$ the induced map $\overline{A}^*:K^{-n}(\overline{V},L(AU))\to K^{-n}(\overline{V},L(Q))$ equals $\sign \det(A)$ after the canonical identification $\Theta_{x,U}\circ \Theta_{Ax,AU}^{-1}$.
+    For $A\in \GL(V)$, $x\in V$ and $U\in \mathcal{U}(x)$ the induced map $\overline{A}^*:K^{n}(\overline{V},L(AU))\to K^{n}(\overline{V},L(Q))$ equals $\sign \det(A)$ after the canonical identification $\Theta_{x,U}\circ \Theta_{Ax,AU}^{-1}$.
 \end{corollary}
 \begin{proof}
     This follows directly from Propositions \ref{prop:linearyTheDeterminandDertermines} and \ref{prop:orient-localKOrientationIsNatural}.
@@ -569,7 +502,7 @@ Let $\Omega\subseteq \R^n$ be open with $0\in \Omega$ and let $0\in \Omega$ and 
 \end{equation*} Choose $\delta>0$ with $D_\delta\in \Omega$ and let $\rho\in(0,\delta)$. Then there are $c>0$ and $R>c$ such that both $\restr{g}{D_{\delta}}$ and $\restr{A}{D_{\delta}}$ are maps of pairs
 \begin{equation*}
     (D_{\delta},D_{\delta}\setminus B_\rho) \to (D_R,D_r\setminus B_c)
-\end{equation*} are homotopic as such. In particular $(\restr{g}{D_{\delta}})^*=(\restr{A}{D_{\delta}})^*$ on $K^{-n}(D_R,D_R\setminus B_c)$. Moreover c may be taken arbitrarily small and $R$ arbitrarily large.
+\end{equation*} are homotopic as such. In particular $(\restr{g}{D_{\delta}})^*=(\restr{A}{D_{\delta}})^*$ on $K^{n}(D_R,D_R\setminus B_c)$. Moreover c may be taken arbitrarily small and $R$ arbitrarily large.
 \end{lemma}
 \begin{proof}
 First we define the map 
@@ -598,7 +531,7 @@ First we define the map
         \item $A\coloneq \diff(\restr{\Psi}{\omega})_0$ is invertible.
         \end{enumerate} Then 
         \begin{equation*}
-            \Psi^*=\sign \det(A) \cdot \id\,,\quad \text{on }\tilde{K}^{-n}(\overline{\R^n})\,.
+            \Psi^*=\sign \det(A) \cdot \id\,,\quad \text{on }\tilde{K}^{n}(\overline{\R^n})\,.
         \end{equation*}
 \end{proposition}
 \begin{proof}
@@ -615,23 +548,23 @@ First we define the map
     \end{equation*}
     Now we apply Lemma \ref{lem:orient-admissableNeighbourhoodsGiveCompactPairs} to get the two isomorphisms induced by inclusions:
     \begin{equation*}
-        j_\rho^*:K^{-n}(\overline{\R^n},L_\rho)\to K^{-n}(D_\delta,D_\delta\setminus B_\rho)\,,\quad 
-        j_c^*:K^{-n}(\overline{\R^n},L_c)\to K^{-n}(D_\delta,D_\delta\setminus B_c)\,.
+        j_\rho^*:K^{n}(\overline{\R^n},L_\rho)\to K^{n}(D_\delta,D_\delta\setminus B_\rho)\,,\quad 
+        j_c^*:K^{n}(\overline{\R^n},L_c)\to K^{n}(D_\delta,D_\delta\setminus B_c)\,.
     \end{equation*}
     Because $\Psi(D_\delta)\subseteq B_R$ and $\overline{A}(D_\delta)\subseteq B_R$ (by choice of $R$) we get the commuting square
     \begin{center}
         \begin{tikzcd}
-            K^{-n}(\overline{R^n},L_c)\arrow[r,"F^*"] \arrow[d,"j_c^*"]&K^{-n}(\overline{R^n},L_\rho)\arrow[d,"j_\rho^*"]\\
-            K^{-n}(D_R,D_R\setminus B_c)\arrow[r,"\restr{F}{D_\delta}^*"]&K^{-n}(D_\delta,D_\delta\setminus B_\rho)
+            K^{n}(\overline{R^n},L_c)\arrow[r,"F^*"] \arrow[d,"j_c^*"]&K^{n}(\overline{R^n},L_\rho)\arrow[d,"j_\rho^*"]\\
+            K^{n}(D_R,D_R\setminus B_c)\arrow[r,"\restr{F}{D_\delta}^*"]&K^{n}(D_\delta,D_\delta\setminus B_\rho)
         \end{tikzcd}
     \end{center}for both $F=\Psi$ and $F=\overline{A}$. (Commutativity follows from the commutativity of the topological square that induces). Now we can apply Lemma \ref{lem:orient-Linearisation} to deduce that both maps in the bottom row agree. As the vertical maps are isomorphisms we can deduce, that also the top two maps agree, namely $\Psi^*=\overline{A}^*$.
      Finally by lemma \ref{lem:orient-quotientIsCompactification} we now that $L_\rho $ and $L_c$ are contractible and contain $\infty$. Hence the collaps $c_i: \overline{R^n}\to \overline{\R^n}\big/L_i$ for $i=\rho,c$  induces isomorphism that become the vertical maps in the commutative square:
     \begin{center}
          \begin{tikzcd}
-            K^{-n}(\overline{R^n},L_c)\arrow[r,"F^*"] \arrow[d,"c_c^*"]&K^{-n}(\overline{R^n},L_\rho)\arrow[d,"c_\rho^*"]\\
-            \tilde{K}^{-n}(\overline{R^n})\arrow[r,"F^*"]&\tilde{K}^{-n}(\overline{R^n})
+            K^{n}(\overline{R^n},L_c)\arrow[r,"F^*"] \arrow[d,"c_c^*"]&K^{n}(\overline{R^n},L_\rho)\arrow[d,"c_\rho^*"]\\
+            \tilde{K}^{n}(\overline{R^n})\arrow[r,"F^*"]&\tilde{K}^{n}(\overline{R^n})
         \end{tikzcd}
-    \end{center} Again for $F=\Psi$ and $F=\overline{A}$. Hence, again we can conclude that $\Psi^*=\overline{A}^*$ now as maps in $\tilde{K}^{-n}(\overline{\R^n})$, where Proposition \ref{prop:linearyTheDeterminandDertermines} tells us that $\overline{A}^*=\sign \det(A)\cdot \id$.
+    \end{center} Again for $F=\Psi$ and $F=\overline{A}$. Hence, again we can conclude that $\Psi^*=\overline{A}^*$ now as maps in $\tilde{K}^{n}(\overline{\R^n})$, where Proposition \ref{prop:linearyTheDeterminandDertermines} tells us that $\overline{A}^*=\sign \det(A)\cdot \id$.
 \end{proof}
 \begin{remark}[Orientation convention]\label{conv:orient-orientationOfTheSphere}
     Let $n\geq 1$. We orient $S^n$ such that the stereographic projection $\pi_S$ from Definition \ref{def:orient-fromRelaSpaceToTheSphere} is orientation preserving.
@@ -658,7 +591,7 @@ Let $n\geq 1$ and let $\xi:S^n\to S^n$ be continuous. Suppose that there are $y,
     \xi^{-1}(z)=\{y\}\,,
 \end{equation*}such that $\xi$ is $C^1$ near $y$ and $\restr{\diff \xi}{y}$ is invertible. Then
 \begin{equation*}
-    \xi^*=\sign \det(d\xi_y)\cdot \id\,,\quad \text{ on }\tilde{K}^{-n}(S^n)\,.
+    \xi^*=\sign \det(d\xi_y)\cdot \id\,,\quad \text{ on }\tilde{K}^{n}(S^n)\,.
 \end{equation*}
 \end{lemma}
 \begin{proof}
@@ -679,7 +612,7 @@ Let $n\geq 1$ and let $\xi:S^n\to S^n$ be continuous. Suppose that there are $y,
     \item Near $0$ all maps that compose to $\Psi$ are diffeomorphisms and hence $\Psi$ is a diffeomorphism near $0$.
     \item By constructiuon $\restr{\diff \Psi}{0}$ is the coordinate representative of $\restr{\diff \xi}{y}$ in the smooth charts $\phi$ and $\psi$. Invertibility of the latter in the hypothesus exactly states the invertibility of the coordinate representation.
 \end{enumerate}
-Hence, by Proposition \ref{prop:orient-localIndex} we have that $\psi^*=\sign \det (\restr{\diff \Psi}{0})\cdot \id$ on $\tilde{K}^{-n}(\overline{\R^n})$. Finally, since $\phi$ and $\psi$ are orientation preserving, this sign equials $\sign \det(d\xi_y)$ by Lemma \ref{lem:orient-computingSignInCharts}. Finally, since $SO(n+1)$ is path connected there is a path 
+Hence, by Proposition \ref{prop:orient-localIndex} we have that $\psi^*=\sign \det (\restr{\diff \Psi}{0})\cdot \id$ on $\tilde{K}^{n}(\overline{\R^n})$. Finally, since $\phi$ and $\psi$ are orientation preserving, this sign equials $\sign \det(d\xi_y)$ by Lemma \ref{lem:orient-computingSignInCharts}. Finally, since $SO(n+1)$ is path connected there is a path 
 $\gamma:[0,1]\to \SO(n+1)$ with $\gamma(0)=C$ and $\gamma(1)=B$ . Then the map 
     \begin{equation*}
         S^n\times [0,1] \to \overline{\R^n}\,,\quad (x,t)\mapsto \overline{\pi_S}(\gamma(t)x)
