@@ -1,5 +1,5 @@
 \section{Examples}
-The goal of our examples is two fold. Firstly we want to familiarize ourself with the new spectral sequence and secondly, we want to show, that there exist spaces (and functions to the reals from those spaces) such that there are higher non trivial differentials. We already know, that $d_1$ can be non trivial, as it is the Morse coboundary, so the goal is to find a space with $d_3$ beeing non trivial. 
+The goal of our examples is twofold. Firstly we want to familiarise ourselves with the new spectral sequence and secondly, we want to show, that there exist spaces (and functions to the reals from those spaces) such that there are higher non-trivial differentials. We already know, that $d_1$ can be non-trivial, as it is the Morse coboundary, so the goal is to find a space with $d_3$ being non-trivial. 
 We start with an easy example, but go through a lot of details, to get used to the definitions:
 \begin{example}[The Sphere]
 	If we take the three-sphere $S^3\subseteq \R^4$ and denote the north pole with $N$ and the south pole with $S$ we get the Morse chain complex as
@@ -26,21 +26,21 @@ We start with an easy example, but go through a lot of details, to get used to t
 	Now we analyze the map 
 	\begin{equation*}
 		d^{3,0}_3:  K^3(N_3,N_2) \to K^0(N_0,\emptyset) 
-	\end{equation*} So far we where able to ignore all orientation, (which we formally need for the morse boundary operator). So lets fix the orientations of the unstable part by saying the unstable part of the north pole (i.e. the whole $S^3$) is the canonical orientation of $S^3\supset \R^4$, whilst the unstable part of the south pole (i.e. the south pole) has the orientation $-1$. 
+	\end{equation*} So far we were able to ignore all orientations (which we formally need for the Morse boundary operator). So let's fix the orientations of the unstable part by saying the unstable part of the north pole (i.e. the whole $S^3$) is the canonical orientation of $S^3\supset \R^4$, whilst the unstable part of the south pole (i.e. the south pole) has the orientation $-1$. 
 	
-	Now $d_r=\beta\circ \alpha^2\circ \gamma$ and $\gamma: K^3(N_3,N_2)\to K^0(N_3)$ maps our generator induced by $N$ to the standard generator of $K^3(S^3)$ induced by the choosen orientation, due to $N_2$ being a contractible subset. Now $\alpha^2:  K^3(N_3) \to  K^3(N_1)$ is the zero map, since its range is $0$ due to $N_1$ being homotopically equivalent to the point and $3$ being odd. Hence, the whole compostion $d^3_0=0$ and thereby $EM_4$ which equalse $E_\infty$ (as all hogher differentials range have a degree to high to simultaniously start and end in a nontrivial group) is  
+	Now $d_r=\beta\circ \alpha^2\circ \gamma$ and $\gamma: K^3(N_3,N_2)\to K^3(N_3)$ maps our generator induced by $N$ to the standard generator of $K^3(S^3)$ induced by the chosen orientation, due to $N_2$ being a contractible subset. Now $\alpha^2:  K^3(N_3) \to  K^3(N_1)$ is the zero map, since its range is $0$ due to $N_1$ being homotopically equivalent to the point and $3$ being odd. Hence, the whole composition $d^3_0=0$ and thereby $EM_4$ which equals $E_\infty$ (as all higher differentials range have a degree to high to simultaniously start and end in a nontrivial group) is  
 	\begin{center}
 		\begin{tikzcd}
 				\langle S\rangle  & 0 & 0 & \langle N\rangle
 		\end{tikzcd}
-	\end{center} But how to we get information about our beloved K groups back? For this we remined ourself about the filtration of $K^0(S^3)$
+	\end{center} But how do we get information about our beloved K groups back? For this we remind ourselves of the filtration of $K^0(S^3)$
 	\begin{equation*}
 		K^0(S^3)=F^{-1}K^0(S^3)\supseteq F^0K^0(S^3)= F^1 K^0(S^3) \supseteq F^2K^0(S^3)=F^3K^0(S^3)=0
-	\end{equation*} and by our spectral sequence we know that $\gr(K^0(S^3))=\langle S\rangle$. From here we already know, that $K^0(S^3)$ is an extension of $\Z$ and $0$ and hence isomorphic to $\Z$. But lets go through this: 
+	\end{equation*} and by our spectral sequence we know that $\gr(K^0(S^3))=\langle S\rangle$. From here we already know, that $K^0(S^3)$ is an extension of $\Z$ and $0$ and hence isomorphic to $\Z$. But let's go through this: 
 	By the filtration we have the short exact sequence
 	\begin{center}
 		\begin{tikzcd}
-			0 \arrow[r]&F^0K^0(S^3)\arrow[r] &K^0(S^3)\arrow[r]&\frac{F^{-1}K^0(S^3)}{F^{0}K^0(S^3)} \arrow[r]=E^{0,0}_4&0
+			0 \arrow[r]&F^0K^0(S^3)\arrow[r] &K^0(S^3)\arrow[r]&\frac{F^{-1}K^0(S^3)}{F^{0}K^0(S^3)}=E^{0,0}_4 \arrow[r]&0
 		\end{tikzcd}
 	\end{center}Hence, $K^0(S^3)$ is an extension of $F^0K^0(S^3)$ and $E^{0,0}_4\cong \Z$ 
 	Furthermore, we have the exact sequence
@@ -54,9 +54,9 @@ We start with an easy example, but go through a lot of details, to get used to t
 		\end{tikzcd}
 	\end{center} Hence, $F^0K^0(S^3)\cong F^2K^0(S^3)$ and by the same argument we can continue this chain 
 	\begin{equation*}
-		F^0K^0(S^3)\cong F^2K^0(S^3)\cong F^4K^0(S^3)\cong =0
+		F^0K^0(S^3)\cong F^2K^0(S^3)\cong F^4K^0(S^3)=0
 	\end{equation*}
-		Hence, the first short exact sequence gives is an isomorphism between $K^0(S^3)\cong \Z$ which is nothing new to us. 
+		Hence, the first short exact sequence gives us an isomorphism between $K^0(S^3)\cong \Z$ which is nothing new to us. 
 	\end{example} 
 
 
@@ -71,7 +71,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 	\end{center}
 \end{figure}
    		\begin{example}[The Real Projective Space]
-		Here, we define $\R\PP^n$ to be $\R^{n+1}\setminus 0$ modulo scalar multiples. Hence it is the space of lines in $\R^{n+1}$. Alternatively we can view it as the $n$-sphere where the operation from $\{\id,-\id\}$ is quotient out. From this description we get a metric, since $S^n\supseteq \R^{n+1}$ inherits the subspacae metric in which the operations $\{\id,-\id\}$ are isometries. Hence, this metric projects down to $\R\PP^n$. Now let
+		Here, we define $\R\PP^n$ to be $\R^{n+1}\setminus 0$ modulo scalar multiples. Hence it is the space of lines in $\R^{n+1}$. Alternatively we can view it as the $n$-sphere where the operation from $\{\id,-\id\}$ is quotiented out. From this description we get a metric, since $S^n\supseteq \R^{n+1}$ inherits the subspace metric in which the operations $\{\id,-\id\}$ are isometries. Hence, this metric projects down to $\R\PP^n$. Now let
 		\begin{equation*}
 			A=\diag(\lambda_0,\lambda_1,\dots,\lambda_n)
 		\end{equation*}be a symmetric matrix with real $\lambda_i\in \R$. Then we define the map
@@ -98,7 +98,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\end{equation*}
 		\end{lemma}
 		\begin{proof}
-		Let $x$ be a point on the flow line $\Phi_t(x)$. Then $-\grad(f)(x)=-Ax.$ Now we split this into a part that is orthogonal to $y$ and one that is paralell:
+		Let $x$ be a point on the flow line $\Phi_t(x)$. Then $-\grad(f)(x)=-Ax.$ Now we split this into a part that is orthogonal to $x$ and one that is parallel:
 		\begin{equation*}
 			-\grad(f)(x)=\underbrace{-\Lambda(x)x}_{\text{parallel to } x}~+~\underbrace{-Ax+\Lambda(x)x}_{\text{orthogonal to }x}\,.
 		\end{equation*} The claim of orthogonality is just a calculation of the inner product $\langle -Ax+\Lambda(x)x,x\rangle=0$
@@ -108,21 +108,21 @@ We start with an easy example, but go through a lot of details, to get used to t
 		\end{equation*} the differential of this projection kills the parallel part and hence reads:
 		\begin{equation*}
 			\restr{\diff \pi_r}{x}(-\grad_x(f))=\frac{-Ax+\Lambda(x)x}{\norm{x}}
-		\end{equation*} If we restrict $\restr{f}{S^n}$ we get that the gradient $-\grad_y(\restr{f}{S^n})=-Ay+\Lambda(y)y$. To see this, let $v\in T_yS^n\subseteq T_yR^{n+1}$ and remember that the inner produkt on $S^b$ is induced from the euclidean one. Then 
+		\end{equation*} If we restrict $\restr{f}{S^n}$ we get that the gradient $-\grad_y(\restr{f}{S^n})=-Ay+\Lambda(y)y$. To see this, let $v\in T_yS^n\subseteq T_y\R^{n+1}$ and remember that the inner product on $S^n$ is induced from the euclidean one. Then 
 		\begin{align*}
 			\langle \grad_y(\restr{f}{S^n}),y\rangle_{S^n}
 			&=\diff \restr{f}{S^n}(v)=\diff f(v)=\langle \grad_y(f),v\rangle_{\R^{n+1}}\\
 			&=\langle \mathrm{proj}_{T_yS^n}(\grad_y(f)),v\rangle_{\R^{n+1}}=\langle Ay-\Lambda(y)y,v \rangle_{\R^{n+1}}
 		\end{align*} Here $\mathrm{proj}_{T_yS^n}$ denotes the projection onto the subspace ${T_yS^n}\subseteq T_y\R^{n+1}$. This however tells us that the image $\widetilde{\Phi_t(x)}$ of $\Phi_t(x)$ under the radial projection solves the equation
 		\begin{equation*}
-			\frac{\diff \widetilde{\Phi_t(y)}}{t}=-\grad_y(\restr{f}{S^n})(\widetilde{\Phi_t(y)})=-\frac{1}{2}\grad_y(\restr{\Lambda}{S^n})(\widetilde{\Phi_t(y)})\quad \text{ since } f=\frac{1}{2}\Lambda
-		\end{equation*} Hence descending to the quotient $\R\PP^n$ yields that $\left[\widetilde{\Phi_{2t}(y)}\right]$ is a solution of the flow associeted to the negative gradient of $\tilde{\Lambda}$ in $\R\PP^n$. Now the other way round should be trivial: Take a solution $\psi_t(x)$ of $\tilde{\Lambda}$ in $\R\PP^n$. Then for fixed $t,x$ let $U$ be a neighbourhood of $\psi_t(x)$. This $U$ can be lifted to $S^n$ and the solution there solves the lifted version of the flow induced from $\tilde{\Lambda}$. And from here we can argue that the solution is part of a solution of the linear differential equation 
+			\frac{\diff \widetilde{\Phi_t(y)}}{\diff t}=-\grad_y(\restr{f}{S^n})(\widetilde{\Phi_t(y)})=-\frac{1}{2}\grad_y(\restr{\Lambda}{S^n})(\widetilde{\Phi_t(y)})\quad \text{ since } f=\frac{1}{2}\Lambda
+		\end{equation*} Hence descending to the quotient $\R\PP^n$ yields that $\left[\widetilde{\Phi_{2t}(y)}\right]$ is a solution of the flow associated to the negative gradient of $\tilde{\Lambda}$ in $\R\PP^n$. Now the other way round should be trivial: Take a solution $\psi_t(x)$ of $\tilde{\Lambda}$ in $\R\PP^n$. Then for fixed $t,x$ let $U$ be a neighbourhood of $\psi_t(x)$. This $U$ can be lifted to $S^n$ and the solution there solves the lifted version of the flow induced from $\tilde{\Lambda}$. And from here we can argue that the solution is part of a solution of the linear differential equation 
 		\begin{equation*}
 			\frac{\diff \phi_t(x)}{\diff t}=-\grad_{\phi_t(x)}(f)=-Ax\,.
 		\end{equation*} This concludes the proof.
 		Hence critical points in $\R\PP^n$ are eigenvalues of $A$. Hence, for the function to be Morse, we need the critical points to be isolated, meaning that all eigenspaces have dimension one. So we assume that the diagonal entries in $A$ are all different. For simplicity we assume that $\lambda_0<\lambda_1\cdots <\lambda_n$. Since $A$ is diagonal we know that $[e_i]$ are the critical points. 
 		\end{proof}
-		\begin{lemma}\label{lem: unstable manifolds of real projective space} Let $M=\R\PP^n$ equipped with $\frac{1}{2}\tilde{\Lambda}$. Then each critical point $[e_i]$ is non degenerate, of index $i$ and its unstable manifold is
+		\begin{lemma}\label{lem: unstable manifolds of real projective space} Let $M=\R\PP^n$ equipped with $\frac{1}{2}\tilde{\Lambda}$. Then each critical point $[e_i]$ is on-degenerate, of index $i$ and its unstable manifold is
 			\begin{equation*}
 				W([e_i]\to)\eqcolon U_i=\{[x_0:x_1,\dots x_i,0,\dots,0]\in \R\PP^n| x_i\neq 0\}\,,
 			\end{equation*} whilst the stable manifold is
@@ -131,7 +131,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\end{equation*}
 		\end{lemma}
 		\begin{proof}
-			Let $B^n$ be the open unit ball in $\R^n$ and $V_i\coloneq \{[x_,\dots,x_n]\in\R\PP^n|x_i\neq 0\}$. Then we define the parametrization
+			Let $B^n$ be the open unit ball in $\R^n$ and $V_i\coloneq \{[x_0,\dots,x_n]\in\R\PP^n|x_i\neq 0\}$. Then we define the parametrization
 			\begin{align*}
 				\phi_i:B^n &\to V_i\\
 				(y_1,\dots y_n)&\mapsto [y_1,\dots,y_i,\sqrt{1-\norm{y}_2^2},y_{i+1},\dots,y_n]\,.
@@ -141,7 +141,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 				&= \sum_{j=1}^iy_i^2\lambda_{j-1}+\lambda_i({1-\norm{y}_2^2})+\sum_{j=i+1}^n y_j^2\lambda_j\\
 				&= \sum_{j=1}^iy_i^2\lambda_{j-1}+\lambda_i(1-\sum_{j=1}^n y_j^2 )+\sum_{j=i+1}^n y_j^2\lambda_j \\
 				&= \sum_{j=1}^iy_i^2(\lambda_{j-1}-\lambda_i)+\lambda_i+\sum_{j=i+1}^n y_j^2(\lambda_j-\lambda_i)
-			\end{align*} With this local description we can calculate the hession of $\frac{1}{2}\tilde{\Lambda}$ in $[e_i]=\phi_i(0)$:
+			\end{align*} With this local description we can calculate the Hessian of $\frac{1}{2}\tilde{\Lambda}$ in $[e_i]=\phi_i(0)$:
 			\begin{equation*}
 				\restr{\frac{\partial ^2 \;\frac{1}{2} \tilde{\Lambda}\circ \phi_i}{\partial y_k \, \partial y_l}}{0}=
 				\begin{cases}
@@ -150,16 +150,16 @@ We start with an easy example, but go through a lot of details, to get used to t
 				(\lambda_k-\lambda_i)>0		&\text{ if } k=l > i\\
 				\end{cases}
 			\end{equation*} 
-	 Hence, $[e_j]$ is a non degenerate critical point of index $i$ with respect to the flow generated by the negative gradient of $\frac{1}{2}\tilde{\Lambda}$. Now concerning the unstable manifolds, we pick a point $x=x_ke_k+\cdots x_le_l\in\R^{n+1}$ with $x_k$ and $x_l$ not equal to zero. This points trajectory in $\R^{n+1}$ under $-\grad (f)$ is
+	 Hence, $[e_i]$ is a non-degenerate critical point of index $i$ with respect to the flow generated by the negative gradient of $\frac{1}{2}\tilde{\Lambda}$. Now concerning the unstable manifolds, we pick a point $x=x_ke_k+\cdots x_le_l\in\R^{n+1}$ with $x_k$ and $x_l$ not equal to zero. This points trajectory in $\R^{n+1}$ under $-\grad (f)$ is
 		\begin{equation*}
 			\phi_t(x)=x_k\euler^{-\lambda_kt}e_k+\cdots x_l\euler^{-\lambda_l t}e_l\,.
-		\end{equation*} Hence for $t$ approaching negative infinity, the term $x_l\euler^{-\lambda_l t}e_l$ is leading, whilst for $t$ approaching infinity, the summand $x_k\euler^{-\lambda_kt}e_k$ is leading. Since projectively we don't care about absolute values but rater relations having a leading coordinate meaning that relatively all other coordinates approach zero. Hence:
+		\end{equation*} Hence for $t$ approaching negative infinity, the term $x_l\euler^{-\lambda_l t}e_l$ is leading, whilst for $t$ approaching infinity, the summand $x_k\euler^{-\lambda_kt}e_k$ is leading. Since projectively we don't care about absolute values but rather relations having a leading coordinate meaning that relatively all other coordinates approach zero. Hence:
 		\begin{equation*}
 			\lim_{t \to -\infty}([\phi_t(x)])=[e_l]\quad \text{ and, }\quad \lim_{t \to +\infty}([\phi_t(x)])=[e_k]\,.
 		\end{equation*} 
 			\end{proof}
 \begin{corollary}
-	If we define $\lambda_i\coloneq 2i$ we have, that the function $\frac{1}{2}\tilde{\Lambda}$ is not just a Morse Smale function, but its own adapted lyapunov function.
+	If we define $\lambda_i\coloneq 2i$ we have, that the function $\frac{1}{2}\tilde{\Lambda}$ is not just a Morse Smale function, but its own adapted Lyapunov function.
 \end{corollary}
 
 		
@@ -178,7 +178,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 					&=Q_{-e_i}^{-1}\circ \restr{\diff \pi}{-e_i}^{-1}\circ \restr{\diff \pi}{-e_i} \circ \restr{\diff (-\id)}{e_i} \circ Q_{e_i}\\
 					&Q_{-e_i}^{-1}\circ \restr{\diff \pi}{-e_i}^{-1}\circ \restr{\diff \pi}{-e_i} \circ Q_{-e_i}\circ -\id \\
 					&=Q_{-e_i}^{-1}\circ Q_{-e_i} -\id =-\id\,.
-				\end{align*} Hence, we can define a canonical orientation on $T_{[e_i]}\R\PP^n$ in two different ways: by $(e_j)_{j\neq i}$ or equivalent $(-e_j)_{j\neq i}$ depending on the choosen lift. Now in the same way we can induce a unique orientation to the unstable manifolds $U_i$ by two equivalent ways:
+				\end{align*} Hence, we can define a canonical orientation on $T_{[e_i]}\R\PP^n$ in two different ways: by $(e_j)_{j\neq i}$ or equivalent $(-e_j)_{j\neq i}$ depending on the chosen lift. Now in the same way we can induce a unique orientation to the unstable manifolds $U_i$ by two equivalent ways:
 							\begin{center}
 					\begin{tikzcd}
 						T_{[e_i]}U_i \arrow[r,hook]& T_{[e_i]}\R\PP^n\\
@@ -200,15 +200,15 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\end{lemma}
 			\todo{Hier durchgehen und schauen, ob $f$ die richtige bezeichnung ist!.}
 		\begin{proof}
-			First we notice that $W([e_i]\to [e_{i-1}])$ is a one dimensional projective space with two points missing. If we would look at the Morse homology with coeficients in $\Z_2$ we would be done here, since $\R\PP^1\setminus \{p,q\}$ consists of two lines. Hence, over $\Z_2$ the boundary operator is trivial. However we want to use the orientations from above.
+			First we notice that $W([e_i]\to [e_{i-1}])$ is a one dimensional projective space with two points missing. If we would look at the Morse homology with coefficients in $\Z_2$ we would be done here, since $\R\PP^1\setminus \{p,q\}$ consists of two lines. Hence, over $\Z_2$ the boundary operator is trivial. However we want to use the orientations from above.
 			Now let 
 			\begin{equation*}
 				x\in W([e_i]\to [e_{i-1}])=\{[0:\cdots 0:x_{i-1}:x_{i}:0:\cdots 0]\in \R\PP^n \mid x_{i-1}\neq 0 \text{ and }x_i\neq 0 \}\,.
-			\end{equation*} Then we can choose representatives, such that $x_{i-1}^2+x_i^2=1$, and $(x_{i-1},x_i)$ is in the upper halve plane meaning that $x_i>0$. Now take a $x\in W([e_i]\to [e_{i-1}])$. Then $T_xW([e_i]\to [e_{i-1}])$ has an oriented basis given as the pushforeward of $v=x_{i}e_{i-1}-x_{i-1}e_{i}$ under the projection $T_xS^n\to T_x\R\PP^n$. Now we want to analyze how this relates to the orientation induced by the flow and the two unstable orientations: if both $x_i$ and $x_{i-1}$ are positive, then $v$ points in the direction of the flow or said different, $-\grad_x(f)=v$. Else, if $x_{i-1}$ is negative, $-v$ points in the direction of the flow(i.e. $-\grad_x(f)=-v$). 
+			\end{equation*} Then we can choose representatives, such that $x_{i-1}^2+x_i^2=1$, and $(x_{i-1},x_i)$ is in the upper half-plane meaning that $x_i>0$. Now take a $x\in W([e_i]\to [e_{i-1}])$. Then $T_xW([e_i]\to [e_{i-1}])$ has an oriented basis given as the pushforward of $v=x_{i}e_{i-1}-x_{i-1}e_{i}$ under the projection $T_xS^n\to T_x\R\PP^n$. Now we want to analyze how this relates to the orientation induced by the flow and the two unstable orientations: if both $x_i$ and $x_{i-1}$ are positive, then $v$ points in the direction of the flow or said different, $-\grad_x(f)=v$. Else, if $x_{i-1}$ is negative, $-v$ points in the direction of the flow(i.e. $-\grad_x(f)=-v$). 
 			In both cases, the basis $(e_0,\dots,e_{i-1},v)$ is a positive basis of $T_xW([e_i]\to)$. This can be seen, as the section
 			\begin{equation*}
 				[0:\cdots:0,1-t,t,0,\cdots,0]\to [e_0]\wedge[ e_1]\wedge\cdots \wedge [e_{i-2}]\wedge [((1-t)e_{i-1}-te_i)]
-			\end{equation*} is a nonvanishing section into the tangend bundle, that for $t=1$ gives the induced orientation in $T_[e_i]U_i$ and for $t=x_j$ the one that is represented by $(e_0,\dots,e_{i-2},v)$.
+			\end{equation*} is a nonvanishing section into the tangent bundle, that for $t=1$ gives the induced orientation in $T_{[e_i]}U_i$ and for $t=x_j$ the one that is represented by $(e_0,\dots,e_{i-2},v)$.
 			
 			Now we need to bring $-\grad(f)$ to the front. This gives the  orientations:
 			\begin{equation*}
@@ -217,7 +217,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 				\begin{figure}
 					\begin{center}
 						\includegraphics[width=0.8\textwidth]{text/images/signAssignementFlowOnRealProjectiveSpace.png}
-						\caption{The case destinction of The proof of Lemma \ref{lem:examples-coboundaryMorseProjective}. On the left we have case two, where $x_i>0$ but $x_{i+1}<0$, and on the right hand side case one, where $x_i>0$ and $x_{i+1}>0$.}
+						\caption{The case distinction of the proof of Lemma \ref{lem:examples-coboundaryMorseProjective}. On the left we have case two, where $x_i>0$ but $x_{i+1}<0$, and on the right hand side case one, where $x_i>0$ and $x_{i+1}>0$.}
 					\end{center}
 				\end{figure}
 			\textit{ Case 1: $x_{i+1}>0$ and thereby $v=-\grad_x(f)$}
@@ -234,7 +234,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\begin{equation*}
 				(-1)^{i}\cdot \underbrace{v}_{=-\grad_x(f)}\wedge e_0 \wedge \cdots \wedge e_{i-2} \qquad \text{ to }\qquad  \underbrace{-\grad_x(f)\wedge -e_0 \wedge \cdots \wedge -e_{i-2}}_{(-1)^{i-1}-\grad_x(f)\wedge e_0 \wedge \cdots \wedge e_{i-2}}
 			\end{equation*}
-			Obviously, those two a never compatible.
+			Obviously, those two are never compatible.
 			
 			
 	In summary: if $i$ is odd the two flow lines cancel out when counted with the sign and if $i$ is even, we count minus two flow lines. Therefore the counting of flow lines noted by $n(p,q)$ gives: 
@@ -247,7 +247,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\partial_i([e_i])=n([e_{i-1}],e_i) [e_{i+1}]= ({(-1)}^i-1)[e_{i+1}]
 		\end{equation*}	
 		\end{proof}
-		Now for even $n$, $EM_1$ of the form:
+		Now for even $n$, $EM_1$ is of the form:
 		\begin{center}
 			\begin{tikzcd}
 				0&\langle [e_0] \rangle \arrow[r,"0"]&\langle [e_1] \rangle \arrow[r,"-2"]&\langle [e_2] \rangle \arrow[r,"0"]&\cdots \arrow[r,"-2"] &\langle [e_n] \rangle \arrow[r,"0"]&0
@@ -277,15 +277,15 @@ We start with an easy example, but go through a lot of details, to get used to t
 	&\langle [e_n] \rangle &0
 \end{tikzcd}
 		\end{center}
-		When it comes to higher differentials, we notice the following: Only for odd $r$ the differentials are possible nontrivial Hence for $\R\PP^2$ we are done and we can get the complex k-groups: 
-		For $K^0(\R\PP^2)$ we get a associeted graded group that is isomorphic to $\Z\oplus \Z_2$. Hence we need to calculate the extension 
+		When it comes to higher differentials, we notice the following: Only for odd $r$ the differentials are possibly non-trivial. Hence for $\R\PP^2$ we are done and we can get the complex K-groups: 
+		For $K^0(\R\PP^2)$ we get an associated graded group that is isomorphic to $\Z\oplus \Z_2$. Hence we need to calculate the extension 
 		\begin{center}
 			\begin{tikzcd}
 				0\arrow[r]& \Z \arrow[r]&K^0(\R\PP^2)\arrow[r]&\Z_2\arrow[r]&0
 			\end{tikzcd}
 		\end{center} giving us $K^0(\R\PP^2)\cong \Z\oplus \Z_2$. 
 		And similar $K^1(\R\PP^2)=0$. 
-		To understand the higher differentials we assume $\lambda_i=i$ meaning that we $\tilde{\Lambda}$ is its own adapted lyapunov function and thereby we have a filtration given by the sublevelsets
+		To understand the higher differentials we assume $\lambda_i=i$ meaning that $\tilde{\Lambda}$ is its own adapted Lyapunov function and thereby we have a filtration given by the sublevel sets
 		\begin{equation*}
 		N_{-1}\coloneq \emptyset,\quad N_i=\tilde{\Lambda}(-\infty,c_i) \text{ the sublevel sets for }c_i\in(i,i+1), \quad N_n\coloneq \R\PP^n\,. 
 	\end{equation*} 
@@ -299,12 +299,12 @@ We start with an easy example, but go through a lot of details, to get used to t
 		N_{n+1}\simeq N_m\cup_\phi D^n
 	\end{equation*} Now we need to analyce the attaching map $\phi$:
 \end{comment} 
-Notice how for all $i$ the sublevelset $\tilde{\Lambda}^{-1}(-\infty,i]$ is an embedded projective space $\R\PP^i$. To show that $N_i$ is homotopically equivalent we start by noticing that $N_i\simeq \tilde{\Lambda}^{-1}(-\infty,{i-1}+\epsilon)$ for all $\epsilon>0$ small enough. Now the next step is to get rid of epsilon. Let $L_\epsilon$ denote $\tilde{\Lambda}^{-1}(-\infty,{i-1}+\epsilon)$ and hence we want to show that $L{\epsilon}\simeq L_0$. For this we define 
+Notice how for all $i$ the sublevel set $\tilde{\Lambda}^{-1}(-\infty,i]$ is an embedded projective space $\R\PP^i$. To show that $N_i$ is homotopically equivalent we start by noticing that $N_i\simeq \tilde{\Lambda}^{-1}(-\infty,{i-1}+\epsilon)$ for all $\epsilon>0$ small enough. Now the next step is to get rid of epsilon. Let $L_\epsilon$ denote $\tilde{\Lambda}^{-1}(-\infty,{i-1}+\epsilon)$ and hence we want to show that $L_{\epsilon}\simeq L_0$. For this we define 
 \begin{equation*}
 	H:L_\epsilon \times [0,1] \to L_\epsilon\,\quad ([x],t) \text{ with }\norm{x}=1 \mapsto \left[\sum_{j=1}^i x_je_j +(1-t)\sum_{j>i}x_je_j \right] 
 \end{equation*} 
 First we need to check if this map is well defined in two senses. Is the definition invariant under the chosen representative and do we map into $L_\epsilon$. 
-For the independence of the chosen representative we notice that the image of $x$ and $-x$ differ by sign and hence define the same equivalence class. Also applying $\tilde{\Lambda}$ to the image we notice that the image is less then ${i}+\epsilon$. this is true, since $\tilde{\Lambda}$ is a weighted sum of the eigenvalues and the addition of $(1-t)$ decreases the weights on the bigger eigenvalues reducing the overall weighted sum. \todo{in formeln nachrechnen}
+For the independence of the chosen representative we notice that the image of $x$ and $-x$ differ by sign and hence define the same equivalence class. Also applying $\tilde{\Lambda}$ to the image we notice that the image is less than ${i}+\epsilon$. This is true, since $\tilde{\Lambda}$ is a weighted sum of the eigenvalues and the addition of $(1-t)$ decreases the weights on the bigger eigenvalues reducing the overall weighted sum. \todo{in formeln nachrechnen}
 
 Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$. 
 	\end{proof}
@@ -312,10 +312,10 @@ Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$.
 	
 	
 	\todo{$d_3^0$ ist sowieso 0, da das bild 0 ist!!}
-	 Now that we have our filtration we can start looking at higher differentials. If $n$ is even, then every other group in $EM_2$ is zero hence all higher differentials vanish as only odd $d_r$ are candidates to be non trivial. So let $n$ be odd. Then only differentials landing in the last group $EM_n$ can possible be non trivial. However, for all $r<n$ the differential that lands in $EM_r^m \cong \Z$ starts in $EM_r^{m-r}\cong \Z_2$. Hence they are all trivial as well. Now if $r=m$ we have the differential 
+	 Now that we have our filtration we can start looking at higher differentials. If $n$ is even, then every other group in $EM_2$ is zero hence all higher differentials vanish as only odd $d_r$ are candidates to be non-trivial. So let $n$ be odd. Then only differentials landing in the last group $EM_n$ can possibly be non-trivial. However, for all $r<n$ the differential that lands in $EM_r^m \cong \Z$ starts in $EM_r^{m-r}\cong \Z_2$. Hence they are all trivial as well. Now if $r=m$ we have the differential 
 	 \begin{equation*}
 	 	\diff_m^0:  EM_m^0 \to EM_m^m
-	 \end{equation*} which is possible non-zero. However this differential is given as follows: 
+	 \end{equation*} which is possibly non-zero. However this differential is given as follows: 
 	 
 	 \begin{center}
 	 	\begin{tikzcd}
@@ -324,8 +324,8 @@ Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$.
 	 		&&K^1(N_m,N_{m-1})
 	 	\end{tikzcd}
 	 \end{center}
-	 Here $\alpha^{-m}$ is any left inverse of $\alpha^m$ or taking the preimage (the well definednes or rather independence of the choosen inverse was shown in the definition of the derived exact couple). The vertical sequence is exact and since $N_{m-1}=N_m\setminus D$ where $D$ is contractible, we have that $i^*$ is surjective and hence $\delta$ is trivial and thereby $dM_m^0=0$.
-	  Then For this we start with $n=3$ and then go up. In the case of $n=3$ we are trivial, since $d^0_3$ is given by the composition
+	 Here $\alpha^{-m}$ is any left inverse of $\alpha^m$ or taking the preimage (the well-definedness or rather independence of the chosen inverse was shown in the definition of the derived exact couple). The vertical sequence is exact and since $N_{m-1}=N_m\setminus D$ where $D$ is contractible, we have that $i^*$ is surjective and hence $\delta$ is trivial and thereby $dM_m^0=0$.
+	  For this we start with $n=3$ and then go up. In the case of $n=3$ we are trivial, since $d^0_3$ is given by the composition
 	\begin{center}
 		\begin{tikzcd}
 			&&K^0(N_3 )\arrow[d,"i^*"]\\
@@ -334,7 +334,7 @@ Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$.
 		\end{tikzcd}
 	\end{center}
 
-			Here $\alpha^{-1}$ is any left inverse of $\alpha^2$ or taking the preimage (the well definednes or rather independence of the choosen inverse was shown in the definition of the derived exact couple). The vertical sequence is exact and since $N_2=N_3\setminus D$ where $D$ is contractible. A contraction is given by flowing along the positive gradient of $\tilde{\Lambda}$. Hence, we have that $i^*$ is surjective and thereby $\delta$ is trivial resulting in $dM_m^0=0$. For all real projective spaces the spectral sequence becomes stable on the second page and hence we can calculate the complex K-groups of $\R\PP^n$: 
+			Here $\alpha^{-1}$ is any left inverse of $\alpha^2$ or taking the preimage (the well-definedness or rather independence of the chosen inverse was shown in the definition of the derived exact couple). The vertical sequence is exact and since $N_2=N_3\setminus D$ where $D$ is contractible. A contraction is given by flowing along the positive gradient of $\tilde{\Lambda}$. Hence, we have that $i^*$ is surjective and thereby $\delta$ is trivial resulting in $dM_m^0=0$. For all real projective spaces the spectral sequence becomes stable on the second page and hence we can calculate the complex K-groups of $\R\PP^n$: 
 			For even $n$ we have the two graded associated groups:
 			\begin{align*}
 				\gr(K^0(\R\PP^n))&=\Z\oplus \underbrace{\Z_2 \oplus \cdots \oplus \Z_2}_{\frac{n}{2} \text{summands }} \\
@@ -381,28 +381,28 @@ Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$.
 		In fact $K^0(\R\PP^n)\cong \Z \oplus \Z_{2^{\left\lfloor \frac{n}{2}\right\rfloor}}.$ 
 	\end{fact}
 
-	Now we want to calculate the K group of a non trivial example.
+	Now we want to calculate the K group of a non-trivial example.
 	
 	
 	\begin{proposition}[$\R\PP^2\times \R\PP^4$]
-		Let $M=\R\PP^2\times \R\PP^4$, and $F=\tilde{\Lambda}_2+\tilde{\Lambda}_4$ be the mose smale function that is the product function from the Morse Smale functions $\tilde{\Lambda}_i:\R\PP^i\to \R$ from before. (We assume that $\lambda_i=i$ and $M$ inherits the product metric.
+		Let $M=\R\PP^2\times \R\PP^4$, and $F=\tilde{\Lambda}_2+\tilde{\Lambda}_4$ be the Morse--Smale function that is the product function from the Morse Smale functions $\tilde{\Lambda}_i:\R\PP^i\to \R$ from before. (We assume that $\lambda_i=i$ and $M$ inherits the product metric.)
 		Then 
 		\begin{equation*}
 			d^3_3:EM^3_3\cong \Z_2\to EM^6_4 \cong \Z_2
 		\end{equation*} is an isomorphism
 	\end{proposition}
 	\begin{proof}
-		 Then $F$ is its own adapted Lyapunov function, as $F([e_i],[e_j])=i+j=\ind_{F}([e_i],[e_j])$, and $N_k=\{F\leq c_k \}$ with $c_k\in(k,k+1)$. The Top critical point is $P\coloneq ([e_2],[e_4])$ of index $2+4=6=\dim(M)$. Thereby $N_6=M$, and by Definition \ref{cor:spectralsequence-associatedGradedGroupAtInfinityOfE} we know that 
+		 Then $F$ is its own adapted Lyapunov function, as $F([e_i],[e_j])=i+j=\ind_{F}([e_i],[e_j])$, and $N_k=\{F\leq c_k \}$ with $c_k\in(k,k+1)$. The top critical point is $P\coloneq ([e_2],[e_4])$ of index $2+4=6=\dim(M)$. Thereby $N_6=M$, and by Definition \ref{cor:spectralsequence-associatedGradedGroupAtInfinityOfE} we know that 
 		 \begin{equation*}
 			EM^6_{\infty}\cong \frac{F^5K^0(M)}{F^6K^0(M)}=F^5K^0(M)=\ker\left(K^0(M)\to K^0(N_5)\right)=\im\left(K^0(M,N_5)\to K^0(M)\right)\,.
 		 \end{equation*} We used that $F^6K^0(M)=F^{\dim(M)}K^0(M)=0$ and the exact sequence of the pair $(M,N_5)$. 
-		 Let $0y\epsilon<\frac{1}{4}$ and 
+		 Let $0<\epsilon<\frac{1}{4}$ and 
 		 \begin{equation*}
 			U_2\coloneq \{\tilde{\Lambda}_2\geq 2-\epsilon\}\,\qquad U_4\coloneq \{\tilde{\Lambda}_4>4-\epsilon\}\,,\qquad U\coloneq U_2\times U_4\,.
-		 \end{equation*} Now choose $c_5<6-2\epsilon$ Then $U\subseteq \{F>6-\epsilon\}$ is disjoint from $N_5$, as any $(x_1,x_2)\in U$ satisfies $F((x_1,x_2))>2-\epsilon+4-\epsilon=6-2\epsilon$. And every $x\notin U$ satisfies $F(x)\leq 6-\epsilon$, as eiter $x_1\notin U_1$, or $x_2\notin U_2$, which gives either $F(x_1,x_2)\leq 2-\epsilon+4$ or$F(x_1,x_2)\leq 2+4-\epsilon$. Hence,
+		 \end{equation*} Now choose $c_5<6-2\epsilon$ Then $U\subseteq \{F>6-\epsilon\}$ is disjoint from $N_5$, as any $(x_1,x_2)\in U$ satisfies $F((x_1,x_2))>2-\epsilon+4-\epsilon=6-2\epsilon$. And every $x\notin U$ satisfies $F(x)\leq 6-\epsilon$, as either $x_1\notin U_1$, or $x_2\notin U_2$, which gives either $F(x_1,x_2)\leq 2-\epsilon+4$ or $F(x_1,x_2)\leq 2+4-\epsilon$. Hence,
 		 \begin{equation*}
 			N_5\subseteq M\setminus U \subseteq \{F\leq 6-\epsilon\}\,,
-		 \end{equation*}and the outher inclusion $N_5\subseteq \{F\leq 6-\epsilon\}$ is a homotopy equivalence. This is an pllication of the first Morse lemma, as there is no critical value in $[c_5,6-\epsilon]$. (A expplicit homotopy equivalence is given by flowing along the negative gradient flow from  $\{F\leq 6-\epsilon\}$ to $N_5$)
+		 \end{equation*}and the outer inclusion $N_5\subseteq \{F\leq 6-\epsilon\}$ is a homotopy equivalence. This is an application of the first Morse lemma, as there is no critical value in $[c_5,6-\epsilon]$. (An explicit homotopy equivalence is given by flowing along the negative gradient flow from  $\{F\leq 6-\epsilon\}$ to $N_5$)
 		 This gives us the situation of the commutative diagram
 		 \begin{equation}\label{eq:ExamplesThreeKernalsAgree}% https://tikzcd.yichuanshen.de/#N4Igdg9gJgpgziAXAbVABwnAlgFyxMJZARgBpiBdUkANwEMAbAVxiRAGkA9ABgAoBZAJQgAvqXSZc+Qim6luVWoxZsufADrrgAMQAEmhjACOugGwBaTTDTYGBTSOFiJ2PASJkF1es1aIOPAL66nAwOAC2WGBMcLoAqk7iIBiu0kQATPKKPir+arwAcgD6AKxOijBQAObwRKAAZgBOEOFIZCA4EEiZSr5sWJwAVCDUDHQARjAMAAqSbjIgjVhVABY4oklNLd3UnUgAzN7KfiADw6MTU7Op7v5Lq+vOIFutiHIdXYjtOSdYRcCaHTBQwmCxWGxYOxgBwiIYjECTMBQA7cJ4vJDvPaIQ69XKnf7FEqw84gMaTGZzNJ3ZZreGI5GIcz7VGbZqvTGfHo-fr-fiaUIRKIxeLE+Fkq6U26kmD1R6s7ZfXafHH0lFHPr+TQAYwIVVEFBEQA 
 \begin{tikzcd}
@@ -411,38 +411,38 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 \end{tikzcd}
 		 \end{equation}
 	
-	 A diagramm chasing gives us that $\ker(i_{\{F \leq 6-\epsilon\}}^*)\supseteq \ker(i_{M\setminus U}^*)\supseteq \ker(i_{N_5}^*)$ whilst the homeomorphism on the top gives us equality in those inclusions.
-	  Thereby (using the equality, the sequence of the pair $(M,M\setminus U)$ and the equality $K^=(M,M\setminus U)=\rK^0(M/(M\setminus U))$) we conclude
+	 A diagram chase gives us that $\ker(i_{\{F \leq 6-\epsilon\}}^*)\supseteq \ker(i_{M\setminus U}^*)\supseteq \ker(i_{N_5}^*)$ whilst the homeomorphism on the top gives us equality in those inclusions.
+	  Thereby (using the equality, the sequence of the pair $(M,M\setminus U)$ and the equality $K^0(M,M\setminus U)=\rK^0(M/(M\setminus U))$) we conclude
 	 \begin{equation}\label{eq:examplesEMinftyIsFn-1}
 		F^5K^0(M)=\ker(i_{N_5}^*)=\ker(i_{M\setminus U}^*)=\im(c^*:\rK^0(M/(M\setminus U)\to K^0(M))\,.
 	 \end{equation}
-	Since $M\setminus (U_2\times U_4)=\Big((\R\PP^2\setminus U_2)\times \R\PP^4 \big)\cup \big(\R\PP^2\times  (\R\PP^4\setminus U_4)\Big)$, we have a continuous bijectiong between compact Hausdorff spaces (and hence a homeomorphism):
+	Since $M\setminus (U_2\times U_4)=\Big((\R\PP^2\setminus U_2)\times \R\PP^4 \big)\cup \big(\R\PP^2\times  (\R\PP^4\setminus U_4)\Big)$, we have a continuous bijection between compact Hausdorff spaces (and hence a homeomorphism):
 		\begin{align*}
 		M/(M\setminus U)
 		&=\frac{\R\PP^2\times\R\PP^4}{\big((\R\PP^2\setminus U_2)\times \R\PP^4\big)\cup\big(\R\PP^2\times(\R\PP^4\setminus U_4)\big)}\\
 		&\cong \frac{\R\PP^2/(\R\PP^2\setminus U_2)\;\times\;\R\PP^4/(\R\PP^4\setminus U_4)}{\R\PP^2/(\R\PP^2\setminus U_2)\;\vee\;\R\PP^4/(\R\PP^4\setminus U_4)} \\
 		&=\R\PP^2 /  (\R\PP^2\setminus U_2) \;\wedge \; \R\PP^4/(\R\PP^4\setminus U_4)\,.
-	\end{align*} Lets call that map $h$. Now choose $[e_0]$ to be the basepoint of $\R\PP^n$. Then, the map $c:M\to M/(M\setminus U)$ after $h$ becomes
+	\end{align*} Let's call that map $h$. Now choose $[e_0]$ to be the basepoint of $\R\PP^n$. Then, the map $c:M\to M/(M\setminus U)$ after $h$ becomes
 	\begin{equation*}
 		h\circ c=(c_2\wedge c_4)\circ q:M\to \R\PP^2 /  (\R\PP^2\setminus U_2) \;\wedge \; \R\PP^4/(\R\PP^4\setminus U_4)
-	\end{equation*} where $q$ is the projection $M\to \R\PP^2\wedge \R\PP^4$,and $c_2$ (resp. $c_4$) are the collapses in the corresponding factors. This is seen by just calculating the maps. Now $U_2$ and $U_4$ are discs and hence $\R\PP^2 / (\R\PP^2\setminus U_2)\cong_{f_1} S^2$ and $\R\PP^4/(\R\PP^4\setminus U_4)\cong_{f_2} S^4$. Let $a$ be a generator of $K^0(\R\PP^2 / (\R\PP^2\setminus U_2))\cong \Z$ and $b$ be a generator of $K^0(\R\PP^4/(\R\PP^4\setminus U_4))\cong \Z$. Then the multiplicity of the bott generator (and naturality of the external product) gives us a that $a\boxtimes b$ is a generator of the $0$-th K group of $\R\PP^2 / (\R\PP^2\setminus U_2)\wedge \R\PP^4/(\R\PP^4\setminus U_4)\cong_{f_1\wedge f_2} S^6$. Naturality of the external product gives us
+	\end{equation*} where $q$ is the projection $M\to \R\PP^2\wedge \R\PP^4$,and $c_2$ (resp. $c_4$) are the collapses in the corresponding factors. This is seen by just calculating the maps. Now $U_2$ and $U_4$ are discs and hence $\R\PP^2 / (\R\PP^2\setminus U_2)\cong_{f_1} S^2$ and $\R\PP^4/(\R\PP^4\setminus U_4)\cong_{f_2} S^4$. Let $a$ be a generator of $K^0(\R\PP^2 / (\R\PP^2\setminus U_2))\cong \Z$ and $b$ be a generator of $K^0(\R\PP^4/(\R\PP^4\setminus U_4))\cong \Z$. Then the multiplicativity of the Bott generator (and naturality of the external product) gives us a that $a\boxtimes b$ is a generator of the $0$-th K group of $\R\PP^2 / (\R\PP^2\setminus U_2)\wedge \R\PP^4/(\R\PP^4\setminus U_4)\cong_{f_1\wedge f_2} S^6$. Naturality of the external product gives us
 	\begin{equation*}
 		c^*\circ h^*(a\boxtimes b)=pr_2^*(c_2^*a)\cdot pr_4^*(c_4^*b)\,\in \rK^0(\R\PP^2 \times  \R\PP^4)\,.
 	\end{equation*}
 
 	Now we analyze $c_2^*a$ and $c_4^*b$ on their own: 
-	For this we inspect $EM^2_{\infty}(\R\PP^2)=\im(K^0(M,N_1)\to K^0(M))$ and $EM^4_{\infty}(\R\PP^4)=\im(K^0(M,N_3)\to K^0(M))$ similar to Equation (\ref{eq:examplesEMinftyIsFn-1}) and again by similar aguments to the once from Diagramm (\ref{eq:ExamplesThreeKernalsAgree}) we conclude that $EM^2_{\infty}(\R\PP^2)=\im(c_2^*)$ and $EM^4_{\infty}(\R\PP^4)=\im(c_4^*)\subseteq K^0(\R\PP^4)\cong \Z \oplus \Z_4$. Hence,
+	For this we inspect $EM^2_{\infty}(\R\PP^2)=\im(K^0(M,N_1)\to K^0(M))$ and $EM^4_{\infty}(\R\PP^4)=\im(K^0(M,N_3)\to K^0(M))$ similar to Equation (\ref{eq:examplesEMinftyIsFn-1}) and again by similar arguments to the ones from Diagram (\ref{eq:ExamplesThreeKernalsAgree}) we conclude that $EM^2_{\infty}(\R\PP^2)=\im(c_2^*)$ and $EM^4_{\infty}(\R\PP^4)=\im(c_4^*)\subseteq K^0(\R\PP^4)\cong \Z \oplus \Z_4$. Hence,
 	
 	$c_2^*(a)\in EM^2_{\infty}(\R\PP^2)$ and $c_4^*b\in EM^4_{\infty}(\R\PP^4)$.
 
-	 As the later pages of the spectral sequence are subquotients from earlyer ones, we know that $EM^2_{\infty}(\R\PP^2)$ is a subquoptient of $H^2(\R\PP^2)\cong\Z_2$ and $ EM^4_{\infty}(\R\PP^4)$ is a subquotient of $H^4(\R\PP^2)\cong \Z_2$. 
+	 As the later pages of the spectral sequence are subquotients from earlier ones, we know that $EM^2_{\infty}(\R\PP^2)$ is a subquotient of $H^2(\R\PP^2)\cong\Z_2$ and $ EM^4_{\infty}(\R\PP^4)$ is a subquotient of $H^4(\R\PP^4)\cong \Z_2$. 
 
-	 So $ 2\cdot c_2^*(a)=0$ and $2\cdot c_4^*(b)=0$. On the other hand, $c_4b^*\in \rK^0(\R\PP^4)\cong \Z \oplus \Z_4$. Hence, to live in there and be of order two, we need to be a multiple of two $c_4^*(b)=2w$ for some $w\in \rK^0(\R\PP^4)$.
+	 So $ 2\cdot c_2^*(a)=0$ and $2\cdot c_4^*(b)=0$. On the other hand, $c_4^*b\in \rK^0(\R\PP^4)\cong \Z \oplus \Z_4$. Hence, to live in there and be of order two, we need to be a multiple of two $c_4^*(b)=2w$ for some $w\in \rK^0(\R\PP^4)$.
 	  This results in the calculation
 	\begin{equation*}
 		c^*\circ h^*(a\boxtimes b)=pr_2^*(c_2^*a)\cdot pr_4^*(2w)=pr_2^*(2c_2^*a)\cdot pr_4^*(w)=0\,.
 	\end{equation*}And thereby $EM^6_{\infty}=0$. 
-	Now the second page oif our Spectral sequence can be calculated via the Morse Theoretic Künneth formular for cohomology as follows: 
+	Now the second page of our spectral sequence can be calculated via the Morse-theoretic Künneth formula for cohomology as follows: 
 		\begin{equation*}
 			H^n(\R\PP^2\times \R\PP^4,\tilde{\Lambda_2}+\tilde{\Lambda}_4)\cong \bigoplus_i\left(
 			H^i(\R\PP^2,\tilde{\Lambda}_2)\otimes H^{n-i} (\R\PP^4,\tilde{\Lambda}_4)
@@ -464,7 +464,7 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 			H^4&0&\Z_2
 		\end{array}
 	\end{equation*}
- Furthermore the only non-zero $\Tor$ is $\Tor(\Z_2,\Z_2)$. Which only appears for $n=3$ and $n=5$. Furtermore we have for the tensor groups for any $A$: $\Z\otimes A\cong A$ and $\Z_2\otimes \Z_2 \cong \Z_2$.  Hence we have the resulting isomorphisms: 
+ Furthermore the only non-zero $\Tor$ is $\Tor(\Z_2,\Z_2)$. Which only appears for $n=3$ and $n=5$. Furthermore we have for the tensor groups for any $A$: $\Z\otimes A\cong A$ and $\Z_2\otimes \Z_2 \cong \Z_2$.  Hence we have the resulting isomorphisms: 
  \begin{equation*}
  	H^i(\R\PP^2\times \R\PP^4)\cong \begin{cases}
  		\Z & \text{ if }i=  0\,,\\
@@ -477,7 +477,7 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 	 	0& \text{ if }i>6\,.
  	\end{cases}
  \end{equation*}
- Hence the $EM_3$ page looks with the only possible nontrivial differentials looks like
+ Hence the $EM_3$ page with the only possibly non-trivial differentials looks like
  \begin{center}\begin{adjustbox}{max width=\textwidth}
  	\begin{tikzcd}
  		0&\Z &0&\Z_2\oplus \Z_2 \arrow[rrr,bend left,"d_3^2"]& \Z_2\arrow[rrr,bend left,"d_3^3"]&\Z_2\oplus \Z_2 &\Z_2&\Z_2&0
@@ -489,6 +489,6 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
  	\begin{tikzcd}
  		0&\Z &0&\ker(d_3^2)& \ker(d_3^3)&\Z_2\oplus \Z_2 &\Z_2/\im(d_3^2)&\Z_2/\im(d_3^3)&0
  	\end{tikzcd}\end{adjustbox}
- \end{center} with all differentials beeing trivial, which tells us that this is also $EM_{\infty}$ and by the considerations above we conclude that $0=EM^6_\infty=EM^6_4=\Z_2/\im(d_3^3)$. Thereby, $d_3$ is not trivial!
+ \end{center} with all differentials being trivial, which tells us that this is also $EM_{\infty}$ and by the considerations above we conclude that $0=EM^6_\infty=EM^6_4=\Z_2/\im(d_3^3)$. Thereby, $d_3$ is not trivial!
 	
 \end{proof}  
