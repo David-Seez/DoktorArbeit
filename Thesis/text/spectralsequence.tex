@@ -66,7 +66,7 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 		\begin{array}{llc}
 			\begin{array}{ll}
 				E'&\coloneq \ker d \big/ \im d \\
-				D'&\coloneq \alpha(A)
+				D'&\coloneq \alpha(D)
 			\end{array}&
 			\begin{array}{lll}
 				\alpha'&:~ D'\to D'&a\mapsto \alpha(a)\\
@@ -84,15 +84,15 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 \end{corollary}
 \begin{proof}
 	Let $(D,E,\alpha,\beta,\gamma)$ be the exact couple we started with and call the derived couple $(D',E',\alpha',\beta',\gamma')$.
-	First we show the well-definedness of $\beta$. Let $a\in D'=\alpha(a_1)=\alpha(a_2)$. Then $a_1-a_2\in \ker\alpha=\im \gamma $. Hence $\beta(a_1)-\beta(a_2)=\beta(a_1-a_2)\in \im (\beta\circ \gamma)=\im d$. Furthermore, since $\beta(a_1)\in \im \beta=\ker\gamma \subseteq \ker d$ we have that the map $\beta'$ is well defined. For the well-definedness of $\gamma'$ we assume that $[b_1]=[b_2]\in E'$. But then the difference of $b_1$ and $b_2$ is zero in $E'$ meaning in the image of $d$, which is again contained in the image of $\beta$ and thereby in the kernal of $\alpha$. This means that under $\alpha$ the image of $b_1$ and $b_2$ agree.
+	First we show the well-definedness of $\beta$. Let $a\in D'=\alpha(a_1)=\alpha(a_2)$. Then $a_1-a_2\in \ker\alpha=\im \gamma $. Hence $\beta(a_1)-\beta(a_2)=\beta(a_1-a_2)\in \im (\beta\circ \gamma)=\im d$. Furthermore, since $\beta(a_1)\in \im \beta=\ker\gamma \subseteq \ker d$ we have that the map $\beta'$ is well defined. For the well-definedness of $\gamma'$ we assume that $[b_1]=[b_2]\in E'$. But then the difference of $b_1$ and $b_2$ is zero in $E'$, meaning it lies in the image of $d$, which is again contained in the image of $\beta$ and thereby in the kernel of $\gamma$. This means that under $\gamma$ the images of $b_1$ and $b_2$ agree. Furthermore, $\gamma'$ maps into $D'$: for $b\in\ker d$ we have $\gamma(b)\in\ker\beta=\im\alpha=D'$.
 	Now to show that the derived couple is also exact one continues the diagram yoga. We show exemplarily the equality of the kernal of $\beta'$ with the image of $\alpha'$:
-	Assume that $\beta'(x)=0$. That means that $\beta(\tilde{x})\in \im d$ with $\alpha(\tilde{x})=x$. We now want to show that $x\in \alpha^2D$, and do this by showing that $\tilde{x}=\alpha(z)$ for some $z$. Now since $\beta(\tilde{x})\in \im d$ we have that $\beta(\tilde{x})=d(y)=\beta\circ \gamma(x)$ for some $y$. In other words, $\tilde{x}-\gamma(y)\in \ker \beta=\im \alpha$. Hence, $\tilde{x}-\gamma(y)=\alpha(z)$ for some $z$. But now applying $\alpha$ to both sides and using that $\alpha\circ \gamma=0$ we can deduce that $\alpha^2(z)=\alpha(\tilde{x})$. This shows that the kernal of $\beta'$ is contained in the image of $\alpha'$. The other direction of the inclusion is easier: Let $a=\alpha(\tilde{a}) \in D'$. Then $\beta'\circ \alpha'(z)=[\beta(z)]=\beta\circ \alpha (\tilde{a})=0$. Similarly one checks for exactness in the other corners.
+	Assume that $\beta'(x)=0$. That means that $\beta(\tilde{x})\in \im d$ with $\alpha(\tilde{x})=x$. We now want to show that $x\in \alpha^2D$, and do this by showing that $\tilde{x}=\alpha(z)$ for some $z$. Now since $\beta(\tilde{x})\in \im d$ we have that $\beta(\tilde{x})=d(y)=\beta\circ \gamma(y)$ for some $y$. In other words, $\tilde{x}-\gamma(y)\in \ker \beta=\im \alpha$. Hence, $\tilde{x}-\gamma(y)=\alpha(z)$ for some $z$. But now applying $\alpha$ to both sides and using that $\alpha\circ \gamma=0$ we can deduce that $\alpha^2(z)=\alpha(\tilde{x})$. This shows that the kernal of $\beta'$ is contained in the image of $\alpha'$. The other direction of the inclusion is easier: Let $a=\alpha(\tilde{a}) \in D'$. Then $\beta'\circ \alpha'(z)=[\beta(z)]=\beta\circ \alpha (\tilde{a})=0$. Similarly one checks for exactness in the other corners.
 
 
 	To show that we have an endofunctor we need to define what to do on morphisms. So assume that we have the two exact couples $(D,E,\alpha,\beta,\gamma)$ and $(\widetilde{D},\widetilde{E},\widetilde{\alpha},\widetilde{\beta},\widetilde{\gamma})$ with the morphisms $(f:D\to \widetilde{D},g:E\to \widetilde{E})$. We now need to define a morphism of exact couples $((f':D'\to \widetilde{D}',g:E'\to \widetilde{E}'))$ between the derived couples. For this we define:
 	\begin{equation*}
 		f':D'\to \widetilde{D}'\,,\,x\mapsto f(x) \quad \text{and}\quad g:E'\to \widetilde{E}'\,,\, [x]\mapsto [g(x)]
-	\end{equation*} and check for well-definedness as maps and that the pair is a morphism of exact couples. The well-definedness of $f'$ follows directly from $f\circ \alpha=\widetilde{\alpha}\circ f$. For the well-definedness of $g'$ assume that $[x]=[y]\in E'$, meaning that $x-y\in \im d=\im \beta \circ \gamma$ hence for some $z$ we have that $x-y=\beta\circ \gamma(z)$ and hence $g(x-z)=g\circ \beta \circ \gamma (z)=\widetilde{\beta}\circ f\circ \gamma(z)=\widetilde{\beta}\circ \widetilde{\gamma}\circ g(z)\in \im \widetilde{d}$. This proves the well-definedness.
+	\end{equation*} and check for well-definedness as maps and that the pair is a morphism of exact couples. The well-definedness of $f'$ follows directly from $f\circ \alpha=\widetilde{\alpha}\circ f$. For the well-definedness of $g'$ assume that $[x]=[y]\in E'$, meaning that $x-y\in \im d=\im \beta \circ \gamma$ hence for some $z$ we have that $x-y=\beta\circ \gamma(z)$ and hence $g(x-y)=g\circ \beta \circ \gamma (z)=\widetilde{\beta}\circ f\circ \gamma(z)=\widetilde{\beta}\circ \widetilde{\gamma}\circ g(z)\in \im \widetilde{d}$. This proves the well-definedness.
 \end{proof}
 
 \begin{definition}[Spectral Sequence From an Exact Couple]
@@ -111,7 +111,7 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 	 $\alpha^{1-r}$ means taking the preimage by alpha $1-r$ times. The well-definedness of this formulation was proven earlier.
 \end{definition}
 \begin{remark}
-	 Using the exact couple from Definition \ref{def:ExactCouplegivingAMorseSps} we can calculate the bidegree of the maps from the formulations above:
+	 Using the exact couple from Definition \ref{def: Exact Couple giving A Morse Sps} we can calculate the bidegree of the maps from the formulations above:
 	\begin{equation*}
 		\begin{array}{lll}
 			\alpha_r&\text{ has bidegree }& (-1,1)    \\
@@ -143,7 +143,7 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 	\end{equation*}
 \end{corollary}
 \begin{proof}
-	We proceed by induction starting with $n=1$.
+	We proceed by induction starting with $r=1$.
 	Here we have by exactness:
 	\begin{equation*}
 		\ker(\beta \circ \gamma)=\gamma^{-1}(\ker(\beta))=\gamma^{-1}(\im(\alpha)),\quad \text{and}\quad
@@ -162,10 +162,10 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 		\ker{d_r}=\ker{\beta_r\gamma_r}=\gamma_r^{-1}(\im(\alpha_r))=\gamma_r^{-1}(\alpha^r(D))\,.
 	\end{equation*} Now $\gamma_r:E_r\to D_r$ maps $[x]\mapsto \gamma(x)$, hence by induction assumption
 	\begin{equation*}
-		\ker{d_r}=\frac{\gamma^{-1}(\alpha^nD)}{\beta(\ker \alpha)}\,.
-	\end{equation*} Notice that $\alpha^{r-1}(\ker(\alpha_r))$ contains those elements in $D$, that are killed by the $\alpha^n$, in other words this equals $\ker \alpha^r$. Now $\beta_r=[\beta\circ \alpha^{r-1}]$ and hence using the induction assumption again we can conclude:
+		\ker{d_r}=\frac{\gamma^{-1}(\alpha^rD)}{\beta(\ker \alpha^{r-1})}\,.
+	\end{equation*} Notice that the preimage $(\alpha^{r-1})^{-1}(\ker(\alpha_r))$ consists of those elements in $D$ that are killed by $\alpha^r$, in other words it equals $\ker \alpha^r$. Now $\beta_r=[\beta\circ \alpha^{r-1}]$ and hence using the induction assumption again we can conclude:
 	\begin{equation*}
-		\im(\beta_r\gamma_r)=[\beta(\alpha^{r-1}\ker(\alpha_r))]=\frac{\beta(\ker\alpha^r D)}{\beta(\ker \alpha^{r-1})}\,.
+		\im(\beta_r\gamma_r)=[\beta((\alpha^{r-1})^{-1}\ker(\alpha_r))]=\frac{\beta(\ker\alpha^r)}{\beta(\ker \alpha^{r-1})}\,.
 	\end{equation*} Now using the isomorphism theorem we get the natural isomorphism from the statement.
 \end{proof}
 
@@ -182,7 +182,7 @@ Finally we define $d\coloneq \beta\circ \gamma$.
 \begin{corollary}\label{cor: explicit pages of exact sequences arising from exact couples with grading}
 	The grading carries through all pages and we can reformulate
 	\begin{equation*}
-		E^{p,q}_{r+1}=\frac{\gamma^{-1}\alpha^rD}{\beta(\ker \alpha^r)}\cap E^{p,q}_{r+1}
+		E^{p,q}_{r+1}=\frac{\gamma^{-1}\alpha^rD}{\beta(\ker \alpha^r)}\cap E^{p,q}
 		=\frac{\gamma^{-1}\big((\alpha^rD)\cap D^{p,q}\big)}{\beta((\ker \alpha^r)\cap D^{p-1,q})}
 		=\frac{\gamma^{-1}\alpha^rD^{p+r,q-r}}{\beta(\ker \restr{\alpha^r}{D^{p-1,q}})}
 	\end{equation*}
@@ -245,7 +245,7 @@ Hence in our later inspections of $E_{\infty}$ we can assume $r$ to be arbitrary
 \begin{definition}[Associated Graded Group]
 	Let $G$ be a group together with a finite filtration of subgroups $\{F^i\}_{i=-1,0,\dots,m}$ such that 
 	\begin{equation*}
-		G=F^{-1}\subseteq F^0 \subseteq F^1\subseteq \cdots \subseteq F^{m-1}\subseteq F^m=0
+		G=F^{-1}\supseteq F^0 \supseteq F^1\supseteq \cdots \supseteq F^{m-1}\supseteq F^m=0
 	\end{equation*}
 	Then we define the \textbf{associated graded group of $G$ with respect to the filtration $\{F^i\}$} to be 
 	\begin{equation*}
@@ -284,10 +284,10 @@ $}
 	\end{equation*}
 	Then by Lemma \ref{lem:SpectralSequence-theLastPageOfE} we can conclude that
 	\begin{equation*}
-		E^{p,q}_r=\frac{F^{p-1}K^{p+q}(M)}{F^pK^{p+q}(M)}\,.
+		E^{p,q}_\infty=\frac{F^{p-1}K^{p+q}(M)}{F^pK^{p+q}(M)}\,.
 	\end{equation*} Hence, the diagonals on the infinity page are the associated graded groups to $K^{p+q}(M)$ with respect to the filtration above. To calculate that we can look at any diagonal (let's say through $(n,0)$) and get:
 	\begin{equation*}
-		\bigoplus_{r\in \Z}E^{n+r,-r}\,=\,\bigoplus_{r\in \Z}\frac{F^{n+r-1}K^{n}(M)}{F^{n+r}K^{n}(M)}\,=\,\bigoplus_{s=-n}^{m-n}\frac{F^{s-1}K^{n}(M)}{F^{s}K^{n}(M)}\,.
+		\bigoplus_{r\in \Z}E_\infty^{n+r,-r}\,=\,\bigoplus_{r\in \Z}\frac{F^{n+r-1}K^{n}(M)}{F^{n+r}K^{n}(M)}\,=\,\bigoplus_{s=0}^{m}\frac{F^{s-1}K^{n}(M)}{F^{s}K^{n}(M)}\,.
 	\end{equation*}
 \end{definition}
 \begin{proposition}
@@ -304,11 +304,11 @@ $}
 			K^0(M,N_{r+1})\arrow[r]&	K^0(M,N_{r}) \arrow[r]&  	\underbrace{K^0(N_{r+1},N_r)}_{=0}
 		\end{tikzcd}
 	\end{center}where the last group is trivial, as it is the $0$th K group of the index pair of $\Crit_{r+1}$. The latter gives a quotient that is homotopy equivalent to a bouquet of $(r+1)$-dimensional spheres, which have (by oddness of $r+1$) trivial $0$-th K groups.
-	Thereby the map $K^0(M,N_{r+1}) \to 	K^0(M,N_{r})$ is a surjection. Now consider the fragment of the commutative ladder that vertically consists of the K-sequences of the pairs $(M,N_r)$ and $(M,N_{r+1})$ and the horizontal maps are induced from the inclusion $(M,N_r) \to(M,N_{r+1})$:
+	Thereby the map $K^0(M,N_{r+1}) \to 	K^0(M,N_{r})$ is a surjection. Now consider the fragment of the commutative ladder that horizontally consists of the K-sequences of the pairs $(M,N_r)$ and $(M,N_{r+1})$ and the vertical maps are induced from the inclusion $(M,N_r) \to(M,N_{r+1})$:
 	\begin{center}
 		\begin{tikzcd}
-			K^0(M,N_r)\arrow[r,"\alpha"] \arrow[d,"\epsilon"]	& K^0(M) \arrow[r,"\beta"]\arrow[d,"\id"]&K^0(N_r)\\
-			K^0(M,N_{r+1})\arrow[r,"\gamma"]&K^0(M) \arrow[r,"\eta"]&K^0(N_{r+1})
+			K^0(M,N_r)\arrow[r,"\alpha"]	& K^0(M) \arrow[r,"\beta"]\arrow[d,"\id"]&K^0(N_r)\\
+			K^0(M,N_{r+1})\arrow[r,"\gamma"] \arrow[u,"\epsilon"']&K^0(M) \arrow[r,"\eta"]&K^0(N_{r+1})
 		\end{tikzcd}
 	\end{center} Then $\epsilon$ is a surjection by the considerations above and hence $\im(\alpha)=\im(\gamma)$ leading to $\ker(\beta)=\ker(\eta)$ which is the same as $F^rK^0(M)=F^{r+1}K^0(M)$. For $K^1$ we use the same argument: In the diagram  
 \begin{center}
@@ -318,15 +318,15 @@ $}
 	\end{center} The last group is trivial, as it is the first K-group of a bouquet of even-dimensional spheres. Hence, we again get the surjectivity of the map $	K^{1}(M,N_{r})\to	K^{1}(M,N_{r-1})$ and we can use the ladder (from the same inclusion $(M,N_{r-1}) \to(M,N_{r})$ ):
 	\begin{center}
 		\begin{tikzcd}
-			K^{1}(M,N_{r-1})\arrow[r,"\alpha"] \arrow[d,"\epsilon"]	& K^{1}(M) \arrow[r,"\beta"]\arrow[d,"\id"]&K^{1}(N_{r-1})\\
-			K^{1}(M,N_{r})\arrow[r,"\gamma"]&K^{1}(M) \arrow[r,"\eta"]&K^{1}(N_{r})
+			K^{1}(M,N_{r-1})\arrow[r,"\alpha"]	& K^{1}(M) \arrow[r,"\beta"]\arrow[d,"\id"]&K^{1}(N_{r-1})\\
+			K^{1}(M,N_{r})\arrow[r,"\gamma"] \arrow[u,"\epsilon"']&K^{1}(M) \arrow[r,"\eta"]&K^{1}(N_{r})
 		\end{tikzcd}
 	\end{center}
 	By the same argument (again surjectivity in $\epsilon$ gives equality of the kernals of $\beta$ and $\eta$) we conclude that $F^{r-1}K^1(M)=F^{r}K^1(M)$.
 
 \end{proof}
 \begin{corollary}\label{cor:spectralsequence-gradingforK0AndK-1}
-	For $K^0$ we can deduce that for the filtration from Definition \ref{cor:spectralsequence-associatedGradedGroupAtInfinityOfE} all odd $l\in 2\Z$ (meaning $l-1$ is even)
+	For $K^0$ we can deduce that for the filtration from Definition \ref{cor:spectralsequence-associatedGradedGroupAtInfinityOfE} all odd $l\in 2\Z+1$ (meaning $l-1$ is even)
 	\begin{equation*}
 		 \frac{F^{l-1}K^0(M)}{F^lK^0(M)}= \frac{F^{l}K^0(M)}{F^lK^0(M)}=0
 	\end{equation*}
@@ -410,26 +410,27 @@ Since $\tilde{K}^{p+q}(N_p\slash N_{p-1})\in K^{p+q}_{\#}(\mathcal{IP}_p)$ (and 
 			\tilde{D} \arrow[rr,"\tilde{\alpha}"] & & \tilde{D} \arrow[dl,"\tilde{\beta}=\Lambda\circ\beta"]\\
 			& \tilde{E} \arrow[ul,"\tilde{\gamma}=\gamma\circ\Lambda^{-1}"] &
 		\end{tikzcd}
-	\end{center} We get a morphism of exact couples from $(D,E, \alpha,\beta,\gamma)$ to $(\tilde{D},\tilde{E},\tilde{\alpha},\tilde{\beta},\tilde{\gamma})$ that is given as $(\Lambda,\id_D)$.
+	\end{center} We get a morphism of exact couples from $(D,E, \alpha,\beta,\gamma)$ to $(\tilde{D},\tilde{E},\tilde{\alpha},\tilde{\beta},\tilde{\gamma})$ that is given as $(\id_D,\Lambda)$.
 	This new exact couple gives rise to a spectral sequence $(\tilde{E}_r,\tilde{d}_r)_r$, where the first page is the Morse-chain group in all even $q$.
-	Hence, the second page is the Morse homology (in all even $q$). Since producing a spectral sequence is functorial, the isomorphism $\Lambda $ induces isomorphisms of spectral sequences $(E_r,d_r)\to (\tilde{E}_r,\tilde{d}_r)$, which in turn gives us that the $\infty$-page of the new spectral sequence $(\tilde{E}_r,\tilde{d}_r)$ is still isomorphic to the associated graded group of the K-groups of $M$. 
+	Hence, the second page is the Morse cohomology (in all even $q$). Since producing a spectral sequence is functorial, the isomorphism $\Lambda $ induces isomorphisms of spectral sequences $(E_r,d_r)\to (\tilde{E}_r,\tilde{d}_r)$, which in turn gives us that the $\infty$-page of the new spectral sequence $(\tilde{E}_r,\tilde{d}_r)$ is still isomorphic to the associated graded group of the K-groups of $M$. 
 \end{definition}
 
 
-\begin{corollary}[Periodicity in $q$]
-	The exact couple $(\tilde{D},\tilde{E},\tilde{\alpha},\tilde{\beta},\tilde{\gamma})$ has periodicity in $q$ meaning that we have the isomorphism of exact couples given by the identity functions
+
+\begin{corollary}[ Periodicity in $q$]
+	The exact couple $(\tilde{D},\tilde{E},\tilde{\alpha},\tilde{\beta},\tilde{\gamma})$ has periodicity in $q$, meaning that we have an isomorphism of exact couples given by
 	\begin{equation*}
-		f^{p,q}:\tilde{E}^{p,q}\to \tilde{E}^{p,q+2}
+		g^{p,q}\coloneq P^{-1}:\tilde{D}^{p,q}=K^{p+q}(N_p)\to K^{p+q+2}(N_p)=\tilde{D}^{p,q+2}\,,\qquad f^{p,q}\coloneq \id:\tilde{E}^{p,q}\to \tilde{E}^{p,q+2}\,,
 	\end{equation*}
-	Here the notation might seem a bit strange. However, the summands $\tilde{E}^{p,q}$ and $\tilde{E}^{p,q+2}$ are actually the same. They only differ by their inclusion map into $\tilde{E}$. The pair 
+	where $P$ is the periodicity isomorphism from Proposition \ref{prop:kTheo-periodicityAllDegrees}.
+	Here the notation for $f$ might seem a bit strange. However, the summands $\tilde{E}^{p,q}$ and $\tilde{E}^{p,q+2}$ are actually the same. They only differ by their inclusion map into $\tilde{E}$. The pair
 	\begin{equation*}
-	(f=\oplus_{p,q}f^{p,q}:\tilde{E}\to \tilde{E}\,,\, g\coloneq \id: \tilde{D}\to \tilde{D})
-	\end{equation*} defines an isomorphism of exact couples. The compatibility with morphisms is clear. Since building up the spectral sequence is functorial we know that for all $p,q$ we have canonical (in the sense that they translate $\tilde{d}_r^{p,q}$ to $\tilde{d}_r^{p,q+2}$) isomorphisms
+	(g=\oplus_{p,q}g^{p,q}:\tilde{D}\to \tilde{D}\,,\, f=\oplus_{p,q}f^{p,q}:\tilde{E}\to \tilde{E})
+	\end{equation*} defines an isomorphism of exact couples: $g$ commutes with $\tilde{\alpha}=\alpha$ by naturality of $P$. Since $P$ commutes with the connecting homomorphism and with $j^*$, since $\Psi$ is compatible with $P$ and since $\phi_{q+2}\circ P^{-1}=\phi_q$, we have $\Lambda^{p,q+2}\circ P^{-1}=f^{p,q}\circ\Lambda^{p,q}$, which gives $\tilde{\beta}\circ g=f\circ\tilde{\beta}$ and $\tilde{\gamma}\circ f=g\circ\tilde{\gamma}$. Since building up the spectral sequence is functorial we know that for all $p,q$ we have canonical (in the sense that they translate $\tilde{d}_r^{p,q}$ to $\tilde{d}_r^{p,q+2}$) isomorphisms
 	\begin{equation*}
 		\tilde{E}_r^{p,q}\cong \tilde{E}_{r}^{p,q+2}\,.
 	\end{equation*} Furthermore, $\tilde{E}_r^{p,q}=0$ for all odd $q$.
 \end{corollary}
-
 \begin{definition}
 	For $r>0$ and $p\in \Z$ we define $EM_r^p\coloneq\tilde{E}^{p,0}_r$ and
 	\begin{equation*}
@@ -452,7 +453,7 @@ Since $\tilde{K}^{p+q}(N_p\slash N_{p-1})\in K^{p+q}_{\#}(\mathcal{IP}_p)$ (and 
 \begin{theorem}[Summary of the Spectral Sequence]
 	For each Morse datum $(M,f,g,\mathfrak{A})$ together with a filtration $N_{-1}\subseteq N_0 \subseteq \cdots \subseteq N_{m-1} \subseteq N_m=M$ from (\ref{def:morseFiltr-aFiltrationOfSublevelsets}) there exists a spectral sequence $(EM^p_r,dM^p_r)$ where each page is graded in $p$ such that
 	\begin{itemize}
-		\item The first page is the Morse complex, hence the second page is the Morse homology
+		\item The first page is the Morse complex, hence the second page is the Morse cohomology
 		\item The spectral sequence becomes stationary and the infinity page is isomorphic to the associated graded group of the K-groups meaning:
 		\begin{align*}
 			\bigoplus_{p\in 2\N\phantom{+1}} E_\infty ^p \text{ is an associated graded group to }K^0(M) \\
@@ -461,7 +462,7 @@ Since $\tilde{K}^{p+q}(N_p\slash N_{p-1})\in K^{p+q}_{\#}(\mathcal{IP}_p)$ (and 
 	\end{itemize}
 	\end{theorem}
 	\begin{proof}
-		The Spectral sequence $ (\tilde{E}_r,\tilde{d}_r)$ had for all even $q$ on the first page the Morse cochain complex and hence the Morse homology on the second page. Hence, the Spectral sequence $(EM_r,dM_r)$ inherits that property, as it equals $(\tilde{E}_r,\tilde{d}_r)$ for $q=0$. 
+		The Spectral sequence $ (\tilde{E}_r,\tilde{d}_r)$ had for all even $q$ on the first page the Morse cochain complex and hence the Morse cohomology on the second page. Hence, the Spectral sequence $(EM_r,dM_r)$ inherits that property, as it equals $(\tilde{E}_r,\tilde{d}_r)$ for $q=0$. 
 		
 		The infinity page of $ (\tilde{E}_r,\tilde{d}_r)$ is isomorphic to 
 		\begin{equation*}
