@@ -386,7 +386,10 @@ Hence, as a map from $H^+\cap H^-\to GL_1(\C)\equiv \C^*$ this map reads:
 	If $E$ is a bundle over $X$, there exists a bundle $F$ such that $E\oplus F$ is trivial.
 \end{corollary}
 \begin{proof}
-	By Corollary \ref{cor:kTheo-epiFromTrivial} there exists an epimorphism $\phi:X\times \C^m \to E$. The kernel of $\phi$ is a subbundle of $X\times \C^m$ \todo{Begründung ergänzen, z.B.: Metriken auf $X\times\C^m$ und $E$ wählen; dann ist $P\coloneq \phi^*(\phi\phi^*)^{-1}\phi$ ein stetiger Projektionsoperator mit $(1-P)(X\times \C^m)=\ker(\phi)$, und Lemma \ref{lem:kTheo-projectionsGiveSumdecomposition} liefert die Zerlegung. ($\phi\phi^*$ ist invertierbar, da $\phi$ Epimorphismus.)} and hence by Lemma \ref{lem:kTheo-splittingPrinziple} we have a splitting of the short exact sequence
+	By Corollary \ref{cor:kTheo-epiFromTrivial} there exists an epimorphism $\phi:X\times \C^m \to E$. The kernel of $\phi$ is a subbundle of $X\times \C^m$ 
+	\begin{einschub}{To DO}
+	Begründung ergänzen, z.B.: Metriken auf $X\times\C^m$ und $E$ wählen; dann ist $P\coloneq \phi^*(\phi\phi^*)^{-1}\phi$ ein stetiger Projektionsoperator mit $(1-P)(X\times \C^m)=\ker(\phi)$, und Lemma \ref{lem:kTheo-projectionsGiveSumdecomposition} liefert die Zerlegung. ($\phi\phi^*$ ist invertierbar, da $\phi$ Epimorphismus.) 
+	\end{einschub} and hence by Lemma \ref{lem:kTheo-splittingPrinziple} we have a splitting of the short exact sequence
 	\begin{center}
 		\begin{tikzcd}
 			0 \arrow[r]&\ker(\phi)\arrow[r]&X\times \C^m \arrow[r,"\phi"]&E \arrow[r]&0
@@ -543,7 +546,6 @@ If we build the direct limit of sets and all the maps of the direct system are i
 	This is a direct application of Lemma \ref{lem:kTheo-colimUndHomVertauschen}.
  \end{proof}
  \subsection{K-Theory as a Cohomology Theory}
- \todo{ ALLE definitionen erweitern, sodass das paar entweder compakt oder eine cofibration ist. Am ende brauche ich K(X/Y)=K(X) fally Y zusammenziehbar}
  \begin{definition}\label{def:kTheo-SetupOfThePairAndPointedSpaces}
 	We need the following categories of topological spaces:
 	\begin{itemize}
@@ -2069,7 +2071,7 @@ Finally, the naturality is shorter and follows from the naturality of $\boxtimes
 	\end{equation*} is an isomorphism. And since $\tilde{K}(X)\cong \Z(\bottg)\otimes \tilde{K}(X)$ via $[\xi]\mapsto (\bottg) \otimes [\xi]$ we have the isomorphism
 	\begin{equation*}
 		\bottmap: {K}^{-2}(X) \otimes \tilde{K}(X) \,,\quad [\xi] \mapsto \tilde{\mu}(\bottg \otimes [\xi])\,.
-	\end{equation*}Naturality follows from $\mu$ being natural, $q^*$ being natural (and thereby its inverse) and $\tilde{\mu}$ being the composition of both of them. Furthermore, for \todo{natürlich im zweiten faktor mit festem ersten} Replacing $X$ with $S^nX$ proves the lower degree.
+	\end{equation*}Naturality follows from $\mu$ being natural, $q^*$ being natural (and thereby its inverse) and $\tilde{\mu}$ being the composition of both of them. Furthermore, replacing $X$ with $S^nX$ proves the lower degree.
 \end{proof}
 \begin{corollary}[Spheres] \label{cor:kTheo-kGroupsOfTheSpheres}
 	Let $S^n$ be pointed spheres. We already saw, that $K^0(S^2)=\tilde{K}(S^2)\cong \Z$. 

@@ -13,7 +13,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\langle S\rangle  \arrow[rrr, "d_3^0", bend left]& 0 & 0 & \langle N\rangle
 		\end{tikzcd}
 	\end{center}
-	Now we want to check what $d_3^0(S)$ is. For this we want to use its definition and hence we need to give the Morse filtration. Whilst this filtration is given by the sublevel sets of the height function, we can manipulate it by applying homotopy equivalences to get
+	Now we want to check what $d_3^0(S)$ is. For this we want to use its definition and hence we need to give the Morse filtration. Whilst this filtration is given by the sublevel sets of the height function, we can replace it by another filtration consisting of index pairs for the same invariant sets, namely
 	\begin{equation*}
 		N_{-1}\coloneq\emptyset,\quad N_{0,1,2}\coloneq H_- \text{ the southern hemisphere},\quad  N_3=S^3\,.
 	\end{equation*}
@@ -90,6 +90,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 		\begin{equation*}
 			\frac{\partial f}{\partial x_i}(x)=\lambda_ix_i\,.
 		\end{equation*}
+	
 		Now we have the lemma: 
 		\begin{lemma}
 			The flow lines of the negative gradient flow with respect to $\frac{1}{2}\tilde{\Lambda}$ on $\R\PP^n$ are the images under the quotient map 
@@ -161,10 +162,12 @@ We start with an easy example, but go through a lot of details, to get used to t
 			\lim_{t \to -\infty}([\phi_t(x)])=[e_l]\quad \text{ and, }\quad \lim_{t \to +\infty}([\phi_t(x)])=[e_k]\,.
 		\end{equation*} 
 			\end{proof}
+			\begin{corollary}
+				The function $\tilde{\Lambda}$ is Morse--Smale. This follows directly from the  the intersections of the unstable and stable manifoldes $(U_j\cap S_i)$ from Lemma \ref{lem: unstable manifolds of real projective space}: For $\j\leq i$, the intersection $U_i\cap S_j$ is contained in $V_i$ and in the chart $\phi_i^{-1}$ we have $U_i=\{y_{i+1}=\dots=y_n=0\}$ and $S_j\subseteq\{y_1=\dots=y_j=0\}$ open subspaces of $\R^n$. Their tangend spaces are given by $\langle\partial_{y_1},\dots,\partial_{y_i}\rangle$ and $\langle\partial_{y_{j+1}},\dots,\partial_{y_n}\rangle$. Hence, for $j\leq i$ they obviously span the whole $\R^n$.
+			\end{corollary}
 \begin{corollary}
 	If we define $\lambda_i\coloneq 2i$ we have, that the function $\frac{1}{2}\tilde{\Lambda}$ is not just a Morse Smale function, but its own adapted Lyapunov function.
 \end{corollary}
-
 		
 
 			\begin{definition}[Orientations]\label{def:example-OrientationRealProjectiveSpace}
@@ -201,7 +204,7 @@ We start with an easy example, but go through a lot of details, to get used to t
 					\partial_i([e_i])=n([e_{i+1}],[e_i]) [e_{i+1}]= ({(-1)}^i-1)[e_{i+1}]
 				\end{equation*}	
 			\end{lemma}
-			\todo{Hier durchgehen und schauen, ob $f$ die richtige bezeichnung ist!.}
+
 		\begin{proof}
 			First we notice that $W([e_i]\to [e_{i-1}])$ is a one dimensional projective space with two points missing. If we would look at the Morse homology with coefficients in $\Z_2$ we would be done here, since $\R\PP^1\setminus \{p,q\}$ consists of two lines. Hence, over $\Z_2$ the boundary operator is trivial. However we want to use the orientations from above.
 			Now let 
@@ -302,14 +305,15 @@ We start with an easy example, but go through a lot of details, to get used to t
 		N_{n+1}\simeq N_m\cup_\phi D^n
 	\end{equation*} Now we need to analyce the attaching map $\phi$:
 \end{comment} 
-Notice how for all $i$ the sublevel set $\tilde{\Lambda}^{-1}(-\infty,i]$ is an embedded projective space $\R\PP^i$. To show that $N_i$ is homotopically equivalent we start by noticing that $N_i\simeq \tilde{\Lambda}^{-1}(-\infty,{i}+\epsilon)$ for all $\epsilon>0$ small enough. Now the next step is to get rid of epsilon. Let $L_\epsilon$ denote $\tilde{\Lambda}^{-1}(-\infty,{i}+\epsilon)$ and hence we want to show that $L_{\epsilon}\simeq L_0$. For this we define 
+Notice how for all $i$ the subset $L\coloneq \{x_j=0 \text{ for }j>i\}\subseteq \R\PP^n$ is an embedded $\R\PP^i$ 
+ To show that $N_i$ is homotopically equivalent we start by noticing that $N_i\simeq L_\epsilon\coloneq \tilde{\Lambda}^{-1}(-\infty,{i}+\epsilon)$ for all $\epsilon>0$ small enough. Now the next step is to get rid of epsilon and hence we want to show that $L_{\epsilon}\simeq L$. For this we define 
 \begin{equation*}
 	H:L_\epsilon \times [0,1] \to L_\epsilon\,\quad ([x],t) \text{ with }\norm{x}=1 \mapsto \left[\sum_{j=0}^i x_je_j +(1-t)\sum_{j>i}x_je_j \right] 
 \end{equation*} 
 First we need to check if this map is well defined in two senses. Is the definition invariant under the chosen representative and do we map into $L_\epsilon$. 
 For the independence of the chosen representative we notice that the image of $x$ and $-x$ differ by sign and hence define the same equivalence class. Also applying $\tilde{\Lambda}$ to the image we notice that the image is less than ${i}+\epsilon$. This is true, since $\tilde{\Lambda}$ is a weighted sum of the eigenvalues and the addition of $(1-t)$ decreases the weights on the bigger eigenvalues reducing the overall weighted sum. \todo{in formeln nachrechnen}
 
-Now obviously $H_1$ maps to  $\tilde{\Lambda}^{-1}(-\infty,i]$. 
+Now obviously $H_1$ maps to  $L$. 
 	\end{proof}
 	
 	
@@ -445,7 +449,7 @@ K^0(\{F \leq 6-\epsilon\}) \arrow[r, "i^*"'] \arrow[rr, "\cong", bend left] & K^
 	\begin{equation*}
 		c^*\circ h^*(a\boxtimes b)=pr_2^*(c_2^*a)\cdot pr_4^*(2w)=pr_2^*(2c_2^*a)\cdot pr_4^*(w)=0\,.
 	\end{equation*}And thereby $EM^6_{\infty}=0$. 
-	Now the second page of our spectral sequence can be calculated via the Morse-theoretic Künneth formula for cohomology as follows: 
+	Now the second page of our spectral sequence can be calculated via the Morse-theoretic Künneth formula for cohomology (Theorem \ref{morse-morseTheoreticCohomologicalKunnethFormular}) as follows: 
 		\begin{equation*}
 			H^n(\R\PP^2\times \R\PP^4,\tilde{\Lambda_2}+\tilde{\Lambda}_4)\cong \bigoplus_i\left(
 			H^i(\R\PP^2,\tilde{\Lambda}_2)\otimes H^{n-i} (\R\PP^4,\tilde{\Lambda}_4)
